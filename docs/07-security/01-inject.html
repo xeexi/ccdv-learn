@@ -27,8 +27,8 @@
        <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
 <a class="nav-item on" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
        <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-errors.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">デバッグ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
+       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -49,7 +49,7 @@
 </aside>
 <main class="doc">
 <p class="crumb" data-domain="security"><b>Domain 7</b><span>セキュリティと安全</span></p>
-<nav class="secpager top"><a class="pgv prev" href="../03-claude-code/03-q.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../07-security/02-leak.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+<nav class="secpager top"><a class="pgv prev" href="../03-claude-code/06-q.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../07-security/02-leak.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="inject">
 <header class="sec-head">
@@ -57,7 +57,7 @@
 </header>
 <p class="goal"><b>ゴール</b>インジェクションとジェイルブレイクを、信頼できない入力の扱いで防げる。</p>
 <p class="lead">Claude のアプリへの攻撃は、大きく2つに分かれます。利用者自身が頼み方を工夫して、アプリの決まりを破らせようとする<b><span data-en="ジェイルブレイク">ジェイルブレイク（jailbreak）</span></b>と、利用者ではなく、Claude が読み込む Web のページ・メール・文書の中に指示を仕込む<b>間接の<span data-en="インジェクション">インジェクション（prompt injection）</span></b>です。利用者が指示を直接仕込むものは、直接のインジェクションと呼びます。</p>
-<p class="task" data-s="app-security"><span class="tn">DOMAIN 7</span><b>AI Application Security</b></p>
+<p class="task" data-s="injection-defense"><span class="tn">DOMAIN 7</span><b>Prompt Injection and Jailbreak Defense</b></p>
 
 <table class="tbl">
   <thead><tr><th>攻撃</th><th>仕掛ける人</th><th>入り口</th><th>主な守り</th></tr></thead>
@@ -84,7 +84,7 @@
 <h3 class="sub" id="inject-indirect">間接のインジェクションへの守り</h3>
 <p class="goal"><b>ゴール</b>読み込む中身に仕込まれた指示への守りを、重ねて組める。</p>
 <div class="detail">
-  <p>利用者に悪意がなくても、Claude が読み込む中身が汚れていることがあります。置き場所の決まり（〈<a href="../02-apps/15-boundary.html">指示とデータの境目</a>〉）に、次の守りを重ねます。</p>
+  <p>利用者に悪意がなくても、Claude が読み込む中身が汚れていることがあります。置き場所の決まり（〈<a href="../02-apps/10-boundary.html">指示とデータの境目</a>〉）に、次の守りを重ねます。</p>
   <table class="tbl">
     <thead><tr><th>守り</th><th>すること</th></tr></thead>
     <tbody>
@@ -103,7 +103,7 @@
 </div>
 </section>
 <!-- ▲ 本文 -->
-<nav class="secpager btm"><a class="pgv prev" href="../03-claude-code/03-q.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../07-security/02-leak.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+<nav class="secpager btm"><a class="pgv prev" href="../03-claude-code/06-q.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../07-security/02-leak.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 </main>
 </div>
 <div class="modal" id="searchModal" hidden>
@@ -113,7 +113,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=c71f1303"></script>
-<script src="../assets/search-index.js?v=d3dcacee"></script>
+<script src="../assets/quiz-data.js?v=ee1065c4"></script>
+<script src="../assets/search-index.js?v=05fa21c0"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

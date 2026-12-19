@@ -27,8 +27,8 @@
        <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
 <a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
        <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-errors.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">デバッグ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
+       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item on" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -63,10 +63,12 @@
 
 <!--#qualfig--><table class="tbl pair">
   <tbody>
-    <tr><th>Which approach <b>best fits</b> the requirement?</th>
-        <td><b>要件にいちばん合うのは</b> ── 正しいかどうかではなく、<b>書かれた条件（費用・急ぎ・使い回し）に合うか</b>で選ぶ</td></tr>
-    <tr><th>Which mitigation is <b>most effective</b>?</th>
-        <td><b>いちばん効く対策は</b> ── <b>強制力のある手</b>が勝つ。頼むだけの手や、関係のないつまみは効かない</td></tr>
+    <tr><th>Which change <b>most directly fixes the defect</b>?</th>
+        <td><b>不具合をいちばん直接直すのは</b> ── 起きにくくする手や見えなくする手ではなく、<b>原因そのものを直す手</b>を選ぶ</td></tr>
+    <tr><th>Which change produces the <b>largest cost reduction without changing the model’s behavior</b>?</th>
+        <td><b>モデルの動作を変えずに、費用がいちばん下がるのは</b> ── <b>条件（動作を変えない）を満たすものだけを残してから</b>、効果の大きさで比べる</td></tr>
+    <tr><th>Which revision <b>most reliably corrects the behavior</b>?</th>
+        <td><b>振る舞いをいちばん確実に正すのは</b> ── 頼むだけの手より、<b>Claude が判断するときに読む場所（道具の説明や形）を直す手</b>が勝つ</td></tr>
   </tbody>
 </table><!--/#qualfig-->
 <p class="point"><b>ポイント</b>正しいかどうかではなく、限定語が求める軸（費用・急ぎ・使い回し・強制力）で選ぶ。</p>
@@ -93,7 +95,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=c71f1303"></script>
-<script src="../assets/search-index.js?v=d3dcacee"></script>
+<script src="../assets/quiz-data.js?v=ee1065c4"></script>
+<script src="../assets/search-index.js?v=05fa21c0"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

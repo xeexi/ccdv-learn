@@ -27,8 +27,8 @@
        <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
 <a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
        <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-errors.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">デバッグ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
+       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -47,8 +47,8 @@
 <a class="itm toc-link itm-quiz" href="../01-agents/03-q1.html"><span class="itm-n">1-3</span><span class="itm-t">理解度チェック ─ 組み方</span></a>
 <a class="itm toc-link" href="../01-agents/04-loop.html"><span class="itm-n">1-4</span><span class="itm-t">ループの1周 ─ ツールを使い続ける</span></a>
 <a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ 記憶・窓・子</span></a>
-<a class="itm toc-link" href="../01-agents/06-framework.html"><span class="itm-n">1-6</span><span class="itm-t">枠組みを使うか ─ Strands・LangGraph・PydanticAI</span></a>
-<a class="itm toc-link itm-quiz" href="../01-agents/07-q2.html"><span class="itm-n">1-7</span><span class="itm-t">理解度チェック ─ エージェントの型</span></a>
+<a class="itm toc-link" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けている型を当てる</span></a>
+<a class="itm toc-link itm-quiz" href="../01-agents/07-q2.html"><span class="itm-n">1-7</span><span class="itm-t">理解度チェック ─ おかしな動きの診断</span></a>
 <a class="itm toc-link" href="../01-agents/08-sdk.html"><span class="itm-n">1-8</span><span class="itm-t">Agent SDK で作る</span></a>
 <a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">自前のループとハーネス</span></a>
 <a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ 自前か、Anthropic が動かすか</span></a>
@@ -57,7 +57,7 @@
 </aside>
 <main class="doc">
 <p class="crumb" data-domain="agents"><b>Domain 1</b><span>エージェントとワークフロー</span></p>
-<nav class="secpager top"><a class="pgv prev" href="../06-prompt/09-q2.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../01-agents/02-supervisor.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+<nav class="secpager top"><a class="pgv prev" href="../06-prompt/11-q2.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../01-agents/02-supervisor.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="workflow">
 <header class="sec-head">
@@ -65,7 +65,7 @@
 </header>
 <p class="goal"><b>ゴール</b>手順が決まっている仕事と決まっていない仕事で、組み方を選び分けられる。</p>
 <p class="lead">Claude に仕事をさせる組み方は、大きく2つに分かれます。手順をコードで決めておく<b>ワークフロー</b>と、手順を Claude がその場で決める<b>エージェント</b>です。どちらも Claude と道具を組み合わせて使い、違うのは<b>次に何をするかを誰が決めるか</b>です。</p>
-<p class="task" data-s="agent-architecture"><span class="tn">DOMAIN 1</span><b>Agent Architecture</b></p>
+<p class="task" data-s="runtime-selection"><span class="tn">DOMAIN 1</span><b>Architecture and Runtime Selection</b></p>
 
 <table class="tbl">
   <thead><tr><th>比べる点</th><th>ワークフロー</th><th>エージェント</th></tr></thead>
@@ -142,7 +142,7 @@
 </div>
 </section>
 <!-- ▲ 本文 -->
-<nav class="secpager btm"><a class="pgv prev" href="../06-prompt/09-q2.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../01-agents/02-supervisor.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+<nav class="secpager btm"><a class="pgv prev" href="../06-prompt/11-q2.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../01-agents/02-supervisor.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 </main>
 </div>
 <div class="modal" id="searchModal" hidden>
@@ -152,7 +152,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=c71f1303"></script>
-<script src="../assets/search-index.js?v=d3dcacee"></script>
+<script src="../assets/quiz-data.js?v=ee1065c4"></script>
+<script src="../assets/search-index.js?v=05fa21c0"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

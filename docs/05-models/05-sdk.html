@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja" data-theme="dark" data-theme-key="ccdvf-theme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5-5　SDK は REST を包んでいる ─ Domain 5 ─ CCDV-F 学習ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+</head>
+<body data-page="sdk">
+<script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
+<nav class="domnav">
+  <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
+  <div class="nav-list"><a class="nav-item on" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
+       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
+       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
+       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
+       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
+       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
+       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
+       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
+       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+<a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
+       <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
+  <div class="search-wrap">
+  <button class="search-btn" id="openSearch" aria-label="検索"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>検索</span><kbd>/</kbd></button>
+</div>
+</nav>
+<div class="shell">
+<aside class="toc">
+  <div class="toc-head">Domain 5</div>
+  <nav class="toc-list"><a class="itm toc-link" href="../05-models/01-token.html"><span class="itm-n">5-1</span><span class="itm-t">次の1トークンを選び続ける</span></a>
+<a class="itm toc-link" href="../05-models/02-window.html"><span class="itm-n">5-2</span><span class="itm-t">コンテキストウィンドウ ─ 入力と出力が同じ枠を使う</span></a>
+<a class="itm toc-link" href="../05-models/03-think.html"><span class="itm-n">5-3</span><span class="itm-t">考えさせる量を選ぶ ─ thinking・effort・fast mode</span></a>
+<a class="itm toc-link" href="../05-models/04-control.html"><span class="itm-n">5-4</span><span class="itm-t">見えた動きを、仕組みで説明する</span></a>
+<a class="itm toc-link on" href="../05-models/05-sdk.html"><span class="itm-n">5-5</span><span class="itm-t">SDK は REST を包んでいる</span></a>
+<a class="toc-link toc-sub" href="#sdk-does">SDK が肩代わりしていること</a>
+<a class="toc-link toc-sub" href="#sdk-retry">再試行を二重にしない</a>
+<a class="itm toc-link itm-quiz" href="../05-models/06-q1.html"><span class="itm-n">5-6</span><span class="itm-t">理解度チェック ─ 生成の仕組み</span></a>
+<a class="itm toc-link" href="../05-models/07-choose.html"><span class="itm-n">5-7</span><span class="itm-t">モデルを選ぶ・乗り換える</span></a>
+<a class="itm toc-link" href="../05-models/08-cost.html"><span class="itm-n">5-8</span><span class="itm-t">トークンを数え、費用を見積もる</span></a>
+<a class="itm toc-link" href="../05-models/09-cache.html"><span class="itm-n">5-9</span><span class="itm-t">プロンプトキャッシュ ─ 同じ前半を安く使い回す</span></a>
+<a class="itm toc-link" href="../05-models/10-spend.html"><span class="itm-n">5-10</span><span class="itm-t">費用のいちばん大きな原因を見つけて、効く手を選ぶ</span></a>
+<a class="itm toc-link itm-quiz" href="../05-models/11-q2.html"><span class="itm-n">5-11</span><span class="itm-t">理解度チェック ─ モデルの選択と費用</span></a></nav>
+</aside>
+<main class="doc">
+<p class="crumb" data-domain="models"><b>Domain 5</b><span>モデルの選択と最適化</span></p>
+<nav class="secpager top"><a class="pgv prev" href="../05-models/04-control.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../05-models/06-q1.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+<!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
+<section class="sec" id="sdk">
+<header class="sec-head">
+  <h2>5-5　SDK は REST を包んでいる</h2>
+</header>
+<p class="goal"><b>ゴール</b>SDK の1回の呼び出しが、どんな HTTP リクエストと応答になるかを言える。</p>
+<p class="cast" data-cast="app,claude,app"><span class="c-blue">アプリ</span><span class="c-ar">→</span><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-blue">アプリ</span></p>
+<p class="lead">SDK は、HTTP で API を呼ぶ手間を肩代わりしてくれる部品です。中で起きていることは単純で、<b>決まった URL に JSON を送り、JSON を受け取る</b>だけです。</p>
+<p class="task" data-s="messages-api integration-resilience"><span class="tn">DOMAIN 2</span><b>Messages API Mechanics</b>　／　<span class="tn">DOMAIN 2</span><b>Integration Resilience</b></p>
+
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">SDK で書く（Python）</p>
+  <pre class="code">client = anthropic.Anthropic()   <span class="c"># 鍵は環境変数から読む</span>
+msg = client.messages.create(<span class="n">1</span>
+    model=<span class="s">"claude-sonnet-5"</span>,
+    max_tokens=<span class="v">1024</span>,
+    messages=[{<span class="k">"role"</span>: <span class="s">"user"</span>, <span class="k">"content"</span>: <span class="s">"こんにちは"</span>}],
+)</pre>
+  <p class="codelabel">実際に送られる HTTP</p>
+  <pre class="code">POST https://api.anthropic.com/v1/messages
+x-api-key: …<span class="n">2</span>
+anthropic-version: 2023-06-01
+content-type: application/json
+
+{ <span class="k">"model"</span>: <span class="s">"claude-sonnet-5"</span>,<span class="n">3</span>
+  <span class="k">"max_tokens"</span>: <span class="v">1024</span>,
+  <span class="k">"messages"</span>: [{ <span class="k">"role"</span>: <span class="s">"user"</span>, <span class="k">"content"</span>: <span class="s">"こんにちは"</span> }] }</pre>
+  <p class="codelabel">返る JSON（要所だけ）</p>
+  <pre class="code">{ <span class="k">"type"</span>: <span class="s">"message"</span>, <span class="k">"role"</span>: <span class="s">"assistant"</span>,
+  <span class="k">"content"</span>: [{ <span class="k">"type"</span>: <span class="s">"text"</span>, <span class="k">"text"</span>: <span class="s">"こんにちは。…"</span> }],<span class="n">4</span>
+  <span class="k">"stop_reason"</span>: <span class="s">"end_turn"</span>,
+  <span class="k">"usage"</span>: { <span class="k">"input_tokens"</span>: <span class="v">12</span>, <span class="k">"output_tokens"</span>: <span class="v">20</span> } }</pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>メソッド1つが、エンドポイント1つに対応する。<code>messages.create</code> は <code>POST /v1/messages</code>。</span></li>
+    <li><span class="n">2</span><span>認証は API キーのヘッダで行う。<code>anthropic-version</code> は、やり取りの形式の版。</span></li>
+    <li><span class="n">3</span><span>本文で必須なのは <code>model</code>・<code>max_tokens</code>・<code>messages</code> の3つ。モデルもヘッダではなく本文で指定する。</span></li>
+    <li><span class="n">4</span><span>答えは <code>content</code> の中にブロックの配列で入る。考えさせるモデルでは先頭に <code>thinking</code> のブロックが来ることがあるので、<code>content[0]</code> と決め打ちせず、種類（<code>type</code>）で探す。<code>stop_reason</code> と <code>usage</code> は、その外側に付く。</span></li>
+  </ol>
+</div>
+<p class="point"><b>ポイント</b>SDK の呼び出し1回は、API への JSON の往復1回（<code>POST /v1/messages</code>）。SDK を外しても、同じ JSON を送れば同じように動く。</p>
+
+<h3 class="sub" id="sdk-does">SDK が肩代わりしていること</h3>
+<p class="goal"><b>ゴール</b>SDK を使うと自分で書かずに済むものを挙げられる。</p>
+<table class="tbl">
+  <thead><tr><th>項目</th><th>SDK を使うと</th><th>HTTP を自分で書くと</th></tr></thead>
+  <tbody>
+    <tr><td data-l="項目">鍵とヘッダ</td><td data-l="SDK を使うと">環境変数から鍵を読み、ヘッダを付ける</td><td data-l="HTTP を自分で書くと">毎回自分で付ける</td></tr>
+    <tr><td data-l="項目">再試行</td><td data-l="SDK を使うと">一時的な失敗（混雑・サーバ側の不調・接続の切断）を、間を空けて既定で2回までやり直す</td><td data-l="HTTP を自分で書くと">自分で書く</td></tr>
+    <tr><td data-l="項目">待ち時間</td><td data-l="SDK を使うと">既定の上限を持つ。長い出力には、逐次で受け取る書き方を勧める</td><td data-l="HTTP を自分で書くと">自分で決める</td></tr>
+    <tr><td data-l="項目">型の誤り</td><td data-l="SDK を使うと">型の補完で、書いた時点で気づける</td><td data-l="HTTP を自分で書くと">JSON を手で組む</td></tr>
+    <tr><td data-l="項目">エラー</td><td data-l="SDK を使うと">種類ごとの例外で受け取れる</td><td data-l="HTTP を自分で書くと">ステータスコードを読んで分ける</td></tr>
+  </tbody>
+</table>
+
+<h3 class="sub" id="sdk-retry">再試行を二重にしない</h3>
+<p class="goal"><b>ゴール</b>SDK の再試行の上に自前の再試行を重ねると何が起きるかを言える。</p>
+<div class="detail">
+  <p>SDK の中ですでに再試行しているのに、呼ぶ側でも「失敗したら3回やり直す」を書くと、<b>試行の回数が掛け算で増えます</b>。混雑しているときほど送信が増え、待ち時間も上限の数倍まで伸びます。</p>
+  <p>やり直しは<b>どちらか1か所</b>に置きます。SDK に任せるなら、回数と待ち時間の上限を SDK の設定で決め、呼ぶ側では、やり直しても直らない失敗だけを扱います。失敗の種類の見分け方は〈<a href="../02-apps/06-errors.html">エラーの種類と、立て直し方</a>〉で扱います。</p>
+</div>
+<p class="note">※ SDK は Python・TypeScript など主な言語ごとにあり、どれも同じ API を呼びます。モデル ID は例で、世代で変わります。他社のクラウド経由で呼ぶときは、そのクラウド向けのクライアントを使います（〈<a href="../02-apps/02-data.html">データの渡し方と、呼び出し口</a>〉）。</p>
+</section>
+<!-- ▲ 本文 -->
+<nav class="secpager btm"><a class="pgv prev" href="../05-models/04-control.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../05-models/06-q1.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+</main>
+</div>
+<div class="modal" id="searchModal" hidden>
+  <div class="modal-box">
+    <input id="searchInput" type="search" placeholder="用語・見出し・本文を検索（例: tool_use、キャッシュ）" autocomplete="off">
+    <div id="searchResults" class="results"></div>
+    <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
+  </div>
+</div>
+<script src="../assets/quiz-data.js?v=ee1065c4"></script>
+<script src="../assets/search-index.js?v=05fa21c0"></script>
+<script src="../assets/app.js?v=2b56021b"></script>
+</body></html>

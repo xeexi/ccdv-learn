@@ -27,8 +27,8 @@
        <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
 <a class="nav-item on" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
        <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-errors.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">デバッグ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
+       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -58,7 +58,7 @@
 <p class="goal"><b>ゴール</b>取り返しのつかない操作を、フックで確実に止める形を説明できる。</p>
 <p class="cast" data-cast="claude,hook,tool"><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-blue">フック</span><span class="c-ar">→</span><span class="c-blue">ツール</span></p>
 <p class="lead">ファイルの一括削除や、履歴を書き換える push のような取り返しのつかない操作は、頼んで避けさせるのではなく、実行の手前で止めます。<code>PreToolUse</code> のフックは道具が動く前に呼ばれ、止めると決めた呼び出しを止めます（フックの基本は〈<a href="../01-agents/11-hooks.html">決まった処理はフックで</a>〉）。</p>
-<p class="task" data-s="hooks"><span class="tn">DOMAIN 7</span><b>Claude Hooks</b></p>
+<p class="task" data-s="deterministic-guardrails"><span class="tn">DOMAIN 7</span><b>Deterministic Guardrails and Least Privilege</b></p>
 
 <div class="figbox" style="padding:16px 18px">
   <p class="codelabel">.claude/settings.json ─ Bash のたびに呼ぶ</p>
@@ -119,7 +119,7 @@ exit <span class="v">0</span><span class="n">4</span></pre>
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=c71f1303"></script>
-<script src="../assets/search-index.js?v=d3dcacee"></script>
+<script src="../assets/quiz-data.js?v=ee1065c4"></script>
+<script src="../assets/search-index.js?v=05fa21c0"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

@@ -5,553 +5,424 @@
    問数・帯の幅・設問の按分は、ここの値から計算して出す
    （手で書くと、重みを変えたときに図の中で数字が矛盾する ── ccaf-learn §7 #60）。
 
-   CCDV-F のガイドは CCAR-F と作りが違う。
-     - 出題の単位は「タスク」ではなく、重み付きの「スキル」（8ドメイン・25スキル）
-     - **スキルに番号は無い。** 名前と重みだけ（例: "Agent Architecture (4.5%)"）
-       → 札は原文の名前で出し、番号を作らない。ここのキー（'api-mechanics' 等）は
-         教材の内部だけで使う呼び名で、読み手には見せない
-     - Knowledge / Skills の箇条書きは無い。各スキルの説明文1つに、項目が列挙されている
+   CCDV-F のガイドの作り（v1.1）：
+     - 出題の単位は「スキル」（8ドメイン・24スキル）
+     - **重みはドメインにしか無い。** スキルごとの重みは v1.0 にはあったが、v1.1 で無くなった
+       → 設問はドメインの重みで按分し、ドメインの中ではスキルに均等に配る（均等は教材の都合）
+     - **スキルに番号は無い。** 札は原文の名前で出し、番号を作らない。ここのキー（'messages-api' 等）は
+       教材の内部だけで使う呼び名で、読み手には見せない。
+       **キーの名前は兄弟リポジトリ ccdv・ccdv-handson と共通** ── 変えるときは先に知らせる
+     - 各スキルの説明文に、項目が列挙されている
        → その項目を topics として**原文のまま**切り出し、網羅の分母にする
      - シナリオ・準備演習・In/Out-of-Scope・技術一覧は無い。例題は3問
 
    改訂されたら：
-     1. GUIDE.url から PDF を取り直し、sha256 と pages を照合する（下のコマンド）
-     2. 変わっていたら「6. Exam Content Outline」と DOMAINS・SKILLS を突き合わせて直す
+     1. **認定の一覧ページ（GUIDE.certs）が指す PDF の URL が、GUIDE.url と同じかを見る。**
+        改訂は URL ごと変わり、古い URL の PDF はそのまま残る（v1.1 のときがそうだった）。
+        手元の URL の sha256 だけを見ても、改訂には気づけない
+     2. 変わっていたら「5. Exam Content Outline」と DOMAINS・SKILLS を突き合わせて直す
      3. ./tools/x check が落ちたところだけ、本文を追う
    ========================================================= */
 
 /** 版そのもの。**改訂に気づくための記録。**
+ *  取り直したら、まず certs の指す URL、次に sha256 と pages を照合する：
  *
- *  version と effective は PDF の中に印刷してある文字列なので、
- *  **同じ「Version 1.0」のまま差し替えられたら気づけない。**
- *  そのために sha256 と pages を持つ。取り直したら、まずこの2つを照合する：
- *
+ *    curl -sS "<certs>" | grep -oE 'https?://[^" ]*Developer[^" ]*Foundations[^" ]*\.pdf' | sort -u
  *    curl -sS -o guide.pdf "<url>" && sha256sum guide.pdf
  *    docker run --rm -v "$PWD":/s alpine sh -c \
  *      'apk add --no-cache poppler-utils >/dev/null && pdfinfo /s/guide.pdf | grep Pages'
  *
- *  url のパスにある 1783542875 は upload 時刻の epoch（2026-07-08 ＝ PDF の作成日時と一致）。
- *  **差し替われば URL ごと変わる**ので、認定ページ（certs）が同じ URL を指しているかも合わせて見る。
+ *  url のパスにある 1794946771 は upload 時刻の epoch（2026-11-17 ＝ PDF の作成日と一致）。
  *  ページ番号は印字されていない（目次も無い）。pages は pdfinfo の値。 */
 export const GUIDE = {
   title:     "Claude Certified Developer – Foundations",
-  version:   "1.0",
-  effective: "July 2026",
+  version:   "1.1",
+  effective: "December 7, 2026",
   code:      "CCDV-F",
-  pages:     14,
-  chapters:  16,
-  sha256:    "8c52679323cb546790d7d663cbbb48ff42f76f813bbe97239dfde5c32c1c32bd",
-  checked:   "2026-09-26",   // 上の2つを最後に実物と突き合わせた日
-  url:       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542875%2FClaude+Certified+Developer+%E2%80%93+Foundations+Exam+Guide.pdf",
+  pages:     15,
+  chapters:  15,
+  sha256:    "4e1dc064795d19cc4a495bfb81089f259eaa324fa662a364198817cbc2bc9200",
+  checked:   "2026-12-19",   // 上の2つを最後に実物と突き合わせた日
+  url:       "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+  // 公式の日本語版。**照合と札・対訳の英語は英語版だけを使う**（こちらは読み手への案内用）
+  urlJa:     "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946795/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7_Japanese.pdf",
   // 認定ページと、ガイドの URL が載っている一覧ページ
   cert:      "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification",
   certs:     "https://anthropic-partners.skilljar.com/page/partner-certifications",
 };
 
-/** 5. Exam Details at a Glance ＋ 10〜15 の受験の実務 */
+/** 4. Exam Details at a Glance ＋ 8〜14 の受験の実務 */
 export const EXAM = {
-  items:           53,
+  items:           70,           // 出る問の総数。採点されるのは scored だけ
+  scored:          60,
+  unscored:        10,           // どれが採点外かは示されない（§4・§8）
   minutes:         120,
   pass:            720,
   scaleMin:        100,
   scaleMax:        1000,
   fee:             125,          // USD
-  validityMonths:  12,           // 認定の有効期間。期限内なら無料の更新試験（§14）
-  retakeWaitDays:  [14, 30, 90], // 不合格のたびに待機が伸びる（§11）
-  attemptsPerYear: 4,            // 同じ試験を受けられる回数（§11 "up to four times within a rolling twelve-month period"）
+  validityMonths:  12,           // 認定の有効期間。期限内なら無料の更新（§13）
+  retakeWaitDays:  [14, 30, 90], // 不合格のたびに待機が伸びる（§10）
+  attemptsPerYear: 4,            // 同じ試験を受けられる回数（§10 "up to four times within a rolling twelve-month period"）
   attemptsWindowMonths: 12,      // その回数を数える期間（直近12か月の移動窓）
-  cancelHours:     24,           // これを切ると受験料は戻らない（§10）
-  appealDays:      14,           // 異議申し立ての期限（§15）
-  sampleQuestions: 3,            // §8 に解説つきで載っている
-  multiResponse:   true,         // 1つ選ぶ設問と、複数選ぶ設問が混じる。選ぶ数は問題文に書かれる
-  // §11 Identification ─ 登録名の訂正はここへ。**予約する前**にしか直せない
+  cancelHours:     { online: 1, center: 48 }, // 受け方で違う。これを切ると受験料は戻らない（§9）
+  nameSyncHours:   24,           // テストセンターは、登録名の更新が1日1回しか反映されない（§10）
+  appealDays:      14,           // 異議申し立ての期限（§14）
+  sampleQuestions: 3,            // §7 に解説つきで載っている
+  multiResponse:   true,         // 1つ選ぶ設問と、複数選ぶ設問が混じる。選ぶ数は設問に書かれる（§4）
+  // 登録名は自分で1回だけ直せる（§10）。確定したあとの変更はここへ
   nameFixContact:  "certifications-support@anthropic.com",
-  // §12 ─ 持ち込めないもの。原文の列挙をそのまま持つ
-  banned:          ["携帯", "スマートウォッチ", "ヘッドホン", "参考書", "録音機器"],
+  // §11 ─ 持ち込めないもの。原文の列挙をそのまま持つ
+  banned:          ["携帯", "スマートウォッチ", "スマートグラス", "ヘッドホン", "参考書", "録音・録画機器"],
 };
 
-/** 6. Exam Content Outline ─ 重みだけを持つ。問数は EXAM.items から導出する。
- *  **w は 0.1% 単位の整数**（14.7% → 147）。小数で持つと、合計が浮動小数で 1 にならず、
- *  按分も Math.round だと 53問が 54問になる（最大剰余法で配る ── apportion）。
- *  並びは原文どおりアルファベット順。**読む順は site.mjs**。 */
+/** 5. Exam Content Outline ─ 重みだけを持つ。問数は EXAM から導出する。
+ *  **w は 0.1% 単位の整数**（17% → 170）。原文は 1% 単位だが、按分の計算をそろえるためにこの形で持つ。
+ *  原文の割合は「**採点される**問のおおよその割合」。並びは原文どおりアルファベット順。**読む順は site.mjs**。 */
 export const DOMAINS = {
-  agents:   { n: 1, en: "Agents and Workflows",             w: 147 },
-  apps:     { n: 2, en: "Applications and Integration",     w: 331 },
-  code:     { n: 3, en: "Claude Code",                      w:  31 },
-  debug:    { n: 4, en: "Eval, Testing, and Debugging",     w:  26 },
-  models:   { n: 5, en: "Model Selection and Optimization", w: 168 },
-  prompt:   { n: 6, en: "Prompt and Context Engineering",   w: 110 },
-  security: { n: 7, en: "Security and Safety",              w:  81 },
-  tools:    { n: 8, en: "Tools and MCPs",                   w: 106 },
+  agents:   { n: 1, en: "Agents and Workflows",             w: 170 },
+  apps:     { n: 2, en: "Applications and Integration",     w: 200 },
+  code:     { n: 3, en: "Claude Code",                      w:  80 },
+  debug:    { n: 4, en: "Eval, Testing, and Debugging",     w: 100 },
+  models:   { n: 5, en: "Model Selection and Optimization", w: 120 },
+  prompt:   { n: 6, en: "Prompt and Context Engineering",   w: 150 },
+  security: { n: 7, en: "Security and Safety",              w:  80 },
+  tools:    { n: 8, en: "Tools and MCP",                    w: 100 },
 };
 
-/** 6. Detailed objectives by domain ─ 25スキル。並びは原文どおり。
+/** 5. Detailed objectives by domain ─ 24スキル。並びは原文どおり。
  *
  *    d        … 所属ドメイン（DOMAINS のキー）
- *    name     … 原文の名前（訳さない。設問は英語で書かれる）
- *    w        … 重み（0.1% 単位の整数）。ドメインごとの合計が DOMAINS の w と一致する
+ *    name     … 原文の名前（訳さない）
  *    desc     … 原文の説明文そのもの（改行だけ詰めた）
- *    groups   … 説明文のうち、項目をくくる句（照合しない）
- *    topics   … 説明文に列挙された項目。**原文のまま**。これが網羅の分母（ccaf-learn の
- *               Knowledge / Skills 240項目にあたる）。check が次の3つを見る：
+ *    groups   … 説明文のうち、動詞やくくりの句（照合しない）
+ *    topics   … 説明文に列挙された項目。**原文のまま**。これが網羅の分母。check が次の3つを見る：
  *               ① すべて desc の中にそのまま在る ② 互いに重ならない
  *               ③ desc から groups と topics を取り除くと、GLUE の語だけが残る
  *               （＝取りこぼした項目が無い）
+ *  **topics の文言は ccdv-handson が原文のまま参照している。** 切り方を変えるときは知らせる。
  *
  *  どの節が扱うか・本文の日本語に当てる正規表現は、ドメインを書くときに COVER に足す
  *  （先に書くと、本文の書き方に合わず書き直しになる）。 */
 export const SKILLS = {
-  /* ---- Domain 1: Agents and Workflows (14.7%) ---- */
-  "agent-architecture": { d: "agents", name: "Agent Architecture", w: 45,
-    desc: "Principles, patterns, and tradeoffs of agent and workflow architecture, including the decision criteria for using a workflow versus an agent, the structure of manager/supervisor hierarchies, and the role of subagents in improving task execution.",
-    groups: ["Principles, patterns, and tradeoffs of agent and workflow architecture"],
-    topics: ["the decision criteria for using a workflow versus an agent", "the structure of manager/supervisor hierarchies", "the role of subagents in improving task execution"] },
-  "agent-construction": { d: "agents", name: "Agent Construction with Claude", w: 53,
-    desc: "Methods, tools, and platforms for constructing Claude agents, including the Claude Agent SDK, custom agent loops and harnesses, managed agent deployment models (self-hosted vs. Anthropic-hosted), and hooks for deterministic actions.",
-    groups: ["Methods, tools, and platforms for constructing Claude agents"],
-    topics: ["the Claude Agent SDK", "custom agent loops and harnesses", "managed agent deployment models (self-hosted vs. Anthropic-hosted)", "hooks for deterministic actions"] },
-  "agent-patterns": { d: "agents", name: "Agent Patterns and Frameworks", w: 49,
-    desc: "Common agent design patterns (tool-use loops, sub-agents, memory, context-window management) and agentic abstraction frameworks (e.g., Strands, LangGraph, PydanticAI) for building agents and workflows for multi-step tasks.",
-    groups: ["Common agent design patterns", "for building agents and workflows for multi-step tasks"],
-    topics: ["tool-use loops", "sub-agents", "memory", "context-window management", "agentic abstraction frameworks (e.g., Strands, LangGraph, PydanticAI)"] },
+  /* ---- Domain 1: Agents and Workflows (17%) ---- */
+  "runtime-selection": { d: "agents", name: "Architecture and Runtime Selection",
+    desc: "Evaluating whether a workflow or an agentic architecture fits a set of business requirements, error tolerance, and audit constraints. This includes choosing the orchestrator and subagent decomposition and selecting the execution environment: a self-hosted harness or a managed, sandboxed agent runtime.",
+    groups: ["Evaluating", "fits a set of", "This includes", "selecting the execution environment"],
+    topics: ["whether a workflow or an agentic architecture", "business requirements, error tolerance, and audit constraints", "choosing the orchestrator and subagent decomposition", "a self-hosted harness or a managed, sandboxed agent runtime"] },
+  "agent-sdk-hooks": { d: "agents", name: "Agent SDK Construction and Hooks",
+    desc: "Building and correcting Claude Agent SDK agent definitions, custom agent loops and harnesses, and hook configurations so that required actions execute deterministically rather than at the model’s discretion.",
+    groups: ["Building and correcting"],
+    topics: ["Claude Agent SDK agent definitions", "custom agent loops and harnesses", "hook configurations so that required actions execute deterministically rather than at the model’s discretion"] },
+  "agent-diagnosis": { d: "agents", name: "Agent Pattern Diagnosis",
+    desc: "Analyzing a trace or description of a misbehaving agent to identify which design pattern is missing or misapplied, such as tool-use loop termination, subagent isolation, memory, or context-window management, and selecting the pattern that corrects the behavior.",
+    groups: ["Analyzing a trace or description of a misbehaving agent", "such as"],
+    topics: ["identify which design pattern is missing or misapplied", "tool-use loop termination", "subagent isolation", "memory", "context-window management", "selecting the pattern that corrects the behavior"] },
 
-  /* ---- Domain 2: Applications and Integration (33.1%) ---- */
-  "requirements": { d: "apps", name: "Understanding Requirements", w: 34,
-    desc: "Functional and infrastructure requirements based on business requirements and solution architecture.",
+  /* ---- Domain 2: Applications and Integration (20%) ---- */
+  "messages-api": { d: "apps", name: "Messages API Mechanics",
+    desc: "Applying Messages API mechanics in application code and API requests, including message structure, tool use, streaming, vision, thinking, prompt caching, structured output, and stop reasons, to produce the intended behavior, and choosing between realtime and batch processing.",
+    groups: ["Applying Messages API mechanics in application code and API requests", "to produce the intended behavior"],
+    topics: ["message structure", "tool use", "streaming", "vision", "thinking", "prompt caching", "structured output", "stop reasons", "choosing between realtime and batch processing"] },
+  "app-boundary": { d: "apps", name: "Application Boundary and Surface Behavior",
+    desc: "Evaluating an application design for how Claude interprets instructions on different surfaces, what content crosses the application boundary, and whether its schema and session decisions meet the stated requirements.",
+    groups: ["Evaluating an application design for"],
+    topics: ["how Claude interprets instructions on different surfaces", "what content crosses the application boundary", "whether its schema and session decisions meet the stated requirements"] },
+  "config-sdlc": { d: "apps", name: "Configuration and SDLC Integration",
+    desc: "Determining the correct configuration for a Claude system from its configuration artifacts and SDLC context, including CLAUDE.md files, settings.json, model version pinning, prompt versioning, plugin dependencies, and CI integration, and assessing how a configuration change affects each environment.",
+    groups: ["Determining the correct configuration for a Claude system from its configuration artifacts and SDLC context"],
+    topics: ["CLAUDE.md files", "settings.json", "model version pinning", "prompt versioning", "plugin dependencies", "CI integration", "assessing how a configuration change affects each environment"] },
+  "integration-resilience": { d: "apps", name: "Integration Resilience",
+    desc: "Analyzing failing or degraded integration code and its error output to find the defect and select a correction consistent with documented API error semantics. Defects include mishandled streaming events and terminal-event semantics, retry and fallback logic that does not distinguish Anthropic’s error classes (rate limits, overloaded, invalid request, timeout), and faulty multi-format ingestion through the Files API.",
+    groups: ["Analyzing failing or degraded integration code and its error output to find the defect", "Defects include", "that does not distinguish Anthropic’s error classes"],
+    topics: ["select a correction consistent with documented API error semantics", "mishandled streaming events and terminal-event semantics", "retry and fallback logic", "rate limits, overloaded, invalid request, timeout", "faulty multi-format ingestion through the Files API"] },
+
+  /* ---- Domain 3: Claude Code (8%) ---- */
+  "claude-code-operation": { d: "code", name: "Claude Code Operation",
+    desc: "Operating Claude Code correctly across the CLI, desktop, IDE, web, and mobile surfaces, including session management, the CLAUDE.md hierarchy and precedence, settings.json, permission modes, headless and streaming modes, and built-in commands.",
+    groups: ["Operating Claude Code correctly"],
+    topics: ["across the CLI, desktop, IDE, web, and mobile surfaces", "session management", "the CLAUDE.md hierarchy and precedence", "settings.json", "permission modes", "headless and streaming modes", "built-in commands"] },
+  "claude-code-extension": { d: "code", name: "Claude Code Customization and Extension",
+    desc: "Analyzing a repeatable team workflow to choose the extension mechanism that fits it, whether a Skill, plugin, Rules file, hook, subagent, or slash command, and authoring and packaging that extension for distribution.",
+    groups: ["Analyzing a repeatable team workflow", "whether a"],
+    topics: ["choose the extension mechanism that fits it", "Skill", "plugin", "Rules file", "hook", "subagent", "slash command", "authoring and packaging that extension for distribution"] },
+
+  /* ---- Domain 4: Eval, Testing, and Debugging (10%) ---- */
+  "eval-design": { d: "debug", name: "Evaluation Design",
+    desc: "Constructing an evaluation that measures a stated quality goal for a Claude application or component, including LLM-as-judge harnesses calibrated against human-labeled data, golden sets, regression tests, and behavioral checks, and selecting defensible metrics.",
+    groups: ["for a Claude application or component"],
+    topics: ["Constructing an evaluation that measures a stated quality goal", "LLM-as-judge harnesses calibrated against human-labeled data", "golden sets", "regression tests", "behavioral checks", "selecting defensible metrics"] },
+  "failure-diagnosis": { d: "debug", name: "Failure-Mode Diagnosis",
+    desc: "Analyzing a trace excerpt or reproduction to identify the failure mode, such as hallucination, refusal, under-acting, context loss, format drift, or inconsistent output; isolating whether it originates in the integration layer or in model output; and selecting a recovery that addresses the cause rather than the symptom.",
+    groups: ["such as"],
+    topics: ["Analyzing a trace excerpt or reproduction to identify the failure mode", "hallucination", "refusal", "under-acting", "context loss", "format drift", "inconsistent output", "isolating whether it originates in the integration layer or in model output", "selecting a recovery that addresses the cause rather than the symptom"] },
+
+  /* ---- Domain 5: Model Selection and Optimization (12%) ---- */
+  "generation-mechanics": { d: "models", name: "Generation Mechanics and Model Options",
+    desc: "Applying an understanding of tokens, context windows, sampling and non-determinism, and model options such as adaptive thinking and effort levels to predict, explain, and control an observed behavior.",
+    groups: ["Applying an understanding of", "model options such as"],
+    topics: ["tokens", "context windows", "sampling and non-determinism", "adaptive thinking", "effort levels", "predict, explain, and control an observed behavior"] },
+  "model-tier": { d: "models", name: "Model Tier Selection and Release Planning",
+    desc: "Evaluating model tier options across quality, latency, and cost against task requirements and binding constraints, justifying the selection, and planning for behavior change across model releases using regression evaluations.",
+    groups: ["Evaluating"],
+    topics: ["model tier options across quality, latency, and cost", "against task requirements and binding constraints", "justifying the selection", "planning for behavior change across model releases using regression evaluations"] },
+  "cost-optimization": { d: "models", name: "Cost Diagnosis and Optimization",
+    desc: "Analyzing usage or cost data to identify the dominant cost driver, selecting the optimization that addresses it, such as prompt caching (single, layered, and rolling breakpoints and checkpoint placement), batch processing, or token budgets, and quantifying the expected impact.",
+    groups: ["such as prompt caching"],
+    topics: ["Analyzing usage or cost data to identify the dominant cost driver", "selecting the optimization that addresses it", "single, layered, and rolling breakpoints and checkpoint placement", "batch processing", "token budgets", "quantifying the expected impact"] },
+
+  /* ---- Domain 6: Prompt and Context Engineering (15%) ---- */
+  "context-management": { d: "prompt", name: "Context Management for Long-Running Sessions",
+    desc: "Analyzing context bloat or drift in a long-running session or agent and selecting the management technique that restores intended behavior, such as compaction, tool-output pruning, subagent isolation, or criteria for starting a fresh session.",
+    groups: ["in a long-running session or agent", "such as"],
+    topics: ["Analyzing context bloat or drift", "selecting the management technique that restores intended behavior", "compaction", "tool-output pruning", "subagent isolation", "criteria for starting a fresh session"] },
+  "prompt-revision": { d: "prompt", name: "Prompt Revision",
+    desc: "Revising a prompt to close a gap between intended and actual output that regression evaluations have exposed, using instruction clarity, system-versus-user placement, zero-, single-, or multi-shot examples, output constraints, and input sanitization, closing the gap and keeping it closed.",
+    groups: ["using"],
+    topics: ["Revising a prompt to close a gap between intended and actual output that regression evaluations have exposed", "instruction clarity", "system-versus-user placement", "zero-, single-, or multi-shot examples", "output constraints", "input sanitization", "closing the gap and keeping it closed"] },
+  "structured-output": { d: "prompt", name: "Structured Output and Defensive Parsing",
+    desc: "Applying structured outputs with strict schema validation, response validation, and defensive parsing of free-text fallbacks to protect downstream code from malformed or unexpected model output.",
+    groups: ["Applying"],
+    topics: ["structured outputs with strict schema validation", "response validation", "defensive parsing of free-text fallbacks", "protect downstream code from malformed or unexpected model output"] },
+  "grounding": { d: "prompt", name: "Grounding and Source Citation",
+    desc: "Constructing a request that grounds answers in the supplied documents, cites their source, and returns ‘not found’ when the documents do not contain the answer. This includes deciding, based on corpus size, cost, and freshness, whether to supply the full document set in context or retrieve only the relevant passages.",
+    groups: ["Constructing a request that", "This includes deciding"],
+    topics: ["grounds answers in the supplied documents", "cites their source", "returns ‘not found’ when the documents do not contain the answer", "based on corpus size, cost, and freshness", "whether to supply the full document set in context or retrieve only the relevant passages"] },
+
+  /* ---- Domain 7: Security and Safety (8%) ---- */
+  "injection-defense": { d: "security", name: "Prompt Injection and Jailbreak Defense",
+    desc: "Analyzing the prompt-injection and jailbreak exposure of an agent that processes untrusted content, and selecting layered mitigations that prevent data leakage and unintended actions without breaking the agent’s function.",
     groups: [],
-    topics: ["Functional and infrastructure requirements", "business requirements and solution architecture"] },
-  "life-cycle": { d: "apps", name: "Systems Life Cycle", w: 28,
-    desc: "Systems life cycle management concepts and frameworks used to develop, implement, operate, and maintain IT systems.",
+    topics: ["Analyzing the prompt-injection and jailbreak exposure of an agent that processes untrusted content", "selecting layered mitigations", "that prevent data leakage and unintended actions", "without breaking the agent’s function"] },
+  "deterministic-guardrails": { d: "security", name: "Deterministic Guardrails and Least Privilege",
+    desc: "Applying guardrail layering, least privilege, and hooks as deterministic enforcement so that destructive actions cannot execute even under adversarial instruction.",
+    groups: ["Applying"],
+    topics: ["guardrail layering", "least privilege", "hooks as deterministic enforcement", "so that destructive actions cannot execute even under adversarial instruction"] },
+  "credentials": { d: "security", name: "API Key and Credential Handling",
+    desc: "Handling Anthropic API keys and credentials correctly in development and production, including server-side proxying rather than client embedding, workspace-scoped keys versus admin keys, environment separation, rotation, and access monitoring, without exposing any key beyond its intended scope.",
+    groups: ["Handling Anthropic API keys and credentials correctly in development and production"],
+    topics: ["server-side proxying rather than client embedding", "workspace-scoped keys versus admin keys", "environment separation", "rotation", "access monitoring", "without exposing any key beyond its intended scope"] },
+
+  /* ---- Domain 8: Tools and MCP (10%) ---- */
+  "tool-design": { d: "tools", name: "Tool Design and Response Shaping",
+    desc: "Implementing a tool for an integration need: a function schema, a description that drives correct invocation, response shaping so the model receives a minimal and actionable result, error handling, the choice of execution side, and an approval pattern, and assembling the tool set for performance.",
+    groups: ["Implementing a tool for an integration need"],
+    topics: ["a function schema", "a description that drives correct invocation", "response shaping so the model receives a minimal and actionable result", "error handling", "the choice of execution side", "an approval pattern", "assembling the tool set for performance"] },
+  "mcp-server": { d: "tools", name: "MCP Server Development and Integration",
+    desc: "Building, deploying, and integrating an MCP server into Claude applications and workflows, including its resources, tools, and prompts, the choice of transport (stdio or HTTP), and authentication.",
     groups: [],
-    topics: ["Systems life cycle management concepts and frameworks", "develop, implement, operate, and maintain IT systems"] },
-  "api-mechanics": { d: "apps", name: "Claude API Mechanics", w: 68,
-    desc: "Claude API behavior and mechanics, including messages, tools, streaming, vision, thinking, caching, invoking Claude through third-party vendors, Messages API data access patterns, batch API use, and tradeoffs between realtime and batch API selection.",
-    groups: ["Claude API behavior and mechanics"],
-    topics: ["messages", "tools", "streaming", "vision", "thinking", "caching", "invoking Claude through third-party vendors", "Messages API data access patterns", "batch API use", "tradeoffs between realtime and batch API selection"] },
-  "se-foundations": { d: "apps", name: "Software Engineering Foundations", w: 74,
-    desc: "Core software engineering principles and practices, including REST APIs, JSON, asynchronous programming, version control, SDLC integration, code review, and small- and large-scale refactoring.",
-    groups: ["Core software engineering principles and practices"],
-    topics: ["REST APIs", "JSON", "asynchronous programming", "version control", "SDLC integration", "code review", "small- and large-scale refactoring"] },
-  "app-design": { d: "apps", name: "Claude Application Design", w: 86,
-    desc: "Design considerations for building Claude applications, including how Claude interprets instructions across interfaces (Claude Code, Desktop, claude.ai, API, SDKs), content boundaries, schema design, session hygiene, and plugin management.",
-    groups: ["Design considerations for building Claude applications"],
-    topics: ["how Claude interprets instructions across interfaces (Claude Code, Desktop, claude.ai, API, SDKs)", "content boundaries", "schema design", "session hygiene", "plugin management"] },
-  "config-management": { d: "apps", name: "Configuration Management", w: 41,
-    desc: "Configuration management for Claude system components, including CLAUDE.md files, settings.json, model version pinning, prompt versioning, and plugin dependencies.",
-    groups: ["Configuration management for Claude system components"],
-    topics: ["CLAUDE.md files", "settings.json", "model version pinning", "prompt versioning", "plugin dependencies"] },
-
-  /* ---- Domain 3: Claude Code (3.1%) ---- */
-  "claude-code-operation": { d: "code", name: "Claude Code Operation", w: 31,
-    desc: "Claude Code core components (Rules, Skills, Commands, Agents, Agent Memory), features (session management, built-in and custom slash commands, headless mode, streaming mode, auto-mode), the CLAUDE.md hierarchy, repository initialization, and settings.json configuration.",
-    groups: ["Claude Code core components", "features"],
-    topics: ["Rules", "Skills", "Commands", "Agents", "Agent Memory", "session management", "built-in and custom slash commands", "headless mode", "streaming mode", "auto-mode", "the CLAUDE.md hierarchy", "repository initialization", "settings.json configuration"] },
-
-  /* ---- Domain 4: Eval, Testing, and Debugging (2.6%) ---- */
-  "debugging": { d: "debug", name: "Debugging and Error Handling", w: 26,
-    desc: "Debugging and error handling techniques for Claude applications, including error type identification, recovery strategy selection, trace analysis to identify failure modes, and problem origin isolation between the integration layer and model output.",
-    groups: ["Debugging and error handling techniques for Claude applications"],
-    topics: ["error type identification", "recovery strategy selection", "trace analysis to identify failure modes", "problem origin isolation between the integration layer and model output"] },
-
-  /* ---- Domain 5: Model Selection and Optimization (16.8%) ---- */
-  "llm-fundamentals": { d: "models", name: "LLM Fundamentals", w: 52,
-    desc: "Basic understanding of LLMs (tokens, context windows, sampling, non-determinism, next-token generation), model options (fast mode, extended thinking, adaptive thinking, effort levels), and fundamental prompting techniques (zero-shot, single-shot, multi-shot).",
-    groups: ["Basic understanding of LLMs", "model options", "fundamental prompting techniques"],
-    topics: ["tokens", "context windows", "sampling", "non-determinism", "next-token generation", "fast mode", "extended thinking", "adaptive thinking", "effort levels", "zero-shot", "single-shot", "multi-shot"] },
-  "technical-fundamentals": { d: "models", name: "Technical Fundamentals", w: 61,
-    desc: "Foundational technical concepts supporting AI application development, including basic engineering practices (integrating with SDKs that wrap REST APIs, websockets).",
-    groups: ["Foundational technical concepts supporting AI application development", "basic engineering practices"],
-    topics: ["integrating with SDKs that wrap REST APIs", "websockets"] },
-  "model-selection": { d: "models", name: "Model Selection and Tradeoffs", w: 27,
-    desc: "Claude model capabilities (Opus vs. Sonnet vs. Haiku use cases, adaptive thinking support), tradeoffs across quality/latency/cost parameters, and breaking behavior changes across model releases when selecting models for tasks.",
-    groups: ["Claude model capabilities", "when selecting models for tasks"],
-    topics: ["Opus vs. Sonnet vs. Haiku use cases", "adaptive thinking support", "tradeoffs across quality/latency/cost parameters", "breaking behavior changes across model releases"] },
-  "cost-tokens": { d: "models", name: "Cost and Token Management", w: 28,
-    desc: "Token budgeting and cost management techniques for Claude applications, including token usage tracking, cost modeling, and caching techniques (prompt caching, cache check-pointing) for cost optimization.",
-    groups: ["Token budgeting and cost management techniques for Claude applications", "caching techniques", "for cost optimization"],
-    topics: ["token usage tracking", "cost modeling", "prompt caching", "cache check-pointing"] },
-
-  /* ---- Domain 6: Prompt and Context Engineering (11.0%) ---- */
-  "context-engineering": { d: "prompt", name: "Context Engineering", w: 38,
-    desc: "Context and memory management techniques for Claude applications, including context window management, prevention of context drift and bloat (tool output pruning, compaction), and context isolation through subagents or multi-step agentic workflows.",
-    groups: ["Context and memory management techniques for Claude applications"],
-    topics: ["context window management", "prevention of context drift and bloat", "tool output pruning", "compaction", "context isolation through subagents or multi-step agentic workflows"] },
-  "prompt-engineering": { d: "prompt", name: "Prompt Engineering", w: 46,
-    desc: "Prompt engineering principles and methods (instruction clarity, few-shot examples, system versus user placement, output constraints, prompt and instruction placement across components, iterative refinement, prompt adjustment, input sanitization) when writing and iterating on prompts for Claude.",
-    groups: ["Prompt engineering principles and methods", "when writing and iterating on prompts for Claude"],
-    topics: ["instruction clarity", "few-shot examples", "system versus user placement", "output constraints", "prompt and instruction placement across components", "iterative refinement", "prompt adjustment", "input sanitization"] },
-  "output-handling": { d: "prompt", name: "Output Handling", w: 26,
-    desc: "Established patterns and techniques for producing, validating, and consuming Claude output, including structured output patterns, response validation, defensive parsing, and skepticism toward confident output.",
-    groups: ["Established patterns and techniques for producing, validating, and consuming Claude output"],
-    topics: ["structured output patterns", "response validation", "defensive parsing", "skepticism toward confident output"] },
-
-  /* ---- Domain 7: Security and Safety (8.1%) ---- */
-  "app-security": { d: "security", name: "AI Application Security", w: 32,
-    desc: "Data privacy and security best practices, including prompt injection awareness and mitigation, jailbreak defense, untrusted input handling, data leakage prevention, PII handling, and ensuring authentication, authorization, confidentiality, privacy, and integrity.",
-    groups: ["Data privacy and security best practices"],
-    topics: ["prompt injection awareness and mitigation", "jailbreak defense", "untrusted input handling", "data leakage prevention", "PII handling", "ensuring authentication, authorization, confidentiality, privacy, and integrity"] },
-  "guardrails": { d: "security", name: "Guardrails and Safe Deployment", w: 23,
-    desc: "Safe and responsible deployment practices (content policy, guardrail layering) and secure-by-design principles (privacy, identity and access management, least privilege).",
-    groups: ["Safe and responsible deployment practices", "secure-by-design principles"],
-    topics: ["content policy", "guardrail layering", "privacy", "identity and access management", "least privilege"] },
-  "hooks": { d: "security", name: "Claude Hooks", w: 10,
-    desc: "Leveraging hooks for guardrails and safety controls to prevent destructive actions within Claude applications.",
-    groups: [],
-    topics: ["Leveraging hooks for guardrails and safety controls", "prevent destructive actions within Claude applications"] },
-  "secrets": { d: "security", name: "Identity, Secrets, and Key Management", w: 16,
-    desc: "Managing secrets, credentials, and API keys across Claude development and production environments, including identity validation and authentication, access approval and level verification, and authorized access monitoring.",
-    groups: [],
-    topics: ["Managing secrets, credentials, and API keys across Claude development and production environments", "identity validation and authentication", "access approval and level verification", "authorized access monitoring"] },
-
-  /* ---- Domain 8: Tools and MCPs (10.6%) ---- */
-  "tool-implementation": { d: "tools", name: "Tool Implementation", w: 44,
-    desc: "Tool implementation practices for Claude applications, including tool use and function calling, configuration for external system interaction, tool description writing, error handling, tool usage patterns (agentic harness dispatch, client-side vs. server-side tools, approval patterns), and tool set construction best practices.",
-    groups: ["Tool implementation practices for Claude applications", "tool usage patterns"],
-    topics: ["tool use and function calling", "configuration for external system interaction", "tool description writing", "error handling", "agentic harness dispatch", "client-side vs. server-side tools", "approval patterns", "tool set construction best practices"] },
-  "mcp-server": { d: "tools", name: "MCP Server Development", w: 21,
-    desc: "MCP server development practices, including server authoring, deployment, integration with Claude applications, MCP resources, tools, and prompts, and communication patterns (stdio, sockets, client vs. server).",
-    groups: ["MCP server development practices", "communication patterns"],
-    topics: ["server authoring", "deployment", "integration with Claude applications", "MCP resources, tools, and prompts", "stdio", "sockets", "client vs. server"] },
-  "agentic-customization": { d: "tools", name: "Agentic Customization", w: 41,
-    desc: "Tradeoffs among built-in Tools, custom Tools, Skills, and MCPs for selecting and applying the appropriate approach for a given use case.",
-    groups: [],
-    topics: ["Tradeoffs among built-in Tools, custom Tools, Skills, and MCPs", "selecting and applying the appropriate approach for a given use case"] },
+    topics: ["Building, deploying, and integrating an MCP server into Claude applications and workflows", "its resources, tools, and prompts", "the choice of transport (stdio or HTTP)", "authentication"] },
+  "mechanism-selection": { d: "tools", name: "Capability Mechanism Selection",
+    desc: "Evaluating built-in tools, custom tools, Skills, and MCP servers for a use case, based on where the capability must live, who maintains it, and how Claude discovers and invokes it, and justifying the selection.",
+    groups: ["Evaluating", "for a use case, based on"],
+    topics: ["built-in tools, custom tools, Skills, and MCP servers", "where the capability must live", "who maintains it", "how Claude discovers and invokes it", "justifying the selection"] },
 };
 
 /** desc から groups と topics を取り除いたあとに残ってよい語（つなぎ）。
  *  ここに無い語が残ったら、項目を取りこぼしている ── check が落とす。 */
-export const GLUE = ["including", "and", "based", "on", "used", "to", "for"];
+export const GLUE = ["including", "and", "or", "to"];
 
 /** どの節がどのトピックを扱うか ＋ 本文の日本語に当てる正規表現。
  *  **ドメインを書くときに足す**（先に書くと、本文の書き方に合わず書き直しになる）。
  *  形: { "<スキルのキー>": { sections: ["節のid", …], topics: { "<topics の原文>": "正規表現" | ["正規表現", …] } } }
  *  正規表現は、そのスキルの sections の本文の中だけで照合する（関係のない節で偶然当たる穴を塞ぐ）。 */
 export const COVER = {
-  "llm-fundamentals": { sections: ["token", "window", "think", "shot"], topics: {
-    "tokens":                "トークンは、単語や文字の断片",
-    "next-token generation": "次の1トークンを確率で選ぶ",
-    "sampling":              "確率に従って1つ選ぶことを[^。]{0,10}サンプリング",
-    "non-determinism":       "非決定性",
-    "context windows":       "入力と出力の両方",
-    "fast mode":             "fast mode[^。]{0,40}(速さ|速く)",
-    "extended thinking":     "extended thinking[^。]{0,40}予算を決め",
-    "adaptive thinking":     "adaptive thinking[^。]{0,40}考える量をモデルが決める",
-    "effort levels":         "effort[^。]{0,60}low[^。]{0,10}max",
-    "zero-shot":             "zero-shot",
-    "single-shot":           "single-shot",
-    "multi-shot":            "multi-shot" } },
-  "technical-fundamentals": { sections: ["sdk", "wire"], topics: {
-    "integrating with SDKs that wrap REST APIs": ["SDK は、HTTP で API を呼ぶ手間を肩代わり", "POST /v1/messages"],
-    "websockets":                                "WebSocket[^。]{0,40}双方向" } },
-  "model-selection": { sections: ["choose"], topics: {
-    "Opus vs. Sonnet vs. Haiku use cases":             ["Opus", "Sonnet", "Haiku", "向く仕事"],
-    "adaptive thinking support":                       "adaptive thinking[^。]{0,40}モデルごと",
-    "tradeoffs across quality/latency/cost parameters": "能力・速さ・費用のかね合い",
-    "breaking behavior changes across model releases": "乗り換えで壊れる" } },
-  "cost-tokens": { sections: ["cost", "cache"], topics: {
-    "token usage tracking": "使用量の記録",
-    "cost modeling":        "見積もりの式",
-    "prompt caching":       "前半をキャッシュに置け",
-    "cache check-pointing": "キャッシュの区切り（cache check-pointing）" } },
-  "api-mechanics": { sections: ["cache", "blocks", "data", "stream", "batch"], topics: {
-    "messages":                                            "メッセージの列",
-    "tools":                                               "tool_use\\s+も\\s+tool_result\\s+も",
-    "streaming":                                           ["差分の種類", "途中で切れたら"],
-    "vision":                                              "画像を読ませる",
-    "thinking":                                            "thinking\\s+のブロック",
-    "caching":                                             "cache_control",
-    "invoking Claude through third-party vendors":         "他社のクラウド経由で呼ぶ",
-    "Messages API data access patterns":                   "資料を読ませる道は2つ",
-    "batch API use":                                       "custom_id",
-    "tradeoffs between realtime and batch API selection":  "すぐ答えが要るか" } },
-  "tool-implementation": { sections: ["define", "dispatch", "fail"], topics: {
-    "tool use and function calling":                  "ツール使用（関数呼び出し）",
-    "configuration for external system interaction":  "外のシステムにつなぐ設定",
-    "tool description writing":                       "「いつ使うか」を書く",
-    "error handling":                                 "is_error",
-    "agentic harness dispatch":                       "ハーネス",
-    "client-side vs. server-side tools":              ["クライアント側", "サーバ側"],
-    "approval patterns":                              "承認を挟む",
-    "tool set construction best practices":           "ツールの組をそろえる" } },
-  "mcp-server": { sections: ["mcp", "transport"], topics: {
-    "server authoring":                    "公式の SDK",
-    "deployment":                          "置き場所",
-    "integration with Claude applications": ["claude mcp add", "MCP コネクタ"],
-    "MCP resources, tools, and prompts":   ["Tools", "Resources", "Prompts"],
-    "stdio":                               "stdio",
-    "sockets":                             "ソケット",
-    "client vs. server":                   ["ホスト", "クライアント", "サーバ"] } },
-  "agentic-customization": { sections: ["builtin", "extend"], topics: {
-    "Tradeoffs among built-in Tools, custom Tools, Skills, and MCPs":      ["組み込みのツール", "自作のツール", "Skills", "MCP"],
-    "selecting and applying the appropriate approach for a given use case": "4つの手の選び方" } },
-  "prompt-engineering": { sections: ["place", "clear", "refine"], topics: {
-    "instruction clarity":                                "はっきり頼む",
-    "few-shot examples":                                  "例を見せる",
-    "system versus user placement":                       "指示は system に、材料は user に",
-    "output constraints":                                 "出力の制約",
-    "prompt and instruction placement across components": "部品ごとの置き場所",
-    "iterative refinement":                               "プロンプトを直していく手順",
-    "prompt adjustment":                                  "直す場所を選ぶ",
-    "input sanitization":                                 "入力を整えてから渡す" } },
-  "context-engineering": { sections: ["prune", "isolate"], topics: {
-    "context window management":              "窓は、大きさの決まった予算",
-    "prevention of context drift and bloat":  ["膨らむ", "ずれる"],
-    "tool output pruning":                    "ツールの結果を刈り込む",
-    "compaction":                             "会話を圧縮する",
-    "context isolation through subagents or multi-step agentic workflows": ["子に切り出す", "段階に分ける"] } },
-  "output-handling": { sections: ["struct", "doubt"], topics: {
-    "structured output patterns":         "output_config\\.format",
-    "response validation":                "中身は確かめる",
-    "defensive parsing":                  "壊れた出力に備える",
-    "skepticism toward confident output": "自信のある出力ほど疑う" } },
-  "agent-architecture": { sections: ["workflow", "supervisor"], topics: {
-    "the decision criteria for using a workflow versus an agent": "手順を先に決めておけるか",
-    "the structure of manager/supervisor hierarchies":           "監督役を置く形",
-    "the role of subagents in improving task execution":         "子に任せると良くなること" } },
-  "agent-patterns": { sections: ["loop", "memory", "framework"], topics: {
-    "tool-use loops":            "ループの骨組み",
-    "sub-agents":                "子の窓で済ませ",
-    "memory":                    "記憶のツール",
-    "context-window management": "窓の中身を入れ替え",
-    "agentic abstraction frameworks (e.g., Strands, LangGraph, PydanticAI)": ["Strands", "LangGraph", "PydanticAI"] } },
-  "agent-construction": { sections: ["agentsdk", "harness", "deploy", "hooks"], topics: {
-    "the Claude Agent SDK":             "Agent SDK は、Claude Code",
-    "custom agent loops and harnesses": ["ハーネス", "3つの作り方"],
-    "managed agent deployment models (self-hosted vs. Anthropic-hosted)": ["Managed Agents", "実行は手元", "全部自前"],
-    "hooks for deterministic actions":  ["フック", "決定的"] } },
-  "se-foundations": { sections: ["rest", "async", "change", "refactor"], topics: {
-    "REST APIs":                "REST は、Web の API",
-    "JSON":                     "JSON の形",
-    "asynchronous programming":           "非同期処理",
-    "version control":                    "ブランチ",
-    "SDLC integration":                   "開発工程",
-    "code review":                        "レビューする",
-    "small- and large-scale refactoring": ["小さな書き換え", "大きな作り直し"] } },
-  "requirements": { sections: ["require"], topics: {
-    "Functional and infrastructure requirements":      ["機能の要件", "基盤の要件"],
-    "business requirements and solution architecture": ["業務の要件", "ソリューションアーキテクチャ"] } },
-  "life-cycle": { sections: ["lifecycle"], topics: {
-    "Systems life cycle management concepts and frameworks": ["ライフサイクル管理", "進め方の3つの型"],
-    "develop, implement, operate, and maintain IT systems":  ["開発", "導入", "運用", "保守"] } },
-  "app-design": { sections: ["surface", "boundary", "schema", "session"], topics: {
-    "how Claude interprets instructions across interfaces (Claude Code, Desktop, claude.ai, API, SDKs)": ["前から入っている指示", "Desktop", "Agent SDK"],
-    "content boundaries": ["置き場所で示", "出力の境目"],
-    "schema design":      ["逃げ道", "道具の結果の形"],
-    "session hygiene":    ["/clear", "始め直"],
-    "plugin management":  ["/plugin", "enabledPlugins"] } },
-  "config-management": { sections: ["config", "version"], topics: {
-    "CLAUDE.md files":       ["CLAUDE.md", "つなげて読む"],
-    "settings.json":         ["settings.json", "強いほうが勝つ"],
-    "model version pinning": "モデルの ID と、引退",
-    "prompt versioning":     "前の版と同じテスト",
-    "plugin dependencies":   "dependencies" } },
-  "claude-code-operation": { sections: ["parts", "run"], topics: {
-    "Rules":                              ".claude/rules",
-    "Skills":                             "SKILL.md",
-    "Commands":                           ".claude/commands",
-    "Agents":                             ".claude/agents",
-    "Agent Memory":                       "MEMORY.md",
-    "session management":                 ["--continue", "--fork-session"],
-    "built-in and custom slash commands": ["/compact", "/名前"],
-    "headless mode":                      "対話なしで動かす",
-    "streaming mode":                     "stream-json",
-    "auto-mode":                          "分類器",
-    "the CLAUDE.md hierarchy":            "CLAUDE.md の階層",
-    "repository initialization":          "/init",
-    "settings.json configuration":        "settings.json で決めておく" } },
-  "app-security": { sections: ["inject", "leak"], topics: {
-    "prompt injection awareness and mitigation": "間接のインジェクション",
-    "jailbreak defense":                         "ジェイルブレイクへの守り",
-    "untrusted input handling":                  "信頼しないデータ",
-    "data leakage prevention":                   "漏れる道",
-    "PII handling":                              "個人情報の扱い",
-    "ensuring authentication, authorization, confidentiality, privacy, and integrity": ["認証", "認可", "機密性", "完全性", "プライバシー"] } },
-  "guardrails": { sections: ["layer"], topics: {
-    "content policy":                 "使用ポリシー",
-    "guardrail layering":             "層を重ね",
-    "privacy":                        "プライバシー",
-    "identity and access management": "ID と権限の管理",
-    "least privilege":                "最小権限" } },
-  "hooks": { sections: ["hookstop"], topics: {
-    "Leveraging hooks for guardrails and safety controls":    ["PreToolUse", "exit 2"],
-    "prevent destructive actions within Claude applications": "取り返しのつかない操作" } },
-  "secrets": { sections: ["secret"], topics: {
-    "Managing secrets, credentials, and API keys across Claude development and production environments": ["開発", "本番", "シークレットマネージャ"],
-    "identity validation and authentication": "Workload Identity Federation",
-    "access approval and level verification": "役割",
-    "authorized access monitoring":           "使われ方を見張る" } },
-  "debugging": { sections: ["errors", "trace"], topics: {
-    "error type identification":   "invalid_request_error",
-    "recovery strategy selection": "再試行の決まり",
-    "trace analysis to identify failure modes": "トレース",
-    "problem origin isolation between the integration layer and model output": ["繋ぎ込み", "モデルの出力"] } },
+  "runtime-selection":        { sections: ["workflow", "supervisor", "deploy"], topics: {} },
+  "agent-sdk-hooks":          { sections: ["agentsdk", "harness", "hooks"], topics: {} },
+  "agent-diagnosis":          { sections: ["loop", "memory", "diagnose"], topics: {} },
+  "messages-api":             { sections: ["sdk", "cache", "blocks", "data", "stream", "batch"], topics: {} },
+  "app-boundary":             { sections: ["surface", "boundary", "schema", "session"], topics: {} },
+  "config-sdlc":              { sections: ["config", "version", "ci"], topics: {} },
+  "integration-resilience":   { sections: ["sdk", "errors", "repair"], topics: {} },
+  "claude-code-operation":    { sections: ["parts", "run", "places"], topics: {} },
+  "claude-code-extension":    { sections: ["pickext", "pack"], topics: {} },
+  "eval-design":              { sections: ["evalgoal", "golden", "judge", "regress"], topics: {} },
+  "failure-diagnosis":        { sections: ["modes", "trace"], topics: {} },
+  "generation-mechanics":     { sections: ["token", "window", "think", "control"], topics: {} },
+  "model-tier":               { sections: ["choose"], topics: {} },
+  "cost-optimization":        { sections: ["cost", "cache", "spend"], topics: {} },
+  "context-management":       { sections: ["prune", "isolate", "fresh"], topics: {} },
+  "prompt-revision":          { sections: ["place", "clear", "refine"], topics: {} },
+  "structured-output":        { sections: ["struct"], topics: {} },
+  "grounding":                { sections: ["ground", "cite"], topics: {} },
+  "injection-defense":        { sections: ["inject", "leak"], topics: {} },
+  "deterministic-guardrails": { sections: ["layer", "hookstop"], topics: {} },
+  "credentials":              { sections: ["secret"], topics: {} },
+  "tool-design":              { sections: ["define", "dispatch", "shape", "fail"], topics: {} },
+  "mcp-server":               { sections: ["mcp", "transport"], topics: {} },
+  "mechanism-selection":      { sections: ["builtin", "extend"], topics: {} },
 };
 
-/** 7. How to Prepare ─ 原文の項目。k は表の1列目の短いラベル、ja は要旨、sections は対応する節（〈受験の準備〉に差し込む） */
+/** 6. How to Prepare ─ 原文の項目。k は表の1列目の短いラベル、ja は要旨、sections は対応する節（〈受験の準備〉に差し込む） */
 export const PREPARE = [
-  { k: "自己評価", ja: "ブループリント（§6）を読み、スキルごとに自分の理解を確かめる。トップの表の「扱う項」から各項へ戻れる",
-    en: "Study the exam blueprint in Section 6 and self-assess against each objective", sections: [] },
-  { k: "文書を読む", ja: "API・モデル・プロンプト・Claude Code・Skills・MCP の公式ドキュメントを読む",
-    en: "Review official Anthropic documentation for the Claude API, models, prompt engineering, Claude Code, Skills, and MCP", sections: ["blocks", "choose", "clear", "parts", "extend", "mcp"] },
-  { k: "1つ作る", ja: "API を使い、道具を1つ以上つなぎ、プロンプトと文脈を整え、簡単な守りと評価を入れたアプリを、作って動かす",
-    en: "Build and operate at least one Claude application that exercises the API, integrates one or more tools, applies basic prompt and context engineering, and includes simple security and evaluation practices", sections: ["loop", "dispatch", "place", "prune", "inject", "refine"] },
-  { k: "練習する", ja: "プロンプトと system・エージェントとワークフロー・Claude Code の設定・トークンと費用・ガードレール・自作の道具や MCP サーバを、手を動かして練習する",
-    en: "Practice the developer competencies: writing prompts and system instructions, building agents and workflows, configuring Claude Code, managing tokens and cost, implementing guardrails, and creating custom tools or MCP servers", sections: ["place", "workflow", "run", "cost", "layer", "define", "mcp"] },
-  { k: "例題を解く", ja: "例題（§8）を解き、設問の形に慣れる",
-    en: "Complete the sample questions in Section 8 to familiarize yourself with item style", sections: ["samples"] },
+  { k: "自己評価", ja: "ブループリント（§5）を読み、スキルごとに自分の理解を確かめる。トップの表の「扱う項」から各項へ戻れる",
+    en: "Study the exam blueprint in Section 5 and self-assess against each objective", sections: [] },
+  { k: "文書を読む", ja: "API・Agent SDK・Managed Agents・Claude Code・MCP の公式ドキュメントと技術記事を読む。Anthropic の API と、他社のクラウド経由との違いも見ておく",
+    en: "Review official Anthropic documentation and engineering guidance for the Claude Developer Platform (Messages API, Claude Agent SDK, and Claude Managed Agents), Claude Code (including Skills, plugins, Rules files, hooks, and subagents), and MCP, as well as the differences between first-party API and cloud-platform deployments", sections: ["blocks", "data", "agentsdk", "deploy", "pickext", "mcp"] },
+  { k: "1つ作る", ja: "道具を使うエージェントかワークフローを1つ作って出す。自作の道具か MCP サーバ・構造化出力・キャッシュ・golden set での評価・決定的な守りを入れる",
+    en: "Build and ship at least one tool-using Claude agent or workflow, with the Claude Agent SDK or a custom harness, that includes custom tools or an MCP server, structured outputs, prompt caching, an evaluation run against a golden set, and deterministic guardrails", sections: ["agentsdk", "harness", "define", "struct", "cache", "golden", "hookstop"] },
+  { k: "練習する", ja: "組み方の判断・Messages API のやり取りの読み書き・トレースとエラーからの診断・judge の較正・キャッシュの区切り・プロンプトの直し・資料に基づく答え・手段の選び分けを、手を動かして練習する",
+    en: "Practice the Foundations competencies: deciding between workflow and agentic architectures, reading and writing correct Messages API interactions, diagnosing integration and agent failures from traces and error output, calibrating an LLM-as-judge evaluator against human labels, placing prompt-cache breakpoints, revising a failing prompt, grounding answers in supplied documents, and selecting the right capability mechanism among tools, Skills, and MCP", sections: ["workflow", "blocks", "repair", "diagnose", "judge", "cache", "refine", "ground", "extend"] },
+  { k: "例題を解く", ja: "例題（§7）を解き、設問の形に慣れる",
+    en: "Complete the sample questions in Section 7 to familiarize yourself with item style", sections: ["samples"] },
 ];
 
-/** 8. Sample Questions ─ 公式の例題3問（どれも4択で、正解はすべて B）。
+/** 7. Sample Questions ─ 公式の例題3問（どれも4択で、正解はすべて B）。
  *  **設問文・選択肢・解説の訳は持たない。** 公式の例題そのものなので、訳して載せない。
  *  ここに持つのは「何を問うているか」「誤答がどの型か」「どの節に戻ればよいか」だけ。
  *
  *  TRAPS は、3問9個の誤答を**公式の解説の言葉で**分類したもの（en は解説の原文）。
  *  件数は SAMPLES から導出する（ここに書かない）。 */
 export const TRAPS = {
+  mask:  { ja: "症状を隠すだけ",
+           sign: "上限を上げて起きにくくする／機能をやめて見えなくする／逃げ道の道具を足す",
+           why: "回数が減ったり見えなくなったりするだけで、<b>原因はそのまま残る</b>",
+           en: "reduces how often truncation occurs but does not detect it" },
   lever: { ja: "効かないつまみを回す",
-           sign: "並列にする／max_tokens を下げる／temperature を上げる",
-           why: "動かしているのは、<b>問われている軸とは別のつまみ</b>",
-           en: "does not address the batch-versus-realtime tradeoff" },
-  model: { ja: "モデルの大小で片づける",
-           sign: "いちばん小さいモデルにする／大きいモデルにする",
-           why: "モデルを替えても<b>仕組みの問題は残る</b>。指示に従順なモデルほど注入に弱いこともある",
-           en: "a more instruction-following model (D) can be more susceptible, not less" },
-  ask:   { ja: "頼んで守らせる",
-           sign: "<code>system</code> に「〜しないで」と書く",
-           why: "お願いは<b>強制力のある制御ではない</b>",
-           en: "a polite request (C) is not an enforceable control" },
-  reuse: { ja: "その場しのぎで使い回せない",
-           sign: "プロンプトに書き込む／データを毎回貼る",
-           why: "動きはするが、<b>使い回せず保守もできない</b>。貼ったデータは古くなり窓を食う",
-           en: "Hard-coding logic into prompts (A) is neither reusable nor maintainable" },
-  fact:  { ja: "事実で消える",
-           sign: "組み込みツールが何でも届く、のような機能の誤解",
-           why: "知っていれば読んだ瞬間に消える。<b>考える前に、まずこれを外す</b>",
-           en: "built-in tools (D) do not automatically reach arbitrary internal APIs" },
+           sign: "一度も当たらないキャッシュの寿命を延ばす／道具の使用を強制する",
+           why: "動かしているのは、<b>壊れている所とは別のつまみ</b>",
+           en: "cannot help entries that are never matched" },
+  cond:  { ja: "条件を破って得をする",
+           sign: "小さいモデルに替える／プロンプトを削る",
+           why: "費用は下がるが、設問の<b>「動作を変えずに」という条件を破る</b>",
+           en: "changes behavior and quality" },
+  retry: { ja: "種類を取り違える",
+           sign: "短い応答が来たら、間を空けて再試行する",
+           why: "何度送っても同じ所で止まるものを、<b>一時的な失敗として扱っている</b>",
+           en: "treats a deterministic stop condition as a transient failure" },
+  ask:   { ja: "離れた所で頼む",
+           sign: "<code>system</code> に「いつも〜すること」と書き足す",
+           why: "一般的なお願いは、<b>問題の起きている場所（道具の説明）を直すより弱い</b>",
+           en: "is weaker than guidance attached to the tool itself" },
 };
 
 /** 3問。d は原文のラベルのドメイン、answer は正解の記号、traps は誤答3つの型（A・C・D の順）、
- *  sections は間違えたときの戻り先（まとめを書くときに足す）。 */
+ *  sections は間違えたときの戻り先。 */
 export const SAMPLES = [
-  { n: 1, d: "apps",     answer: "B", ja: "急がない大量処理を、いちばん安く回す",           traps: ["lever", "lever", "model"], sections: ["batch", "cost"] },
-  { n: 2, d: "security", answer: "B", ja: "読み込んだページに仕込まれた指示を、効かせない", traps: ["lever", "ask", "model"],   sections: ["inject", "boundary"] },
-  { n: 3, d: "tools",    answer: "B", ja: "社内の REST API を、複数のアプリから使い回す",   traps: ["reuse", "reuse", "fact"],  sections: ["mcp", "extend"] },
+  { n: 1, d: "apps",   answer: "B", ja: "逐次で受けた長い答えが、途中で切れたまま完了に見える",   traps: ["mask", "mask", "retry"], sections: ["stream", "repair"] },
+  { n: 2, d: "models", answer: "B", ja: "キャッシュを付けたのに読み出しが起きず、費用が下がらない", traps: ["lever", "cond", "cond"], sections: ["cache", "spend"] },
+  { n: 3, d: "tools",  answer: "B", ja: "道具の引数に、ID ではなく名前が入ってしまう",             traps: ["ask", "lever", "mask"],  sections: ["define", "fail"] },
 ];
 
-/** 8. Sample Questions の設問文から抜いた、**正解を決める限定語**。
+/** 7. Sample Questions の設問文から抜いた、**正解を決める限定語**。
  *  訳ではなく「何を要求しているか」を書く ── ここを取り違えると、妥当な選択肢でも誤答になる。 */
 export const QUALIFIERS = [
-  { en: "Which approach <b>best fits</b> the requirement?", ja: "要件にいちばん合うのは", note: "正しいかどうかではなく、<b>書かれた条件（費用・急ぎ・使い回し）に合うか</b>で選ぶ" },
-  { en: "Which mitigation is <b>most effective</b>?",        ja: "いちばん効く対策は",     note: "<b>強制力のある手</b>が勝つ。頼むだけの手や、関係のないつまみは効かない" },
+  { en: "Which change <b>most directly fixes the defect</b>?", ja: "不具合をいちばん直接直すのは", note: "起きにくくする手や見えなくする手ではなく、<b>原因そのものを直す手</b>を選ぶ" },
+  { en: "Which change produces the <b>largest cost reduction without changing the model’s behavior</b>?", ja: "モデルの動作を変えずに、費用がいちばん下がるのは", note: "<b>条件（動作を変えない）を満たすものだけを残してから</b>、効果の大きさで比べる" },
+  { en: "Which revision <b>most reliably corrects the behavior</b>?", ja: "振る舞いをいちばん確実に正すのは", note: "頼むだけの手より、<b>Claude が判断するときに読む場所（道具の説明や形）を直す手</b>が勝つ" },
 ];
 
 /** この教材の日本語 ⇄ 公式の英語。**英語は原文（DOMAINS・SKILLS・PREPARE・QUOTES）からしか取らない。**
- *  d は所属ドメイン（DOMAINS のキー）。ドメインを書くときに足す。 */
+ *  d は所属ドメイン（DOMAINS のキー）。 */
 export const GLOSSARY = [
-  { d: "models", en: "next-token generation",                           ja: "次の1トークンの生成" },
-  { d: "models", en: "sampling",                                        ja: "サンプリング（確率に従った選び方）" },
-  { d: "models", en: "non-determinism",                                 ja: "非決定性（同じ入力でも出力が揺れる性質）" },
-  { d: "models", en: "context windows",                                 ja: "窓（一度に扱えるトークンの上限）" },
-  { d: "models", en: "extended thinking",                               ja: "予算を決めて考えさせる方式" },
-  { d: "models", en: "adaptive thinking",                               ja: "考える量をモデルが決める方式" },
-  { d: "models", en: "effort levels",                                   ja: "力の入れ具合の段階" },
-  { d: "models", en: "fast mode",                                       ja: "同じモデルを速く動かす指定" },
-  { d: "models", en: "multi-shot",                                      ja: "例を複数見せる頼み方" },
-  { d: "models", en: "integrating with SDKs that wrap REST APIs",       ja: "REST API を包む SDK での接続" },
-  { d: "models", en: "websockets",                                      ja: "双方向の常時接続（WebSocket）" },
-  { d: "models", en: "tradeoffs across quality/latency/cost parameters", ja: "品質・待ち時間・費用のかね合い" },
-  { d: "models", en: "breaking behavior changes across model releases", ja: "版の更新による挙動の破壊的な変化" },
-  { d: "models", en: "token usage tracking",                            ja: "トークン使用量の記録" },
-  { d: "models", en: "cost modeling",                                   ja: "費用の見積もり" },
-  { d: "models", en: "prompt caching",                                  ja: "プロンプトキャッシュ" },
-  { d: "models", en: "cache check-pointing",                            ja: "キャッシュの区切りの置き方" },
+  { d: "agents", en: "a workflow or an agentic architecture",    ja: "ワークフローかエージェントか" },
+  { d: "agents", en: "error tolerance",                          ja: "誤りをどこまで許せるか（許容度）" },
+  { d: "agents", en: "audit constraints",                        ja: "監査からの制約" },
+  { d: "agents", en: "orchestrator",                             ja: "監督役（仕事を割ってまとめる側）" },
+  { d: "agents", en: "subagent decomposition",                   ja: "子への仕事の分け方" },
+  { d: "agents", en: "self-hosted harness",                      ja: "自分の基盤で動かすハーネス" },
+  { d: "agents", en: "managed, sandboxed agent runtime",         ja: "任せて動かす、隔離された実行環境" },
+  { d: "agents", en: "agent definitions",                        ja: "エージェントの定義" },
+  { d: "agents", en: "execute deterministically",                ja: "決定的な実行（毎回必ず走ること）" },
+  { d: "agents", en: "at the model’s discretion",                ja: "モデルの裁量" },
+  { d: "agents", en: "misbehaving agent",                        ja: "期待どおりに動かないエージェント" },
+  { d: "agents", en: "tool-use loop termination",                ja: "ツールを使うループの止め方" },
+  { d: "agents", en: "subagent isolation",                       ja: "子の窓への切り分け" },
+  { d: "agents", en: "context-window management",                ja: "窓の管理" },
 
-  { d: "tools", en: "tool use and function calling",                     ja: "ツール使用（関数呼び出し）" },
-  { d: "tools", en: "tool description writing",                          ja: "ツールの説明の書き方" },
-  { d: "tools", en: "tool set construction best practices",              ja: "ツールの組のそろえ方" },
-  { d: "tools", en: "agentic harness dispatch",                          ja: "ハーネスによる呼び出しの振り分け" },
-  { d: "tools", en: "client-side vs. server-side tools",                 ja: "クライアント側とサーバ側のツール" },
-  { d: "tools", en: "approval patterns",                                 ja: "承認の挟み方" },
-  { d: "tools", en: "server authoring",                                  ja: "MCP サーバの作成" },
-  { d: "tools", en: "MCP resources, tools, and prompts",                 ja: "MCP の Resources・Tools・Prompts" },
-  { d: "tools", en: "stdio",                                             ja: "標準入出力でのつなぎ方（stdio）" },
-  { d: "tools", en: "Tradeoffs among built-in Tools, custom Tools, Skills, and MCPs", ja: "組み込み・自作・Skills・MCP の使い分け" },
+  { d: "apps", en: "message structure",                          ja: "メッセージの形" },
+  { d: "apps", en: "stop reasons",                               ja: "止まった理由" },
+  { d: "apps", en: "realtime and batch processing",              ja: "通常の呼び出しと Batch" },
+  { d: "apps", en: "different surfaces",                         ja: "入口ごとの違い" },
+  { d: "apps", en: "application boundary",                       ja: "アプリの境目" },
+  { d: "apps", en: "configuration artifacts",                    ja: "設定のファイル類" },
+  { d: "apps", en: "model version pinning",                      ja: "モデルの版の固定" },
+  { d: "apps", en: "prompt versioning",                          ja: "プロンプトの版管理" },
+  { d: "apps", en: "plugin dependencies",                        ja: "プラグインの依存関係" },
+  { d: "apps", en: "CI integration",                             ja: "CI への組み込み" },
+  { d: "apps", en: "terminal-event semantics",                   ja: "終わりを表すイベントの意味" },
+  { d: "apps", en: "retry and fallback logic",                   ja: "再試行と、代わりの手への切り替え" },
+  { d: "apps", en: "error classes",                              ja: "エラーの種類" },
+  { d: "apps", en: "multi-format ingestion",                     ja: "いろいろな形式のファイルの取り込み" },
 
-  { d: "prompt", en: "instruction clarity",                                ja: "指示のはっきりさ" },
-  { d: "prompt", en: "few-shot examples",                                  ja: "少数の例（few-shot）" },
-  { d: "prompt", en: "system versus user placement",                       ja: "system と user の置き分け" },
-  { d: "prompt", en: "output constraints",                                 ja: "出力の制約" },
-  { d: "prompt", en: "prompt and instruction placement across components", ja: "部品ごとの指示の置き場所" },
-  { d: "prompt", en: "iterative refinement",                               ja: "結果を見ながらの手直し" },
-  { d: "prompt", en: "input sanitization",                                 ja: "渡す前の入力の整え方" },
-  { d: "prompt", en: "prevention of context drift and bloat",              ja: "文脈のずれと膨らみの防止" },
-  { d: "prompt", en: "tool output pruning",                                ja: "ツールの結果の刈り込み" },
-  { d: "prompt", en: "compaction",                                         ja: "圧縮（会話を要約に置き換えること）" },
-  { d: "prompt", en: "context isolation",                                  ja: "文脈の切り分け" },
-  { d: "prompt", en: "structured output patterns",                         ja: "構造化出力の型" },
-  { d: "prompt", en: "response validation",                                ja: "応答の検証" },
-  { d: "prompt", en: "defensive parsing",                                  ja: "壊れた出力に備えた読み取り" },
-  { d: "prompt", en: "skepticism toward confident output",                 ja: "自信のある出力への疑い" },
+  { d: "code", en: "hierarchy and precedence",                   ja: "階層と、重なったときの優先順" },
+  { d: "code", en: "permission modes",                           ja: "権限のモード" },
+  { d: "code", en: "headless and streaming modes",               ja: "対話なしの実行と、逐次の出力" },
+  { d: "code", en: "built-in commands",                          ja: "組み込みのコマンド" },
+  { d: "code", en: "repeatable team workflow",                   ja: "チームで繰り返す仕事" },
+  { d: "code", en: "extension mechanism",                        ja: "拡張の手段" },
+  { d: "code", en: "packaging that extension for distribution",  ja: "配るためのまとめ方" },
 
-  { d: "agents", en: "a workflow versus an agent",         ja: "ワークフローかエージェントかの判断" },
-  { d: "agents", en: "manager/supervisor hierarchies",     ja: "監督役を置く階層" },
-  { d: "agents", en: "subagents",                          ja: "子（別の窓で動くエージェント）" },
-  { d: "agents", en: "tool-use loops",                     ja: "ツールを使うループ" },
-  { d: "agents", en: "memory",                             ja: "記憶（窓の外に残すメモ）" },
-  { d: "agents", en: "agentic abstraction frameworks",     ja: "エージェントの枠組み" },
-  { d: "agents", en: "custom agent loops and harnesses",   ja: "自前のループとハーネス" },
-  { d: "agents", en: "self-hosted vs. Anthropic-hosted",   ja: "自前で動かすか、Anthropic が動かすか" },
-  { d: "agents", en: "hooks for deterministic actions",    ja: "決まった処理を必ず行うフック" },
+  { d: "debug", en: "stated quality goal",                       ja: "言葉にした品質の目標" },
+  { d: "debug", en: "LLM-as-judge",                              ja: "LLM に採点させる評価（judge）" },
+  { d: "debug", en: "calibrated against human-labeled data",     ja: "人の採点に合わせた較正" },
+  { d: "debug", en: "golden sets",                               ja: "正解を付けた評価の例（golden set）" },
+  { d: "debug", en: "regression tests",                          ja: "できていたことが壊れていないかのテスト（回帰テスト）" },
+  { d: "debug", en: "behavioral checks",                         ja: "振る舞いのチェック" },
+  { d: "debug", en: "defensible metrics",                        ja: "理由を説明できる指標" },
+  { d: "debug", en: "failure mode",                              ja: "失敗の型" },
+  { d: "debug", en: "hallucination",                             ja: "ハルシネーション（事実でない、もっともらしい出力）" },
+  { d: "debug", en: "refusal",                                   ja: "拒否" },
+  { d: "debug", en: "under-acting",                              ja: "するべきことをしない状態（行動不足）" },
+  { d: "debug", en: "context loss",                              ja: "文脈の喪失" },
+  { d: "debug", en: "format drift",                              ja: "形のずれ" },
+  { d: "debug", en: "integration layer",                         ja: "繋ぎ込みの側" },
+  { d: "debug", en: "the cause rather than the symptom",         ja: "症状ではなく原因" },
 
-  { d: "apps", en: "invoking Claude through third-party vendors",         ja: "他社のクラウド経由での呼び出し" },
-  { d: "apps", en: "Messages API data access patterns",                   ja: "Messages API への資料の渡し方" },
-  { d: "apps", en: "tradeoffs between realtime and batch API selection",  ja: "通常の呼び出しと Batch の選び分け" },
-  { d: "apps", en: "asynchronous programming",                            ja: "非同期処理" },
-  { d: "apps", en: "version control",                                     ja: "バージョン管理" },
-  { d: "apps", en: "SDLC integration",                                    ja: "開発工程への組み込み" },
-  { d: "apps", en: "code review",                                         ja: "コードレビュー" },
-  { d: "apps", en: "small- and large-scale refactoring",                  ja: "小さな書き換えと大きな作り直し" },
-  { d: "apps", en: "Functional and infrastructure requirements",          ja: "機能の要件と基盤の要件" },
-  { d: "apps", en: "business requirements and solution architecture",    ja: "業務の要件と全体の構成" },
-  { d: "apps", en: "Systems life cycle management",                       ja: "システムのライフサイクル管理" },
-  { d: "apps", en: "how Claude interprets instructions across interfaces", ja: "入口ごとの指示の読まれ方" },
-  { d: "apps", en: "content boundaries",                                  ja: "指示とデータの境目" },
-  { d: "apps", en: "schema design",                                       ja: "入出力の形の設計" },
-  { d: "apps", en: "session hygiene",                                     ja: "セッションの衛生" },
-  { d: "apps", en: "plugin management",                                   ja: "プラグインの管理" },
-  { d: "apps", en: "model version pinning",                               ja: "モデルの版の固定" },
-  { d: "apps", en: "prompt versioning",                                   ja: "プロンプトの版管理" },
-  { d: "apps", en: "plugin dependencies",                                 ja: "プラグインの依存関係" },
+  { d: "models", en: "context windows",                          ja: "窓（一度に扱えるトークンの上限）" },
+  { d: "models", en: "sampling and non-determinism",             ja: "確率に従った選び方と、出力の揺れ" },
+  { d: "models", en: "adaptive thinking",                        ja: "考える量をモデルが決める方式" },
+  { d: "models", en: "effort levels",                            ja: "力の入れ具合の段階" },
+  { d: "models", en: "model tier",                               ja: "モデルの区分" },
+  { d: "models", en: "binding constraints",                      ja: "外せない制約" },
+  { d: "models", en: "behavior change across model releases",    ja: "版の更新による挙動の変化" },
+  { d: "models", en: "regression evaluations",                   ja: "前の版と比べる評価（回帰評価）" },
+  { d: "models", en: "dominant cost driver",                     ja: "費用のいちばん大きな原因" },
+  { d: "models", en: "breakpoints",                              ja: "キャッシュの区切り" },
+  { d: "models", en: "token budgets",                            ja: "トークンの予算" },
+  { d: "models", en: "quantifying the expected impact",          ja: "見込まれる効果の数値化" },
 
-  { d: "code", en: "Claude Code core components",         ja: "Claude Code の部品" },
-  { d: "code", en: "Agent Memory",                        ja: "エージェントの記憶" },
-  { d: "code", en: "session management",                  ja: "セッションの管理" },
-  { d: "code", en: "built-in and custom slash commands",  ja: "組み込みと自作のスラッシュコマンド" },
-  { d: "code", en: "headless mode",                       ja: "対話なしの実行" },
-  { d: "code", en: "streaming mode",                      ja: "逐次の出力" },
-  { d: "code", en: "auto-mode",                           ja: "自動で判定するモード（auto）" },
-  { d: "code", en: "the CLAUDE.md hierarchy",             ja: "CLAUDE.md の階層" },
-  { d: "code", en: "repository initialization",           ja: "リポジトリの初期化" },
-  { d: "code", en: "settings.json configuration",         ja: "settings.json の設定" },
+  { d: "prompt", en: "context bloat or drift",                   ja: "文脈の膨らみとずれ" },
+  { d: "prompt", en: "compaction",                               ja: "圧縮（会話を要約に置き換えること）" },
+  { d: "prompt", en: "tool-output pruning",                      ja: "ツールの結果の刈り込み" },
+  { d: "prompt", en: "criteria for starting a fresh session",    ja: "新しいセッションで始め直す基準" },
+  { d: "prompt", en: "system-versus-user placement",             ja: "system と user の置き分け" },
+  { d: "prompt", en: "multi-shot examples",                      ja: "いくつも見せる例" },
+  { d: "prompt", en: "output constraints",                       ja: "出力の制約" },
+  { d: "prompt", en: "input sanitization",                       ja: "渡す前の入力の整え方" },
+  { d: "prompt", en: "strict schema validation",                 ja: "形の厳密な保証" },
+  { d: "prompt", en: "response validation",                      ja: "応答の検証" },
+  { d: "prompt", en: "defensive parsing",                        ja: "壊れた出力に備えた読み取り" },
+  { d: "prompt", en: "grounds answers in the supplied documents", ja: "渡した資料に基づく答え" },
+  { d: "prompt", en: "cites their source",                       ja: "出典の明示" },
+  { d: "prompt", en: "corpus size, cost, and freshness",         ja: "資料の量・費用・新しさ" },
+  { d: "prompt", en: "relevant passages",                        ja: "関係する箇所" },
 
-  { d: "security", en: "prompt injection awareness and mitigation",               ja: "インジェクションへの備えと対策" },
-  { d: "security", en: "jailbreak defense",                                       ja: "ジェイルブレイクへの守り" },
-  { d: "security", en: "untrusted input handling",                                ja: "信頼できない入力の扱い" },
-  { d: "security", en: "data leakage prevention",                                 ja: "データの漏れの防止" },
-  { d: "security", en: "PII handling",                                            ja: "個人情報の扱い" },
-  { d: "security", en: "content policy",                                          ja: "内容の方針" },
-  { d: "security", en: "guardrail layering",                                      ja: "守りの重ね方" },
-  { d: "security", en: "identity and access management",                          ja: "ID と権限の管理" },
-  { d: "security", en: "least privilege",                                         ja: "最小権限" },
-  { d: "security", en: "prevent destructive actions within Claude applications",  ja: "取り返しのつかない操作の防止" },
-  { d: "security", en: "identity validation and authentication",                  ja: "本人の確認と認証" },
-  { d: "security", en: "access approval and level verification",                  ja: "権限の承認と段階の確認" },
-  { d: "security", en: "authorized access monitoring",                            ja: "許可された利用の見張り" },
+  { d: "security", en: "prompt-injection and jailbreak exposure", ja: "インジェクションとジェイルブレイクを受ける弱さ" },
+  { d: "security", en: "untrusted content",                      ja: "信頼できない中身" },
+  { d: "security", en: "layered mitigations",                    ja: "重ねた対策" },
+  { d: "security", en: "data leakage",                           ja: "データの漏れ" },
+  { d: "security", en: "guardrail layering",                     ja: "守りの重ね方" },
+  { d: "security", en: "least privilege",                        ja: "最小権限" },
+  { d: "security", en: "deterministic enforcement",              ja: "決定的な強制" },
+  { d: "security", en: "destructive actions",                    ja: "取り返しのつかない操作" },
+  { d: "security", en: "adversarial instruction",                ja: "悪意のある指示" },
+  { d: "security", en: "server-side proxying",                   ja: "サーバ側での中継" },
+  { d: "security", en: "client embedding",                       ja: "クライアントへの鍵の埋め込み" },
+  { d: "security", en: "workspace-scoped keys",                  ja: "ワークスペースに絞った鍵" },
+  { d: "security", en: "admin keys",                             ja: "管理用の鍵" },
+  { d: "security", en: "environment separation",                 ja: "環境ごとの分離" },
+  { d: "security", en: "access monitoring",                      ja: "使われ方の見張り" },
 
-  { d: "debug", en: "error type identification",                                          ja: "エラーの種類の見分け" },
-  { d: "debug", en: "recovery strategy selection",                                        ja: "立て直し方の選択" },
-  { d: "debug", en: "trace analysis to identify failure modes",                           ja: "トレースによる失敗の型の分析" },
-  { d: "debug", en: "problem origin isolation between the integration layer and model output", ja: "繋ぎ込みとモデルの出力の切り分け" },
+  { d: "tools", en: "function schema",                           ja: "関数の引数の形" },
+  { d: "tools", en: "drives correct invocation",                 ja: "正しい呼び出しへの導き" },
+  { d: "tools", en: "response shaping",                          ja: "結果の形の整え方" },
+  { d: "tools", en: "minimal and actionable result",             ja: "必要最小限で、次の手につながる結果" },
+  { d: "tools", en: "execution side",                            ja: "実行する側（クライアント側かサーバ側か）" },
+  { d: "tools", en: "approval pattern",                          ja: "承認の挟み方" },
+  { d: "tools", en: "choice of transport (stdio or HTTP)",       ja: "つなぎ方の選択" },
+  { d: "tools", en: "where the capability must live",            ja: "機能を置くべき場所" },
+  { d: "tools", en: "how Claude discovers and invokes it",       ja: "Claude の見つけ方と呼び方" },
 ];
 
 /** 原文の行のうち、GLOSSARY や TERMS の出どころになったもので、SKILLS 以外の章にあるもの（**原文のまま**）。 */
@@ -562,20 +433,21 @@ export const QUOTES = [];
  *  **HTML に手で書かない。** 英語は原文からしか取らない。ドメインを書くときに足す。 */
 export const TERMS = {
   "窓":               "context window",
-  "キャッシュの区切り": "cache check-pointing",
-  "刈り込み":          "tool output pruning",
+  "キャッシュの区切り": "breakpoint",
+  "刈り込み":          "tool-output pruning",
   "圧縮":             "compaction",
   "子":               "subagent",
-  "監督役":            "supervisor",
-  "ツールを使うループ":  "tool-use loops",
-  "枠組み":            "agentic abstraction frameworks",
+  "監督役":            "orchestrator",
+  "ツールを使うループ":  "tool-use loop",
   "決定的":            "deterministic",
-  "非同期処理":         "asynchronous programming",
-  "ライフサイクル管理":  "life cycle management",
-  "セッションの衛生":    "session hygiene",
   "ジェイルブレイク":    "jailbreak",
   "インジェクション":    "prompt injection",
   "最小権限":           "least privilege",
+  "区分":             "model tier",
+  "回帰テスト":         "regression tests",
+  "振る舞いのチェック":   "behavioral checks",
+  "較正":             "calibrated",
+  "失敗の型":           "failure mode",
 };
 
 /** 節の「登場人物」。本文に `<p class="cast" data-cast="app,claude"></p>` と置くと
@@ -591,6 +463,7 @@ export const CAST = {
   claude: { ja: "Claude",      side: "amber" },
   parent: { ja: "親",          side: "amber" },
   child:  { ja: "子",          side: "amber" },
+  judge:  { ja: "採点役の Claude", side: "amber" },
   human:  { ja: "人",          side: "neutral" },
 };
 
@@ -610,19 +483,24 @@ export const apportion = (total, weights) => {
   return out;
 };
 
-/** 本試験 EXAM.items 問のドメイン別の問数（目安）。{ agents: 8, apps: 17, … } */
-export const domainItems = () => {
+/** total 問を、ドメインの重みで配る。{ agents: 12, apps: 14, … }
+ *  模擬試験は EXAM.items 問（採点外も含む総数）、配点の図は EXAM.scored 問（原文の割合が指す分母）で呼ぶ。 */
+export const domainItems = (total) => {
   const keys = Object.keys(DOMAINS);
-  const n = apportion(EXAM.items, keys.map(k => DOMAINS[k].w));
+  const n = apportion(total, keys.map(k => DOMAINS[k].w));
   return Object.fromEntries(keys.map((k, i) => [k, n[i]]));
 };
 
-/** 設問 total 問を、スキルの重みで配る。{ "agent-architecture": 4, … } */
+/** 設問 total 問を、まずドメインの重みで、次にドメインの中のスキルへ均等に配る。
+ *  { "runtime-selection": 5, … }。**均等は教材の都合** ── v1.1 にスキルごとの重みは無い。 */
 export const skillQuiz = (total) => {
-  const keys = Object.keys(SKILLS);
-  const n = apportion(total, keys.map(k => SKILLS[k].w));
-  return Object.fromEntries(keys.map((k, i) => [k, n[i]]));
+  const byDomain = domainItems(total);
+  return Object.fromEntries(Object.keys(DOMAINS).flatMap(d => {
+    const ks = Object.keys(SKILLS).filter(k => SKILLS[k].d === d);
+    const n = apportion(byDomain[d], ks.map(() => 1));
+    return ks.map((k, i) => [k, n[i]]);
+  }));
 };
 
-/** 重み（0.1% 単位）を表示用の文字列に。147 → "14.7%"、110 → "11.0%"（原文と同じ1桁） */
-export const pct = (w) => `${(w / 10).toFixed(1)}%`;
+/** 重み（0.1% 単位）を表示用の文字列に。170 → "17%"（原文と同じ書き方） */
+export const pct = (w) => `${w / 10}%`;

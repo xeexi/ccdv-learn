@@ -27,8 +27,8 @@
        <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
 <a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
        <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-errors.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">デバッグ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
+       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -46,13 +46,15 @@
 <a class="itm toc-link on" href="../06-prompt/06-isolate.html"><span class="itm-n">6-6</span><span class="itm-t">文脈を分ける ─ 子と段階処理</span></a>
 <a class="toc-link toc-sub" href="#isolate-handoff">子に渡すもの、返させるもの</a>
 <a class="toc-link toc-sub" href="#isolate-steps">段階に分ける</a>
-<a class="itm toc-link" href="../06-prompt/07-struct.html"><span class="itm-n">6-7</span><span class="itm-t">出力を形で受け取り、確かめる</span></a>
-<a class="itm toc-link" href="../06-prompt/08-doubt.html"><span class="itm-n">6-8</span><span class="itm-t">自信のある出力ほど疑う</span></a>
-<a class="itm toc-link itm-quiz" href="../06-prompt/09-q2.html"><span class="itm-n">6-9</span><span class="itm-t">理解度チェック ─ 文脈と出力</span></a></nav>
+<a class="itm toc-link" href="../06-prompt/07-fresh.html"><span class="itm-n">6-7</span><span class="itm-t">膨らみか、ずれか ─ 手を選び、始め直す</span></a>
+<a class="itm toc-link" href="../06-prompt/08-struct.html"><span class="itm-n">6-8</span><span class="itm-t">出力を形で受け取り、確かめる</span></a>
+<a class="itm toc-link" href="../06-prompt/09-ground.html"><span class="itm-n">6-9</span><span class="itm-t">資料に基づいて答えさせる ─ 全部渡すか、探して渡すか</span></a>
+<a class="itm toc-link" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">自信のある出力ほど疑う</span></a>
+<a class="itm toc-link itm-quiz" href="../06-prompt/11-q2.html"><span class="itm-n">6-11</span><span class="itm-t">理解度チェック ─ 文脈と出力</span></a></nav>
 </aside>
 <main class="doc">
 <p class="crumb" data-domain="prompt"><b>Domain 6</b><span>プロンプトとコンテキストの設計</span></p>
-<nav class="secpager top"><a class="pgv prev" href="../06-prompt/05-prune.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../06-prompt/07-struct.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+<nav class="secpager top"><a class="pgv prev" href="../06-prompt/05-prune.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../06-prompt/07-fresh.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="isolate">
 <header class="sec-head">
@@ -61,7 +63,7 @@
 <p class="goal"><b>ゴール</b>仕事を別の文脈に切り出すと何が守られるかを説明できる。</p>
 <p class="cast" data-cast="parent,child,parent"><span class="c-amber">親</span><span class="c-ar">→</span><span class="c-amber">子</span><span class="c-ar">→</span><span class="c-amber">親</span></p>
 <p class="lead">大量に読む調べ物を、本筋と同じ窓の中でやると、読んだものが全部居座ります。別の窓で動く<span data-en="子">子（subagent）</span>に任せ、<b>要点だけを持ち帰らせれば</b>、本筋の窓は汚れません。</p>
-<p class="task" data-s="context-engineering"><span class="tn">DOMAIN 6</span><b>Context Engineering</b></p>
+<p class="task" data-s="context-management"><span class="tn">DOMAIN 6</span><b>Context Management for Long-Running Sessions</b></p>
 
 <div class="figbox"><figure class="fig run">
   <p class="fig-t">子に切り出す ─ 持ち帰るのは要点だけ</p>
@@ -93,7 +95,7 @@
 <p class="point"><b>ポイント</b>文脈を分ける目的は、本筋の窓に要点だけを入れること。子には必要なものを明示して渡し、要点だけを返させる。</p>
 </section>
 <!-- ▲ 本文 -->
-<nav class="secpager btm"><a class="pgv prev" href="../06-prompt/05-prune.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../06-prompt/07-struct.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+<nav class="secpager btm"><a class="pgv prev" href="../06-prompt/05-prune.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../06-prompt/07-fresh.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 </main>
 </div>
 <div class="modal" id="searchModal" hidden>
@@ -103,7 +105,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=c71f1303"></script>
-<script src="../assets/search-index.js?v=d3dcacee"></script>
+<script src="../assets/quiz-data.js?v=ee1065c4"></script>
+<script src="../assets/search-index.js?v=05fa21c0"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

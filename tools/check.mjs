@@ -249,7 +249,7 @@ head('[8] スキルの札');
 
 /* --- 9. スキルとトピックの網羅（COVER）----------------------------------
    各スキルに対応する節があるか、その節に札があるか、そして
-   **説明文に列挙された133項目（topics）が、そのスキルの節の中で**本文に出ているか。
+   **説明文に列挙された項目（topics）が、そのスキルの節の中で**本文に出ているか。
    本文全体で探すと、関係のない節で偶然当たって通ってしまう（ccaf-learn §7 #69）。 */
 head('[9] スキルとトピックの網羅');
 {
@@ -299,13 +299,11 @@ head('[10] ブループリントの内部整合');
   if (wsum !== 1000) bad(`ドメインの重みの合計が ${pct(wsum)}（100.0% でない）`);
   const ns = keys.map(k => BP_DOM[k].n).sort((a, b) => a - b);
   if (ns.join() !== ns.map((_, i) => i + 1).join()) bad(`ドメイン番号が 1..${keys.length} の連番でない → ${ns.join()}`);
-  const di = domainItems();
+  const di = domainItems(EXAM.items);
   const isum = Object.values(di).reduce((a, b) => a + b, 0);
   if (isum !== EXAM.items) bad(`按分した問数の合計が ${isum}（EXAM.items = ${EXAM.items}）`);
-  keys.forEach(k => {
-    const sum = Object.values(SKILLS).filter(s => s.d === k).reduce((a, s) => a + s.w, 0);
-    if (sum !== BP_DOM[k].w) bad(`Domain ${BP_DOM[k].n} のスキルの重みの合計 ${pct(sum)} が、ドメインの ${pct(BP_DOM[k].w)} と合わない`);
-  });
+  if (EXAM.scored + EXAM.unscored !== EXAM.items) bad(`採点される ${EXAM.scored} 問と採点外 ${EXAM.unscored} 問の合計が、総数 ${EXAM.items} 問と合わない`);
+  keys.forEach(k => { if (!Object.values(SKILLS).some(s => s.d === k)) bad(`Domain ${BP_DOM[k].n} にスキルが1つも無い`); });
   let topicN = 0;
   Object.entries(SKILLS).forEach(([k, s]) => {
     if (!BP_DOM[s.d]) { bad(`スキル ${k} が知らないドメイン「${s.d}」を指している`); return; }
@@ -364,42 +362,38 @@ head('[11] スキルの参照（札 ⇄ COVER）');
 
 /* --- 12. 分量の釣り合い ------------------------------------------------
    Out-of-Scope リストが無い試験なので、「厚く教えすぎ」「薄すぎ」は重みとの比で見る。
-   節の本文の文字数を、その節の札のスキルに等分し、**ドメインの中で**重みの比と比べる
-   （書きかけのドメインがあっても使えるように、ドメイン内で正規化する）。
-   比が RATIO_MAX 倍を超えるか、1/RATIO_MAX を下回ったら落とす。
-   RATIO_MAX は、全ドメインを書き終えた時点の実測（0.56〜1.89 倍）のすぐ外に置いた（§7 #38）。
-   いちばん厚いスキルがさらに厚くなる・いちばん薄いスキルがさらに薄くなる崩れを捕まえるため。 */
-head('[12] 分量の釣り合い（スキルの重みとの比）');
+   **重みはドメインにしか無い**（v1.1）ので、比べるのもドメインの単位にする。
+   節の本文の文字数を、その節の札のスキルに等分し、スキルの属するドメインに足し上げて、
+   全体に占める割合を重みと比べる。書きかけのうちは意味が無いので、全ドメインが対象のときだけ見る。
+   比が RATIO_MAX 倍を超えるか、1/RATIO_MAX を下回ったら落とす。 */
+head('[12] 分量の釣り合い（ドメインの重みとの比）');
 {
   const n0 = ng; let n = 0;
-  const RATIO_MAX = 2.0;
-  const len = {};
+  const RATIO_MAX = 1.6;
+  const keys = Object.keys(BP_DOM), len = Object.fromEntries(keys.map(d => [d, 0]));
   order.filter(s => !s.quiz && s.skills.length).forEach(s => {
     const c = textOf(s.body).replace(/\s+/g, '').length;
-    s.skills.forEach(k => { len[k] = (len[k] || 0) + c / s.skills.length; });
+    s.skills.filter(k => SKILLS[k]).forEach(k => { len[SKILLS[k].d] += c / s.skills.length; });
   });
-  Object.keys(BP_DOM).forEach(d => {
-    const ks = Object.keys(SKILLS).filter(k => SKILLS[k].d === d);
-    if (!ks.every(inScope) || ks.length < 2) return;
-    const tot = ks.reduce((a, k) => a + (len[k] || 0), 0);
-    if (!tot) return;
-    n++;
-    const rows = ks.map(k => {
-      const share = (len[k] || 0) / tot, want = SKILLS[k].w / BP_DOM[d].w, r = share / want;
-      if (r > RATIO_MAX || r < 1 / RATIO_MAX) bad(`Domain ${BP_DOM[d].n}「${SKILLS[k].name}」の分量が重みの ${r.toFixed(2)} 倍（文字 ${Math.round(share * 100)}% ／ 重み ${Math.round(want * 100)}%）`);
-      return `${SKILLS[k].name} ${r.toFixed(2)}`;
+  if (!Object.keys(SKILLS).every(inScope)) console.log('  ⏭ 全ドメインが対象のときだけ見る（--dirs）');
+  else {
+    const tot = keys.reduce((a, d) => a + len[d], 0), wsum = keys.reduce((a, d) => a + BP_DOM[d].w, 0);
+    keys.forEach(d => {
+      n++;
+      const share = len[d] / tot, want = BP_DOM[d].w / wsum, r = share / want;
+      console.log(`     Domain ${BP_DOM[d].n}: 文字 ${Math.round(share * 100)}% ／ 重み ${pct(BP_DOM[d].w)} → ${r.toFixed(2)} 倍`);
+      if (r > RATIO_MAX || r < 1 / RATIO_MAX) bad(`Domain ${BP_DOM[d].n} の分量が重みの ${r.toFixed(2)} 倍`);
     });
-    console.log(`     Domain ${BP_DOM[d].n}: ${rows.join(' ／ ')}`);
-  });
-  if (n) done(n0, n, `${n} ドメインで、スキルの分量が重みの 1/${RATIO_MAX}〜${RATIO_MAX} 倍に収まっている`);
-  else console.log('  ⏭ 対象のドメインなし（スキルが2つ以上あり、書き終えたドメインだけを見る）');
+    done(n0, n, `${n} ドメインすべて、分量が重みの 1/${RATIO_MAX}〜${RATIO_MAX} 倍に収まっている`);
+  }
 }
 
 /* --- 13. 設問の按分 ------------------------------------------------------
    1問ずつ s（スキル）を持つので、按分は設問データから数える。
-   本文（ドメインのディレクトリ）の設問 … スキルの重みで QCONF.total 問を按分した数と一致すること
+   本文（ドメインのディレクトリ）の設問 … QCONF.total 問をドメインの重みで按分し、ドメインの中ではスキルに
+                均等に配った数（blueprint の skillQuiz）と一致すること。均等は教材の都合（公式の重みは無い）
    模擬試験（キーが QCONF.mock で始まる）… **回ごとに**、ドメインの重みで本番の問数を按分した数と一致すること */
-head('[13] 設問の按分（スキル・ドメインの重みどおりか）');
+head('[13] 設問の按分（ドメインの重みどおりか）');
 {
   const n0 = ng; let n = 0;
   const want = skillQuiz(QCONF.total), got = {};
@@ -415,10 +409,10 @@ head('[13] 設問の按分（スキル・ドメインの重みどおりか）');
   });
   Object.keys(SKILLS).filter(inScope).forEach(k => {
     n++;
-    if ((got[k] || 0) !== want[k]) bad(`「${SKILLS[k].name}」の設問が ${got[k] || 0} 問、重みどおりなら ${want[k]} 問（総数 ${QCONF.total} を按分・§7 #40）`);
+    if ((got[k] || 0) !== want[k]) bad(`「${SKILLS[k].name}」の設問が ${got[k] || 0} 問、按分どおりなら ${want[k]} 問（総数 ${QCONF.total}・§7 #40）`);
   });
   if (SCOPE_DIRS.has(summaryDir)) {
-    const di = domainItems();
+    const di = domainItems(EXAM.items);
     const keys = Object.keys(QUIZ).filter(k => k.startsWith(QCONF.mock));
     if (!keys.length) bad('模擬試験の設問キーが無い');
     keys.forEach(k => {
@@ -428,7 +422,7 @@ head('[13] 設問の按分（スキル・ドメインの重みどおりか）');
       if (tot !== EXAM.items) bad(`模擬試験 ${k} が ${tot} 問（本番は ${EXAM.items} 問）`);
     });
   }
-  if (n) done(n0, n, `${n} スキルの設問数が重みどおり（総数 ${QCONF.total} の按分）${SCOPE_DIRS.has(summaryDir) ? `・模擬試験 ${Object.keys(mockGot).length} 回も、各回 ${EXAM.items} 問がドメインの按分どおり` : ''}`);
+  if (n) done(n0, n, `${n} スキルの設問数が按分どおり（総数 ${QCONF.total}）${SCOPE_DIRS.has(summaryDir) ? `・模擬試験 ${Object.keys(mockGot).length} 回も、各回 ${EXAM.items} 問がドメインの按分どおり` : ''}`);
   else console.log('  ⏭ 対象のスキルなし（--dirs）');
 }
 

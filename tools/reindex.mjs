@@ -121,13 +121,12 @@ const secLink = (id, base) => {
 };
 
 /** 配点の図。中身は blueprint.mjs から計算する。**並びは公式の番号順**（読む順ではない）。
- *  帯の全長＝本試験の問数。区画の幅は重みそのもの。
- *  狭い区画（D3・D4 は 3% 前後）に「N問」を入れると切れるので、帯の中の数字は
- *  幅が足りる区画にだけ出し、問数は凡例に必ず出す。 */
+ *  帯の全長＝**採点される**問数（原文の割合が指す分母。採点外の問は含まない）。区画の幅は重みそのもの。
+ *  狭い区画に「N問」を入れると切れるので、帯の中の数字は幅が足りる区画にだけ出し、問数は凡例に必ず出す。 */
 const weightFig = () => {
   const ds = scored();
-  const items = domainItems();
-  const WIDE = 80;   // 8.0% 以上の区画にだけ、帯の中に問数を書く
+  const items = domainItems(EXAM.scored);
+  const WIDE = 80;   // 8% 以上の区画にだけ、帯の中に問数を書く
   const segs = ds.map(d => {
     const w = BP_DOM[d.key].w;
     return `<span class="seg" data-domain="${d.key}" style="width:${pct(w)}">${w >= WIDE ? `${items[d.key]}問` : ''}</span>`;
@@ -137,17 +136,17 @@ const weightFig = () => {
   const byN = ds.slice().sort((a, b) => items[b.key] - items[a.key] || a.n - b.n);
   const max = byN[0], min = byN[byN.length - 1];
   return `<div class="figbox"><figure class="fig run">
-  <p class="fig-t">本試験 ${EXAM.items} 問の内訳 ─ 帯の全長が ${EXAM.items} 問、区画の幅が重み</p>
+  <p class="fig-t">採点される ${EXAM.scored} 問の内訳 ─ 帯の全長が ${EXAM.scored} 問、区画の幅が重み</p>
   <div class="fig-seg s1">${segs}</div>
   <div class="fig-legend">
 ${legend}
   </div>
-  <p class="fig-f">いちばん多い ${esc(max.num)} は約 ${items[max.key]} 問、いちばん少ない ${esc(min.num)} は約 ${items[min.key]} 問。<b>ドメインごとの正答率は成績表に出るが、合否は総合点だけで決まる</b>。</p>
+  <p class="fig-f">いちばん多い ${esc(max.num)} は約 ${items[max.key]} 問、いちばん少ない ${esc(min.num)} は約 ${items[min.key]} 問。このほかに、採点されない問が ${EXAM.unscored} 問混じる。<b>ドメインごとの正答率は成績表に出るが、合否は総合点だけで決まる</b>。</p>
 </figure></div>`;
 };
 
-/** 出題形式 ─ 53問・120分・720。手で書くと複数か所で古くなる */
-const examFmt = () => `本試験は <b>${EXAM.items}問・${EXAM.minutes}分</b>、合格は ${EXAM.scaleMin}〜${EXAM.scaleMax.toLocaleString('en-US')} の尺度で <b>${EXAM.pass}</b>`;
+/** 出題形式 ─ 問数・時間・合格点。手で書くと複数か所で古くなる */
+const examFmt = () => `本試験は <b>${EXAM.items}問・${EXAM.minutes}分</b>（採点されるのは ${EXAM.scored}問。残り ${EXAM.unscored}問は採点外で、どれかは示されない）、合格は ${EXAM.scaleMin}〜${EXAM.scaleMax.toLocaleString('en-US')} の尺度で <b>${EXAM.pass}</b>`;
 
 /** 札の呼び名。原文は "Domain 2: Applications and Integration" と呼び、
  *  スキルには番号を付けていない ── だから札は「DOMAIN 2 ＋ スキルの原文の名前」にする。 */
@@ -156,11 +155,11 @@ const TN = 'DOMAIN';
 /** 参考資料の Exam Guide と認定ページの行 ─ index.html。
  *  **URL も版も出題形式も、すべて GUIDE / EXAM から出す。** */
 const guideSrc = () => `<tr><th><a href="${GUIDE.url}">Exam Guide</a><br><span class="n">PDF・英語・${GUIDE.pages}ページ</span></th>
-        <td><b>${scored().length}ドメイン${Object.keys(SKILLS).length}スキルの原文と重み</b>。出題形式（${EXAM.items}問・${EXAM.minutes}分・合格 ${EXAM.pass}）。解説つきの例題${EXAM.sampleQuestions}問。各項の <code>${TN} 2</code> の札の英文は、ここから写したものです。<br><span class="n">Version ${GUIDE.version} ／ Effective ${GUIDE.effective} ／ ${GUIDE.code}</span></td></tr>
+        <td><b>${scored().length}ドメイン${Object.keys(SKILLS).length}スキルの原文と、ドメインの重み</b>。出題形式（${EXAM.items}問・${EXAM.minutes}分・合格 ${EXAM.pass}）。解説つきの例題${EXAM.sampleQuestions}問。各項の <code>${TN} 2</code> の札の英文は、ここから写したものです。<a href="${GUIDE.urlJa}">公式の日本語版</a>もあります。<br><span class="n">Version ${GUIDE.version} ／ Effective ${GUIDE.effective} ／ ${GUIDE.code}</span></td></tr>
       <tr><th><a href="${GUIDE.cert}">認定ページ</a></th>
         <td>申し込みと、Exam Guide の最新版の入手先（<a href="${GUIDE.certs}">認定の一覧</a>）</td></tr>`;
 
-/** 公式のブループリントを、そのまま表にする ─ 8ドメイン・25スキル・重み・扱う項。
+/** 公式のブループリントを、そのまま表にする ─ ドメインと重み・スキル・扱う項（重みはドメインにしか無い）。
  *  「扱う項」は COVER の sections から出す（手で書かない）。**並びは原文どおり**。 */
 const blueprintFig = (base = '') => {
   const rows = scored().map(d => {
@@ -169,28 +168,28 @@ const blueprintFig = (base = '') => {
       const secs = ((COVER[k] || {}).sections || []).map(id => secLink(id, base)).filter(Boolean).join(' ');
       const head = i === 0
         ? `<td data-l="ドメイン" rowspan="${ss.length}"><b>${esc(d.num)}</b>　${pct(BP_DOM[d.key].w)}<br><span class="n">${esc(BP_DOM[d.key].en)}</span></td>` : '';
-      return `    <tr data-domain="${d.key}">${head}<td data-l="スキル"><b>${esc(s.name)}</b></td><td data-l="重み">${pct(s.w)}</td><td data-l="扱う項"><span class="n secs">${secs || '─'}</span></td></tr>`;
+      return `    <tr data-domain="${d.key}">${head}<td data-l="スキル"><b>${esc(s.name)}</b></td><td data-l="扱う項"><span class="n secs">${secs || '─'}</span></td></tr>`;
     }).join('\n');
   }).join('\n');
   return `<table class="tbl bp">
-  <thead><tr><th>ドメイン</th><th>スキル（原文）</th><th>重み</th><th>扱う項</th></tr></thead>
+  <thead><tr><th>ドメイン</th><th>スキル（原文）</th><th>扱う項</th></tr></thead>
   <tbody>
 ${rows}
   </tbody>
 </table>`;
 };
 
-/** 受験の実務 ─ §10〜§15。**行動が変わる数字だけ**を出す（支払い方法や窓口の詳細は公式へ）。
+/** 受験の実務 ─ §9〜§14。**行動が変わる数字だけ**を出す（支払い方法や窓口の詳細は公式へ）。
  *  並びは時間順（予約前 → 受け方 → 当日 → 落ちたとき → 受かったあと）。
  *  **取り返しがつかない期限**を先に置く ── 氏名の不一致と配慮の申請は、予約したあとでは直せない。 */
 const examAdmin = () => `<div class="ex"><span class="exl">受験の実務 ─ 計画に効くものだけ</span>
-  <b>予約する前に</b>　身分証の氏名と<b>登録名が完全に一致</b>している必要があります。訂正は <code>${EXAM.nameFixContact}</code> へ ── <b>予約する前に</b>済ませます。配慮（accommodations）が要るときも、Pearson VUE の承認を得てから予約します。<br>
-  <b>受け方</b>　オンライン監督つき、またはテストセンター（Pearson VUE）。受験料 <b>${EXAM.fee} USD</b>。予約の変更・取消は<b>${EXAM.cancelHours}時間前まで</b>。それを過ぎたとき、および無断欠席・遅刻は、受験料が戻らず登録し直しになります。<br>
+  <b>予約する前に</b>　身分証の氏名と<b>登録名が完全に一致</b>している必要があります。違っていたら、<b>予約する前に</b> Partner Academy のプロフィールで直します。<b>自分で直せるのは1回だけ</b>で、確定したあとの変更は <code>${EXAM.nameFixContact}</code> へ頼みます。テストセンターで受けるなら、反映に時間がかかるので <b>${EXAM.nameSyncHours}時間以上前</b>に直します。配慮（accommodations）が要るときも、Pearson の承認を得てから予約します。<br>
+  <b>受け方</b>　オンライン監督つき、またはテストセンター（Pearson VUE）。受験料 <b>${EXAM.fee} USD</b>。予約の変更・取消は、<b>オンラインなら${EXAM.cancelHours.online}時間前、テストセンターなら${EXAM.cancelHours.center}時間前まで</b>。それを過ぎたとき、および無断欠席・遅刻は、受験料が戻らず登録し直しになります。<br>
   <b>当日</b>　写真つきの本人確認書類が要ります。机の上に資料・端末は置けません（${EXAM.banned.join('・')}も持ち込めません）。試験内容は<b>口外しない</b>という同意（NDA）に応じてから始まります。<br>
   <b>落ちたとき</b>　待機は<b>${EXAM.retakeWaitDays.join('日 → ')}日</b>と伸びます。直近${EXAM.attemptsWindowMonths}か月で受けられるのは<b>${EXAM.attemptsPerYear}回</b>まで。<b>1回目で通す前提で組むほうが安上がり</b>です。<br>
-  <b>受かったあと</b>　有効期間は<b>${EXAM.validityMonths}か月</b>。期限内なら<b>無料の更新試験</b>で更新でき、切らすと本試験を受け直しになります。</div>`;
+  <b>受かったあと</b>　有効期間は<b>${EXAM.validityMonths}か月</b>。期限内なら<b>無料の更新の確認</b>（監督なし）で更新でき、切らすと本試験を受け直しになります。</div>`;
 
-/** 8. Sample Questions ─ 公式の例題3問。**設問文・選択肢・解説は載せない**（訳して再配布しない）。
+/** 7. Sample Questions ─ 公式の例題3問。**設問文・選択肢・解説は載せない**（訳して再配布しない）。
  *  出すのは「誤答をどう分類できるか」と「間違えたらどの節に戻るか」だけ。
  *  件数はすべて SAMPLES から数える。誤答の数は「選択肢の数 − 正解の数」（4択・1つ選ぶ → 3）。 */
 const sampleFig = () => {
@@ -238,8 +237,7 @@ ${qRows}
 <p class="note">※ 「問われていること」は要旨です。<b>設問文・選択肢・解説は載せていません</b> ── 公式の例題そのもので、訳すと限定語が落ちて正解が変わるためです。原文を英語のまま解いてください。</p>`;
 };
 
-/** 8. Sample Questions の設問文から抜いた限定語 */
-/** 7. How to Prepare ─ 原文の項目に、日本語の要旨と対応する項を添える。英語は原文のまま（PREPARE）。
+/** 6. How to Prepare ─ 原文の項目に、日本語の要旨と対応する項を添える。英語は原文のまま（PREPARE）。
  *  1列目は短いラベル（k）、要旨と原文は2列目に置く（1列目は5字前後 ── CLAUDE.md §4）。 */
 const prepareFig = () => `<table class="tbl">
   <thead><tr><th>準備</th><th>中身（下は原文）</th><th>対応する項</th></tr></thead>

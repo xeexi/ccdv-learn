@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja" data-theme="dark" data-theme-key="ccdvf-theme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8-9　Skills か、MCP か ─ Domain 8 ─ CCDV-F 学習ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+</head>
+<body data-page="extend">
+<script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
+<nav class="domnav">
+  <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
+       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item on" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
+       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
+       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
+       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
+       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
+       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
+       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
+       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+<a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
+       <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
+  <div class="search-wrap">
+  <button class="search-btn" id="openSearch" aria-label="検索"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>検索</span><kbd>/</kbd></button>
+</div>
+</nav>
+<div class="shell">
+<aside class="toc">
+  <div class="toc-head">Domain 8</div>
+  <nav class="toc-list"><a class="itm toc-link" href="../08-tools/01-define.html"><span class="itm-n">8-1</span><span class="itm-t">ツールを渡すとは、説明書を渡すこと</span></a>
+<a class="itm toc-link" href="../08-tools/02-dispatch.html"><span class="itm-n">8-2</span><span class="itm-t">実行するのはアプリ ─ 呼び出しの配り方</span></a>
+<a class="itm toc-link" href="../08-tools/03-shape.html"><span class="itm-n">8-3</span><span class="itm-t">結果の形を整える ─ 少なく、次の手につながるように</span></a>
+<a class="itm toc-link" href="../08-tools/04-fail.html"><span class="itm-n">8-4</span><span class="itm-t">失敗の返し方と、承認の挟み方</span></a>
+<a class="itm toc-link itm-quiz" href="../08-tools/05-q1.html"><span class="itm-n">8-5</span><span class="itm-t">理解度チェック ─ ツールの設計</span></a>
+<a class="itm toc-link" href="../08-tools/06-mcp.html"><span class="itm-n">8-6</span><span class="itm-t">MCP サーバが出すもの ─ Tools・Resources・Prompts</span></a>
+<a class="itm toc-link" href="../08-tools/07-transport.html"><span class="itm-n">8-7</span><span class="itm-t">MCP のつなぎ方と置き場所</span></a>
+<a class="itm toc-link" href="../08-tools/08-builtin.html"><span class="itm-n">8-8</span><span class="itm-t">組み込みのツールか、自作か</span></a>
+<a class="itm toc-link on" href="../08-tools/09-extend.html"><span class="itm-n">8-9</span><span class="itm-t">Skills か、MCP か</span></a>
+<a class="toc-link toc-sub" href="#extend-skill">Skills は、必要になるまで読まない</a>
+<a class="toc-link toc-sub" href="#extend-choose">4つの手の選び方</a>
+<a class="itm toc-link itm-quiz" href="../08-tools/10-q2.html"><span class="itm-n">8-10</span><span class="itm-t">理解度チェック ─ MCP と使い分け</span></a></nav>
+</aside>
+<main class="doc">
+<p class="crumb" data-domain="tools"><b>Domain 8</b><span>ツールと MCP</span></p>
+<nav class="secpager top"><a class="pgv prev" href="../08-tools/08-builtin.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../08-tools/10-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+<!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
+<section class="sec" id="extend">
+<header class="sec-head">
+  <h2>8-9　Skills か、MCP か</h2>
+</header>
+<p class="goal"><b>ゴール</b>手順の再利用と外のシステムへの接続で、Skills と MCP を使い分けられる。</p>
+<p class="lead">残る2つの手は、足すものが違います。<b>MCP は外のサービスへの接続を足し、Skills は知識と手順を足します。</b></p>
+<p class="task" data-s="mechanism-selection"><span class="tn">DOMAIN 8</span><b>Capability Mechanism Selection</b></p>
+
+<table class="tbl">
+  <thead><tr><th>手</th><th>足すもの</th><th>形</th><th>向くとき</th></tr></thead>
+  <tbody>
+    <tr><td data-l="手"><b>MCP</b></td><td data-l="足すもの">外のサービスへの接続（道具とデータ）</td><td data-l="形">アプリの外のサーバ。複数のアプリから共有できる</td><td data-l="向くとき">社内の仕組みを、いくつものアプリから使い回す</td></tr>
+    <tr><td data-l="手"><b>Skills</b></td><td data-l="足すもの">知識・手順・参照資料</td><td data-l="形">名前と説明を持つ SKILL.md と、付属の資料のフォルダ</td><td data-l="向くとき">決まった手順（報告書の書式、社内の作法など）を、必要なときだけ読ませる</td></tr>
+  </tbody>
+</table>
+<p class="point"><b>ポイント</b>MCP はつなぐ、Skills は教える。組み合わせるなら、MCP で接続し、Skills でその使い方を教える。</p>
+
+<h3 class="sub" id="extend-skill">Skills は、必要になるまで読まない</h3>
+<p class="goal"><b>ゴール</b>Skills を増やしても文脈を圧迫しにくい理由を言える。</p>
+<div class="detail">
+  <p>Skills は3段階で読み込まれます。ふだん文脈に入っているのは<b>名前と説明だけ</b>です。仕事がその Skill に当てはまると本文（SKILL.md）が読まれ、付属の資料は要るときだけ開かれます。だから Skills をたくさん用意しても、使っていないものは窓をほとんど食いません。</p>
+  <p>同じ形の Skill を Claude Code・Agent SDK・API から使えますが、置き場所は使う側ごとに違います。claude.ai で有効にした Skill は Claude Code に自動で届きますが、<b>API には、どちらの向きにも届きません</b>。API で使うなら、API の側に別に置きます。</p>
+</div>
+
+<h3 class="sub" id="extend-choose">4つの手の選び方</h3>
+<p class="goal"><b>ゴール</b>場面に合わせて、4つの手から1つを選べる。</p>
+<table class="tbl">
+  <thead><tr><th>選ぶ手</th><th>場面</th></tr></thead>
+  <tbody>
+    <tr><td data-l="選ぶ手">組み込み</td><td data-l="場面">公開されている最新の情報を調べる、コードを動かす</td></tr>
+    <tr><td data-l="選ぶ手">自作</td><td data-l="場面">このアプリだけで、社内の API を呼ぶ</td></tr>
+    <tr><td data-l="選ぶ手">MCP</td><td data-l="場面">同じ社内の仕組みを、複数のアプリから使う</td></tr>
+    <tr><td data-l="選ぶ手">Skills</td><td data-l="場面">決まった手順や作法を、必要なときに守らせる</td></tr>
+  </tbody>
+</table>
+<p class="note">※ 公式の例題にも、社内の REST API を複数のアプリから使い回す場面が出ます。戻り先は〈<a href="../09-summary/02-samples.html">公式の例題</a>〉にまとめてあります。</p>
+</section>
+<!-- ▲ 本文 -->
+<nav class="secpager btm"><a class="pgv prev" href="../08-tools/08-builtin.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../08-tools/10-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+</main>
+</div>
+<div class="modal" id="searchModal" hidden>
+  <div class="modal-box">
+    <input id="searchInput" type="search" placeholder="用語・見出し・本文を検索（例: tool_use、キャッシュ）" autocomplete="off">
+    <div id="searchResults" class="results"></div>
+    <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
+  </div>
+</div>
+<script src="../assets/quiz-data.js?v=ee1065c4"></script>
+<script src="../assets/search-index.js?v=05fa21c0"></script>
+<script src="../assets/app.js?v=2b56021b"></script>
+</body></html>

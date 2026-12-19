@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja" data-theme="dark" data-theme-key="ccdvf-theme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4-7　どこで壊れたかを切り分ける ─ Domain 4 ─ CCDV-F 学習ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+</head>
+<body data-page="trace">
+<script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
+<nav class="domnav">
+  <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
+       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
+       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
+       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
+       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
+       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
+       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
+       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item on" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
+       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+<a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
+       <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
+  <div class="search-wrap">
+  <button class="search-btn" id="openSearch" aria-label="検索"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>検索</span><kbd>/</kbd></button>
+</div>
+</nav>
+<div class="shell">
+<aside class="toc">
+  <div class="toc-head">Domain 4</div>
+  <nav class="toc-list"><a class="itm toc-link" href="../04-debug/01-evalgoal.html"><span class="itm-n">4-1</span><span class="itm-t">何を測るかを決める ─ 目標・例・指標</span></a>
+<a class="itm toc-link" href="../04-debug/02-golden.html"><span class="itm-n">4-2</span><span class="itm-t">正解つきの例をそろえ、採点の方式を選ぶ</span></a>
+<a class="itm toc-link" href="../04-debug/03-judge.html"><span class="itm-n">4-3</span><span class="itm-t">LLM に採点させる ─ 人の採点に合わせてから使う</span></a>
+<a class="itm toc-link" href="../04-debug/04-regress.html"><span class="itm-n">4-4</span><span class="itm-t">壊れていないかを、変えるたびに確かめる</span></a>
+<a class="itm toc-link itm-quiz" href="../04-debug/05-q1.html"><span class="itm-n">4-5</span><span class="itm-t">理解度チェック ─ 評価の設計</span></a>
+<a class="itm toc-link" href="../04-debug/06-modes.html"><span class="itm-n">4-6</span><span class="itm-t">失敗の型を見分ける</span></a>
+<a class="itm toc-link on" href="../04-debug/07-trace.html"><span class="itm-n">4-7</span><span class="itm-t">どこで壊れたかを切り分ける</span></a>
+<a class="toc-link toc-sub" href="#trace-tools">記録を取る手段</a>
+<a class="itm toc-link itm-quiz" href="../04-debug/08-q2.html"><span class="itm-n">4-8</span><span class="itm-t">理解度チェック ─ 失敗の診断</span></a></nav>
+</aside>
+<main class="doc">
+<p class="crumb" data-domain="debug"><b>Domain 4</b><span>評価・テスト・デバッグ</span></p>
+<nav class="secpager top"><a class="pgv prev" href="../04-debug/06-modes.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../04-debug/08-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+<!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
+<section class="sec" id="trace">
+<header class="sec-head">
+  <h2>4-7　どこで壊れたかを切り分ける</h2>
+</header>
+<p class="goal"><b>ゴール</b>トレースから、繋ぎ込み側の不具合かモデルの出力の問題かを切り分けられる。</p>
+<p class="lead">エージェントがおかしな答えを返したとき、原因は大きく2か所にあります。アプリの<b>繋ぎ込み</b>（送った中身・道具・データ）か、<b>モデルの出力</b>そのものかです。1周ごとの記録（トレース）を並べれば、どちらかを切り分けられます。</p>
+<p class="task" data-s="failure-diagnosis"><span class="tn">DOMAIN 4</span><b>Failure-Mode Diagnosis</b></p>
+
+<div class="figbox"><figure class="fig run">
+  <p class="fig-t">切り分けの順 ─ 入力と道具を先に疑う</p>
+  <ol class="fig-steps">
+    <li class="s1"><span class="fig-who">並べる</span><span class="fig-do">送った履歴・道具の定義・道具の結果・応答を、1周ずつ並べる</span></li>
+    <li class="s2"><span class="fig-who">入力</span><span class="fig-do">Claude に届いた中身が、意図どおりかを見る。資料の抜けや古い結果はないか</span></li>
+    <li class="s3"><span class="fig-who">道具</span><span class="fig-do">道具は成功したか。失敗や空の結果が、答えを歪めていないか</span></li>
+    <li class="s4"><span class="fig-who">再現</span><span class="fig-do">記録の入力をそのまま送り直し、同じ出力になるかを見る</span></li>
+    <li class="s5"><span class="fig-who">直す</span><span class="fig-do">入力や道具なら繋ぎ込みを、出力ならプロンプト・形・モデルを直す</span></li>
+  </ol>
+  <p class="fig-f">入力と道具の結果が正しいのに出力が違うとき、<b>初めてモデルの側を疑う</b>。</p>
+</figure></div>
+<table class="tbl">
+  <thead><tr><th>見えたこと</th><th>中身</th><th>疑う場所</th></tr></thead>
+  <tbody>
+    <tr><td data-l="見えたこと">道具の失敗</td><td data-l="中身">道具の結果が空か、エラーになっている</td><td data-l="疑う場所">繋ぎ込み（道具・データ）</td></tr>
+    <tr><td data-l="見えたこと">資料の抜け</td><td data-l="中身">送った履歴に、要る資料が無いか古い</td><td data-l="疑う場所">繋ぎ込み（組み立て）</td></tr>
+    <tr><td data-l="見えたこと">JSON 切れ</td><td data-l="中身">出力の JSON が途中で終わっている</td><td data-l="疑う場所"><code>stop_reason</code> と <code>max_tokens</code></td></tr>
+    <tr><td data-l="見えたこと">答えの誤り</td><td data-l="中身">入力は正しいのに、答えが違う</td><td data-l="疑う場所">モデルの出力（プロンプト・形・区分）</td></tr>
+    <tr><td data-l="見えたこと">答えの揺れ</td><td data-l="中身">同じ入力で、答えが回ごとに違う</td><td data-l="疑う場所">非決定性。判定の仕方を見直す</td></tr>
+  </tbody>
+</table>
+<p class="point"><b>ポイント</b>まず繋ぎ込み（入力・道具・データ）を記録で確かめ、それが正しいと分かってから、モデルの出力を疑う。</p>
+
+<h3 class="sub" id="trace-tools">記録を取る手段</h3>
+<p class="goal"><b>ゴール</b>Claude Code・Agent SDK・Managed Agents で、1周ごとの記録を見る手段を言える。</p>
+<table class="tbl">
+  <thead><tr><th>手段</th><th>見えること</th></tr></thead>
+  <tbody>
+    <tr><td data-l="手段"><code>--verbose</code></td><td data-l="見えること">Claude Code の、1周ごとの全部の出力</td></tr>
+    <tr><td data-l="手段"><code>--debug</code></td><td data-l="見えること">MCP の接続やフックなどを含む、詳しい動きの記録</td></tr>
+    <tr><td data-l="手段"><code>--safe-mode</code></td><td data-l="見えること">CLAUDE.md・Skills・フック・MCP などを全部外して起動し、設定が原因かを比べる</td></tr>
+    <tr><td data-l="手段">Agent SDK</td><td data-l="見えること">流れてくるメッセージと、最後の結果の種類（上限で止まったか、など）。OpenTelemetry にも書き出せる</td></tr>
+    <tr><td data-l="手段">Managed Agents</td><td data-l="見えること">セッションのイベントの履歴と道具の結果を見る（Console の画面か、API でイベントの一覧を取る）</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>Claude Code で設定した指示や機能が効かないときは、たいていファイルが読み込まれていないか、別の場所から読まれているか、別のファイルに上書きされています。<code>/context</code> で、このセッションに実際に読み込まれた CLAUDE.md と rules を確かめ、<code>--safe-mode</code> と比べます（<code>/memory</code> は置き場所ごとのファイルを一覧して開く手で、読み込まれたかは分かりません）。</p>
+  <div class="myth">
+    <span class="t">誤解</span><span>「おかしな答えが出たら、まずプロンプトを書き足して直す」</span>
+    <span class="t o">実際は</span><span>原因が道具の失敗や資料の抜けなら、プロンプトをいくら直しても治らない。<b>記録で入力と道具の結果を先に確かめる</b>。</span>
+  </div>
+</div>
+</section>
+<!-- ▲ 本文 -->
+<nav class="secpager btm"><a class="pgv prev" href="../04-debug/06-modes.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../04-debug/08-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
+</main>
+</div>
+<div class="modal" id="searchModal" hidden>
+  <div class="modal-box">
+    <input id="searchInput" type="search" placeholder="用語・見出し・本文を検索（例: tool_use、キャッシュ）" autocomplete="off">
+    <div id="searchResults" class="results"></div>
+    <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
+  </div>
+</div>
+<script src="../assets/quiz-data.js?v=ee1065c4"></script>
+<script src="../assets/search-index.js?v=05fa21c0"></script>
+<script src="../assets/app.js?v=2b56021b"></script>
+</body></html>
