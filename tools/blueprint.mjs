@@ -227,30 +227,119 @@ export const GLUE = ["including", "and", "or", "to"];
  *  形: { "<スキルのキー>": { sections: ["節のid", …], topics: { "<topics の原文>": "正規表現" | ["正規表現", …] } } }
  *  正規表現は、そのスキルの sections の本文の中だけで照合する（関係のない節で偶然当たる穴を塞ぐ）。 */
 export const COVER = {
-  "runtime-selection":        { sections: ["workflow", "supervisor", "deploy"], topics: {} },
-  "agent-sdk-hooks":          { sections: ["agentsdk", "harness", "hooks"], topics: {} },
-  "agent-diagnosis":          { sections: ["loop", "memory", "diagnose"], topics: {} },
-  "messages-api":             { sections: ["sdk", "cache", "blocks", "data", "stream", "batch"], topics: {} },
-  "app-boundary":             { sections: ["surface", "boundary", "schema", "session"], topics: {} },
-  "config-sdlc":              { sections: ["config", "version", "ci"], topics: {} },
-  "integration-resilience":   { sections: ["sdk", "errors", "repair"], topics: {} },
-  "claude-code-operation":    { sections: ["parts", "run", "places"], topics: {} },
-  "claude-code-extension":    { sections: ["pickext", "pack"], topics: {} },
-  "eval-design":              { sections: ["evalgoal", "golden", "judge", "regress"], topics: {} },
-  "failure-diagnosis":        { sections: ["modes", "trace"], topics: {} },
-  "generation-mechanics":     { sections: ["token", "window", "think", "control"], topics: {} },
-  "model-tier":               { sections: ["choose"], topics: {} },
-  "cost-optimization":        { sections: ["cost", "cache", "spend"], topics: {} },
-  "context-management":       { sections: ["prune", "isolate", "fresh"], topics: {} },
-  "prompt-revision":          { sections: ["place", "clear", "refine"], topics: {} },
-  "structured-output":        { sections: ["struct"], topics: {} },
-  "grounding":                { sections: ["ground", "cite"], topics: {} },
-  "injection-defense":        { sections: ["inject", "leak"], topics: {} },
-  "deterministic-guardrails": { sections: ["layer", "hookstop"], topics: {} },
-  "credentials":              { sections: ["secret"], topics: {} },
-  "tool-design":              { sections: ["define", "dispatch", "shape", "fail"], topics: {} },
-  "mcp-server":               { sections: ["mcp", "transport"], topics: {} },
-  "mechanism-selection":      { sections: ["builtin", "extend"], topics: {} },
+  "runtime-selection": {
+    sections: ["workflow", "supervisor", "deploy"],
+    topics: {},
+  },
+  "agent-sdk-hooks": {
+    sections: ["agentsdk", "harness", "hooks"],
+    topics: {},
+  },
+  "agent-diagnosis": {
+    sections: ["loop", "memory", "diagnose"],
+    topics: {},
+  },
+  "messages-api": {
+    sections: ["sdk", "cache", "blocks", "data", "stream", "batch"],
+    topics: {},
+  },
+  "app-boundary": {
+    sections: ["surface", "boundary", "schema", "session"],
+    topics: {},
+  },
+  "config-sdlc": {
+    sections: ["config", "version", "ci"],
+    topics: {},
+  },
+  "integration-resilience": {
+    sections: ["sdk", "errors", "repair"],
+    topics: {},
+  },
+  "claude-code-operation": {
+    sections: ["parts", "run", "places"],
+    topics: {},
+  },
+  "claude-code-extension": {
+    sections: ["pickext", "pack"],
+    topics: {},
+  },
+  "eval-design": {
+    sections: ["evalgoal", "golden", "judge", "regress"],
+    topics: {
+      "Constructing an evaluation that measures a stated quality goal": "目標から評価へ",
+      "LLM-as-judge harnesses calibrated against human-labeled data": ["LLM-as-judge", "人の採点と合うことを確かめて"],
+      "golden sets": "golden set",
+      "regression tests": "回帰テスト",
+      "behavioral checks": "振る舞いのチェック",
+      "selecting defensible metrics": "理由を説明できる指標",
+    },
+  },
+  "failure-diagnosis": {
+    sections: ["modes", "trace"],
+    topics: {
+      "Analyzing a trace excerpt or reproduction to identify the failure mode": ["失敗の型", "記録の入力をそのまま送り直し"],
+      "hallucination": "hallucination",
+      "refusal": "refusal",
+      "under-acting": "under-acting",
+      "context loss": "context loss",
+      "format drift": "format drift",
+      "inconsistent output": "inconsistent output",
+      "isolating whether it originates in the integration layer or in model output": "繋ぎ込み.*モデルの出力",
+      "selecting a recovery that addresses the cause rather than the symptom": "症状を隠す手と、原因に効く手",
+    },
+  },
+  "generation-mechanics": {
+    sections: ["token", "window", "think", "control"],
+    topics: {},
+  },
+  "model-tier": {
+    sections: ["choose"],
+    topics: {},
+  },
+  "cost-optimization": {
+    sections: ["cost", "cache", "spend"],
+    topics: {},
+  },
+  "context-management": {
+    sections: ["prune", "isolate", "fresh"],
+    topics: {},
+  },
+  "prompt-revision": {
+    sections: ["place", "clear", "refine"],
+    topics: {},
+  },
+  "structured-output": {
+    sections: ["struct"],
+    topics: {},
+  },
+  "grounding": {
+    sections: ["ground", "cite"],
+    topics: {},
+  },
+  "injection-defense": {
+    sections: ["inject", "leak"],
+    topics: {},
+  },
+  "deterministic-guardrails": {
+    sections: ["layer", "hookstop"],
+    topics: {},
+  },
+  "credentials": {
+    sections: ["secret"],
+    topics: {},
+  },
+  "tool-design": {
+    sections: ["define", "dispatch", "shape", "fail"],
+    topics: {},
+  },
+  "mcp-server": {
+    sections: ["mcp", "transport"],
+    topics: {},
+  },
+  "mechanism-selection": {
+    sections: ["builtin", "extend"],
+    topics: {},
+  },
 };
 
 /** 6. How to Prepare ─ 原文の項目。k は表の1列目の短いラベル、ja は要旨、sections は対応する節（〈受験の準備〉に差し込む） */

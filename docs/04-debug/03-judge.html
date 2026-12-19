@@ -41,6 +41,8 @@
   <nav class="toc-list"><a class="itm toc-link" href="../04-debug/01-evalgoal.html"><span class="itm-n">4-1</span><span class="itm-t">何を測るかを決める ─ 目標・例・指標</span></a>
 <a class="itm toc-link" href="../04-debug/02-golden.html"><span class="itm-n">4-2</span><span class="itm-t">正解つきの例をそろえ、採点の方式を選ぶ</span></a>
 <a class="itm toc-link on" href="../04-debug/03-judge.html"><span class="itm-n">4-3</span><span class="itm-t">LLM に採点させる ─ 人の採点に合わせてから使う</span></a>
+<a class="toc-link toc-sub" href="#judge-prompt">判定がそろう頼み方</a>
+<a class="toc-link toc-sub" href="#judge-gap">食い違いの読み方</a>
 <a class="itm toc-link" href="../04-debug/04-regress.html"><span class="itm-n">4-4</span><span class="itm-t">壊れていないかを、変えるたびに確かめる</span></a>
 <a class="itm toc-link itm-quiz" href="../04-debug/05-q1.html"><span class="itm-n">4-5</span><span class="itm-t">理解度チェック ─ 評価の設計</span></a>
 <a class="itm toc-link" href="../04-debug/06-modes.html"><span class="itm-n">4-6</span><span class="itm-t">失敗の型を見分ける</span></a>
@@ -55,6 +57,63 @@
 <header class="sec-head">
   <h2>4-3　LLM に採点させる ─ 人の採点に合わせてから使う</h2>
 </header>
+<p class="goal"><b>ゴール</b>LLM-as-judge を、人の採点と合うことを確かめてから使う手順を説明できる。</p>
+<p class="cast" data-cast="claude,judge,human"><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-amber">採点役の Claude</span><span class="c-ar">→</span><span class="c-neutral">人</span></p>
+<p class="lead">口調や分かりやすさのように、文字の一致では採点できない出力があります。そこで、基準を渡した別の呼び出しに採点させるのが <b>LLM-as-judge</b> です。採点役も間違えるので、<b>人の採点と合うことを確かめて（<span data-en="較正">較正（calibrated）</span>）から</b>広げます。</p>
+<p class="task" data-s="eval-design"><span class="tn">DOMAIN 4</span><b>Evaluation Design</b></p>
+
+<div class="figbox"><figure class="fig run">
+  <p class="fig-t">採点役を人に合わせる手順</p>
+  <ol class="fig-steps">
+    <li class="s1"><span class="fig-who">人</span><span class="fig-do">同じ例を人が採点し、手本の判定を作る</span></li>
+    <li class="s2"><span class="fig-who">採点役</span><span class="fig-do">その例を、基準を渡した LLM に採点させる</span></li>
+    <li class="s3"><span class="fig-who">比べる</span><span class="fig-do">2つの判定が食い違った例を、1件ずつ読む</span></li>
+    <li class="s4"><span class="fig-who">直す</span><span class="fig-do">基準の書き方を直し、食い違いが減るまで繰り返す</span></li>
+    <li class="s5"><span class="fig-who">広げる</span><span class="fig-do">合うようになったら全件に使い、ときどき人が抜き取る</span></li>
+  </ol>
+  <p class="fig-f">較正は1回で終わらない。<b>採点役のモデルや基準を変えたら、もう一度人と比べる</b>。</p>
+</figure></div>
+<p class="point"><b>ポイント</b>採点役の点は、人の採点と合うと分かって初めて使える。合わせる前の点で、良くなった・悪くなったと言わない。</p>
+
+<h3 class="sub" id="judge-prompt">判定がそろう頼み方</h3>
+<p class="goal"><b>ゴール</b>採点役のプロンプトを、判定が揺れにくい形で書ける。</p>
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">採点役に渡すプロンプトの例</p>
+  <pre class="code"><span class="k">&lt;rubric&gt;</span><span class="n">1</span>
+返金の可否が規程と合っていれば correct。
+合っていなければ incorrect。
+規程の該当箇所が見つからなければ unknown。<span class="n">2</span>
+<span class="k">&lt;/rubric&gt;</span>
+<span class="k">&lt;policy&gt;</span>{規程}<span class="k">&lt;/policy&gt;</span>
+<span class="k">&lt;answer&gt;</span>{採点する答え}<span class="k">&lt;/answer&gt;</span>
+判定だけを <span class="k">&lt;result&gt;</span> タグで返す。<span class="n">3</span></pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>「良い答えか」ではなく、<b>何がそろえば合格か</b>を書く。口調も見たいなら、観点ごとに別の採点役に分ける。</span></li>
+    <li><span class="n">2</span><span>材料が足りないときの逃げ道を置く。無いと、採点役も当てずっぽうで答える。</span></li>
+    <li><span class="n">3</span><span>決まった語か、1〜5のような段階で返させ、コードで数える。自由な感想は集計できない。</span></li>
+  </ol>
+</div>
+<div class="detail">
+  <p>採点役には、判定の前に考えさせる設定（thinking）を使うと、込み入った判定が良くなります。また、<b>答えを作ったモデルとは別のモデル</b>に採点させるのが、一般に良い作り方です。</p>
+</div>
+
+<h3 class="sub" id="judge-gap">食い違いの読み方</h3>
+<p class="goal"><b>ゴール</b>人と採点役が食い違ったとき、どこを直すかを選べる。</p>
+<table class="tbl">
+  <thead><tr><th>食い違い</th><th>起きていること</th><th>直すもの</th></tr></thead>
+  <tbody>
+    <tr><td data-l="食い違い">人どうしも割れる</td><td data-l="起きていること">何を合格とするかが決まっていない</td><td data-l="直すもの">採点役より先に、基準と例</td></tr>
+    <tr><td data-l="食い違い">採点役が甘い</td><td data-l="起きていること">人が不合格にした答えを、合格にしている</td><td data-l="直すもの">不合格の条件を書き、実際の例を添える</td></tr>
+    <tr><td data-l="食い違い">観点が混ざる</td><td data-l="起きていること">丁寧な文章だと、中身の誤りを見逃す</td><td data-l="直すもの">正しさと口調を、別の採点に分ける</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>全体の一致率だけで安心しないようにします。合格の例が多いと、<b>不合格を全部見逃しても一致率は高く出ます</b>。人が不合格にした例だけを取り出して、採点役も不合格にできたかを見ます。</p>
+  <div class="myth">
+    <span class="t">誤解</span><span>「採点役に賢いモデルを使えば、人の採点と比べなくてよい」</span>
+    <span class="t o">実際は</span><span>賢さと、<b>こちらの基準と合うか</b>は別のこと。どのモデルを使っても、人の採点と比べて確かめる。</span>
+  </div>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../04-debug/02-golden.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../04-debug/04-regress.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -67,7 +126,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=ee1065c4"></script>
-<script src="../assets/search-index.js?v=05fa21c0"></script>
+<script src="../assets/quiz-data.js?v=0237a6a9"></script>
+<script src="../assets/search-index.js?v=e89943bf"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

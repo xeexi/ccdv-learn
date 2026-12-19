@@ -39,6 +39,8 @@
 <aside class="toc">
   <div class="toc-head">Domain 4</div>
   <nav class="toc-list"><a class="itm toc-link on" href="../04-debug/01-evalgoal.html"><span class="itm-n">4-1</span><span class="itm-t">何を測るかを決める ─ 目標・例・指標</span></a>
+<a class="toc-link toc-sub" href="#evalgoal-smart">良い基準の4つの条件</a>
+<a class="toc-link toc-sub" href="#evalgoal-metric">理由を説明できる指標を選ぶ</a>
 <a class="itm toc-link" href="../04-debug/02-golden.html"><span class="itm-n">4-2</span><span class="itm-t">正解つきの例をそろえ、採点の方式を選ぶ</span></a>
 <a class="itm toc-link" href="../04-debug/03-judge.html"><span class="itm-n">4-3</span><span class="itm-t">LLM に採点させる ─ 人の採点に合わせてから使う</span></a>
 <a class="itm toc-link" href="../04-debug/04-regress.html"><span class="itm-n">4-4</span><span class="itm-t">壊れていないかを、変えるたびに確かめる</span></a>
@@ -55,6 +57,55 @@
 <header class="sec-head">
   <h2>4-1　何を測るかを決める ─ 目標・例・指標</h2>
 </header>
+<p class="goal"><b>ゴール</b>言葉で書かれた品質の目標を、測れる評価の形に直せる。</p>
+<p class="lead">「もっと良い答えにしたい」という目標だけでは、良くなったかどうかを誰も判定できません。評価は、<b>何を良いとするか（基準）・何で試すか（例）・どう数えるか（指標）</b>を先に決めて作ります。</p>
+<p class="task" data-s="eval-design"><span class="tn">DOMAIN 4</span><b>Evaluation Design</b></p>
+
+<div class="figbox"><figure class="fig run">
+  <p class="fig-t">目標から評価へ ─ 返金の問い合わせに答えるアプリの例</p>
+  <ol class="fig-steps">
+    <li class="s1"><span class="fig-who">目標</span><span class="fig-do">返金の問い合わせに、正しく答えてほしい</span></li>
+    <li class="s2"><span class="fig-who">基準</span><span class="fig-do">返金できるかどうかの判定が、社内の規程と合う</span></li>
+    <li class="s3"><span class="fig-who">例</span><span class="fig-do">実際の問い合わせを集め、正しい判定を付ける</span></li>
+    <li class="s4"><span class="fig-who">指標</span><span class="fig-do">判定が合った割合と、返金の見落としの割合を数える</span></li>
+    <li class="s5"><span class="fig-who">線</span><span class="fig-do">決めた値を超えたら出す。超えなければ直す</span></li>
+  </ol>
+  <p class="fig-f">作る前にここまで決めておくと、<b>直した結果が良いか悪いかを、意見ではなく数で言える</b>。</p>
+</figure></div>
+<p class="point"><b>ポイント</b>評価は「何を良いとするか」から始める。目標を測れる基準に直せないうちは、どの指標を選んでも意味がない。</p>
+
+<h3 class="sub" id="evalgoal-smart">良い基準の4つの条件</h3>
+<p class="goal"><b>ゴール</b>あいまいな基準を、使える基準に書き直せる。</p>
+<table class="tbl">
+  <thead><tr><th>条件</th><th>あいまいな例</th><th>書き直した例</th></tr></thead>
+  <tbody>
+    <tr><td data-l="条件">具体的<br><span class="n">specific</span></td><td data-l="あいまいな例">出来が良い</td><td data-l="書き直した例">問い合わせの種類を、正しく分類する</td></tr>
+    <tr><td data-l="条件">測れる<br><span class="n">measurable</span></td><td data-l="あいまいな例">安全な答えを返す</td><td data-l="書き直した例">1万回のうち、有害と判定される出力が0.1%未満</td></tr>
+    <tr><td data-l="条件">届く<br><span class="n">achievable</span></td><td data-l="あいまいな例">一度も間違えない</td><td data-l="書き直した例">いまの値から5ポイント上げる</td></tr>
+    <tr><td data-l="条件">目的に合う<br><span class="n">relevant</span></td><td data-l="あいまいな例">どのアプリでも、出典の正確さを最優先にする</td><td data-l="書き直した例">医療の案内では出典の正確さを、雑談では口調を重く見る</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>基準は、たいてい1つでは足りません。「分類の正しさ」「待ち時間」「費用」のように<b>いくつかの面</b>で決めます。1つの数だけを上げると、ほかの面が落ちても気づけないからです。</p>
+</div>
+
+<h3 class="sub" id="evalgoal-metric">理由を説明できる指標を選ぶ</h3>
+<p class="goal"><b>ゴール</b>仕事の形から指標を選び、なぜそれで測るのかを言える。</p>
+<table class="tbl">
+  <thead><tr><th>仕事</th><th>合う指標</th><th>それで測る理由</th></tr></thead>
+  <tbody>
+    <tr><td data-l="仕事">答えが1つ</td><td data-l="合う指標">正解との一致率</td><td data-l="それで測る理由">合ったかどうかが、誰が見ても同じに決まる</td></tr>
+    <tr><td data-l="仕事">偏った分類</td><td data-l="合う指標">見落としの少なさ（recall）と、誤報の少なさ（precision）。1つにまとめるなら F1</td><td data-l="それで測る理由">まれな種類を全部見落としても、正解率（accuracy）は高く出てしまう</td></tr>
+    <tr><td data-l="仕事">道具の操作</td><td data-l="合う指標">最後の状態（予約が本当に入ったか）</td><td data-l="それで測る理由">「予約しました」と書いただけの答えを、成功と数えない</td></tr>
+    <tr><td data-l="仕事">文章の質</td><td data-l="合う指標">観点ごとの基準に沿った採点（〈<a href="03-judge.html">LLM に採点させる</a>〉）</td><td data-l="それで測る理由">良い答えの書き方がいくつもあり、文字の一致では測れない</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <div class="myth">
+    <span class="t">誤解</span><span>「不正な取引を見つける仕組みの正解率が99%なら、十分に良い」</span>
+    <span class="t o">実際は</span><span>不正が全体の1%なら、<b>何も見つけずに全部「正常」と答えても99%</b>になる。この仕事で問うべきなのは、不正をどれだけ見落とさないか。</span>
+  </div>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../07-security/06-q.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../04-debug/02-golden.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -67,7 +118,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=ee1065c4"></script>
-<script src="../assets/search-index.js?v=05fa21c0"></script>
+<script src="../assets/quiz-data.js?v=0237a6a9"></script>
+<script src="../assets/search-index.js?v=e89943bf"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

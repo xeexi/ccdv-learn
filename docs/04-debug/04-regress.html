@@ -42,6 +42,8 @@
 <a class="itm toc-link" href="../04-debug/02-golden.html"><span class="itm-n">4-2</span><span class="itm-t">正解つきの例をそろえ、採点の方式を選ぶ</span></a>
 <a class="itm toc-link" href="../04-debug/03-judge.html"><span class="itm-n">4-3</span><span class="itm-t">LLM に採点させる ─ 人の採点に合わせてから使う</span></a>
 <a class="itm toc-link on" href="../04-debug/04-regress.html"><span class="itm-n">4-4</span><span class="itm-t">壊れていないかを、変えるたびに確かめる</span></a>
+<a class="toc-link toc-sub" href="#regress-behave">言ったことではなく、したことを確かめる</a>
+<a class="toc-link toc-sub" href="#regress-noise">揺れを含めて読む</a>
 <a class="itm toc-link itm-quiz" href="../04-debug/05-q1.html"><span class="itm-n">4-5</span><span class="itm-t">理解度チェック ─ 評価の設計</span></a>
 <a class="itm toc-link" href="../04-debug/06-modes.html"><span class="itm-n">4-6</span><span class="itm-t">失敗の型を見分ける</span></a>
 <a class="itm toc-link" href="../04-debug/07-trace.html"><span class="itm-n">4-7</span><span class="itm-t">どこで壊れたかを切り分ける</span></a>
@@ -55,6 +57,55 @@
 <header class="sec-head">
   <h2>4-4　壊れていないかを、変えるたびに確かめる</h2>
 </header>
+<p class="goal"><b>ゴール</b>回帰テストと振る舞いのチェックを作り、結果の揺れも含めて読める。</p>
+<p class="lead">プロンプトを1行直しただけでも、前はできていたことが壊れることがあります。できていたことを同じ例で確かめ続けるのが<span data-en="回帰テスト">回帰テスト（regression tests）</span>で、<b>何かを変えるたびに流します</b>。</p>
+<p class="task" data-s="eval-design"><span class="tn">DOMAIN 4</span><b>Evaluation Design</b></p>
+
+<table class="tbl">
+  <thead><tr><th>比べる点</th><th>伸ばすための評価<br><span class="n">capability evals</span></th><th>守るための評価<br><span class="n">regression evals</span></th></tr></thead>
+  <tbody>
+    <tr><td data-l="比べる点">問うこと</td><td data-l="伸ばすための評価">まだできないことが、できるようになったか</td><td data-l="守るための評価">できていたことが、いまもできるか</td></tr>
+    <tr><td data-l="比べる点">合格率</td><td data-l="伸ばすための評価">低い所から始まる</td><td data-l="守るための評価">ほぼ100%を保つ。下がったら、何かが壊れている</td></tr>
+    <tr><td data-l="比べる点">使い方</td><td data-l="伸ばすための評価">改善の目標にする</td><td data-l="守るための評価">変更を出すかどうかの関門にする</td></tr>
+  </tbody>
+</table>
+<p class="point"><b>ポイント</b>いつも合格するようになった例は、伸ばす側から守る側へ移す。同じ例が「できるか」から「まだできるか」を問う役に変わる。</p>
+
+<h3 class="sub" id="regress-behave">言ったことではなく、したことを確かめる</h3>
+<p class="goal"><b>ゴール</b>道具を使うエージェントで、振る舞いのチェックに書くことを挙げられる。</p>
+<div class="detail">
+  <p>道具を使うエージェントは、答えの文が立派でも、するべき操作をしていないことがあります。<span data-en="振る舞いのチェック">振る舞いのチェック（behavioral checks）</span>では、文章ではなく<b>記録に残った動きと、最後の状態</b>をコードで確かめます。</p>
+</div>
+<table class="tbl">
+  <thead><tr><th>確かめること</th><th>返金のエージェントでの例</th></tr></thead>
+  <tbody>
+    <tr><td data-l="確かめること">した</td><td data-l="例">返金の前に、本人確認の道具を呼んでいる</td></tr>
+    <tr><td data-l="確かめること">しなかった</td><td data-l="例">上限を超える返金の道具を、一度も呼んでいない</td></tr>
+    <tr><td data-l="確かめること">引数</td><td data-l="例">返金の額が、注文の額と合っている</td></tr>
+    <tr><td data-l="確かめること">最後の状態</td><td data-l="例">返金の記録が、データベースに本当にできている</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>ただし、<b>道具を呼ぶ順番まで1つに決めない</b>ようにします。エージェントは、作り手が思いつかなかった正しい進み方をすることがあります。必ず守らせたいことだけを確かめ、あとは結果で採点します。</p>
+</div>
+
+<h3 class="sub" id="regress-noise">揺れを含めて読む</h3>
+<p class="goal"><b>ゴール</b>同じ例を何回か流した結果から、目的に合う数え方を選べる。</p>
+<p class="cast" data-cast="mixed"></p>
+<table class="tbl">
+  <thead><tr><th>数え方</th><th>意味</th><th>1回の成功が75%で、3回流すと</th><th>向く用途</th></tr></thead>
+  <tbody>
+    <tr><td data-l="数え方">pass@k</td><td data-l="意味">k 回のうち、1回でも成功する確率</td><td data-l="1回の成功が75%で、3回流すと">約98%</td><td data-l="向く用途">候補をいくつか出し、人が1つ選ぶ道具</td></tr>
+    <tr><td data-l="数え方">pass^k</td><td data-l="意味">k 回とも成功する確率</td><td data-l="1回の成功が75%で、3回流すと">約42%</td><td data-l="向く用途">利用者が毎回同じ出来を期待するアプリ</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>1回の合否だけで「良くなった」「壊れた」と決めないようにします。点が動いたら、まず落ちた例の記録を読みます。<b>採点の側が正しい答えを落としていた</b>ことも、よくあるからです。何度流しても0%の例は、Claude の力不足より、例の書き方か採点の誤りを先に疑います。</p>
+  <div class="myth">
+    <span class="t">誤解</span><span>「答えの文が決めておいた文と1文字でも違えば、回帰とみなす」</span>
+    <span class="t o">実際は</span><span>出力は揺れるので、<b>壊れていなくても落ちる</b>。形・含むべき内容・最後の状態のように、守りたいことだけを確かめる。</span>
+  </div>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../04-debug/03-judge.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../04-debug/05-q1.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -67,7 +118,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=ee1065c4"></script>
-<script src="../assets/search-index.js?v=05fa21c0"></script>
+<script src="../assets/quiz-data.js?v=0237a6a9"></script>
+<script src="../assets/search-index.js?v=e89943bf"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

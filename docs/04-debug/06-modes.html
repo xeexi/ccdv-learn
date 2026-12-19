@@ -44,6 +44,7 @@
 <a class="itm toc-link" href="../04-debug/04-regress.html"><span class="itm-n">4-4</span><span class="itm-t">壊れていないかを、変えるたびに確かめる</span></a>
 <a class="itm toc-link itm-quiz" href="../04-debug/05-q1.html"><span class="itm-n">4-5</span><span class="itm-t">理解度チェック ─ 評価の設計</span></a>
 <a class="itm toc-link on" href="../04-debug/06-modes.html"><span class="itm-n">4-6</span><span class="itm-t">失敗の型を見分ける</span></a>
+<a class="toc-link toc-sub" href="#modes-cause">症状を隠す手と、原因に効く手</a>
 <a class="itm toc-link" href="../04-debug/07-trace.html"><span class="itm-n">4-7</span><span class="itm-t">どこで壊れたかを切り分ける</span></a>
 <a class="itm toc-link itm-quiz" href="../04-debug/08-q2.html"><span class="itm-n">4-8</span><span class="itm-t">理解度チェック ─ 失敗の診断</span></a></nav>
 </aside>
@@ -55,6 +56,37 @@
 <header class="sec-head">
   <h2>4-6　失敗の型を見分ける</h2>
 </header>
+<p class="goal"><b>ゴール</b>記録に見える症状から失敗の型を言い当て、原因に効く手を選べる。</p>
+<p class="lead">「答えがおかしい」という報告には、まったく違う原因の失敗が混じっています。先に<span data-en="失敗の型">失敗の型（failure mode）</span>を決めると、<b>見る場所と、効く手が絞れます</b>。</p>
+<p class="task" data-s="failure-diagnosis"><span class="tn">DOMAIN 4</span><b>Failure-Mode Diagnosis</b></p>
+
+<table class="tbl">
+  <thead><tr><th>型</th><th>記録での見え方</th><th>先に確かめること</th><th>効く手</th></tr></thead>
+  <tbody>
+    <tr><td data-l="型">作り話<br><span class="n">hallucination</span></td><td data-l="記録での見え方">渡した資料にも道具の結果にも無い事実を、言い切っている</td><td data-l="先に確かめること">要る資料は届いていたか。検索の結果が空ではなかったか</td><td data-l="効く手">資料を渡して根拠を示させ、無いときは無いと返させる（〈<a href="../06-prompt/10-cite.html">出典を付ける</a>〉）</td></tr>
+    <tr><td data-l="型">拒否<br><span class="n">refusal</span></td><td data-l="記録での見え方"><code>stop_reason</code> が <code>refusal</code>。または、できる仕事を文章で断る</td><td data-l="先に確かめること">どちらの断り方か。<code>system</code> の禁止が広すぎないか</td><td data-l="効く手">前者は別のモデルか人に回す。後者は、してよい範囲を書き足す</td></tr>
+    <tr><td data-l="型">動かない<br><span class="n">under-acting</span></td><td data-l="記録での見え方">道具を呼ばずに、提案や確認だけで終わる</td><td data-l="先に確かめること">道具は渡っていたか。頼み方が「提案して」になっていないか</td><td data-l="効く手">実行してよいとはっきり書き、道具の説明に「いつ使うか」を足す。effort も見直す</td></tr>
+    <tr><td data-l="型">忘れる<br><span class="n">context loss</span></td><td data-l="記録での見え方">前に決めた条件を、途中から守らなくなる</td><td data-l="先に確かめること">その条件は、送った履歴にまだ入っているか。圧縮や切り捨てで消えていないか</td><td data-l="効く手">消えて困ることを窓の外のメモに残し、読み戻させる</td></tr>
+    <tr><td data-l="型">形のずれ<br><span class="n">format drift</span></td><td data-l="記録での見え方">最初は指定どおりの形が、回を重ねると崩れる</td><td data-l="先に確かめること">形を、言葉で頼んでいるだけではないか</td><td data-l="効く手">構造化出力で形を保証する（〈<a href="../06-prompt/08-struct.html">出力を形で受け取る</a>〉）</td></tr>
+    <tr><td data-l="型">ばらつき<br><span class="n">inconsistent output</span></td><td data-l="記録での見え方">同じ入力で、判定が回ごとに割れる</td><td data-l="先に確かめること">入力は本当に同じか。判断の基準が書いてあるか</td><td data-l="効く手">基準と、迷いやすい例を書く。直ったかは、何回か流して確かめる</td></tr>
+  </tbody>
+</table>
+<p class="point"><b>ポイント</b>どの型でも、先に見るのは Claude に届いた中身。「届いていない」「消えていた」なら、プロンプトをいくら直しても治らない。</p>
+
+<h3 class="sub" id="modes-cause">症状を隠す手と、原因に効く手</h3>
+<p class="goal"><b>ゴール</b>もっともらしい直し方の中から、原因に効くものを選べる。</p>
+<table class="tbl">
+  <thead><tr><th>症状</th><th>隠すだけの手</th><th>原因に効く手</th></tr></thead>
+  <tbody>
+    <tr><td data-l="症状">JSON が途中で切れる</td><td data-l="隠すだけの手">足りない括弧を、後からコードで補う</td><td data-l="原因に効く手"><code>stop_reason</code> を読み、<code>max_tokens</code> で切れた応答は使わずに頼み直す</td></tr>
+    <tr><td data-l="症状">資料に無い答えが出る</td><td data-l="隠すだけの手">「うそをつかないで」と書き足す</td><td data-l="原因に効く手">検索の結果が空だったことを道具の結果で伝え、無いときの返し方を決める</td></tr>
+    <tr><td data-l="症状">道具に違う引数が入る</td><td data-l="隠すだけの手">失敗したら、同じ呼び出しを何度もやり直す</td><td data-l="原因に効く手">道具の説明に、形と例を書く</td></tr>
+    <tr><td data-l="症状">長い会話で条件が抜ける</td><td data-l="隠すだけの手">窓の大きいモデルに替える</td><td data-l="原因に効く手">条件をメモに残すか、区切りで新しい会話を始める</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <div class="ex"><span class="exl">見分け方 ─ 「その手で、同じ入力が来たら直るか」</span>隠すだけの手は、回数が減ったり見えなくなったりするだけで、同じ条件がそろえばまた起きます。公式の例題でも、<b>起きにくくする手・見えなくする手</b>が誤答として置かれています（〈<a href="../09-summary/02-samples.html">公式の例題</a>〉）。</div>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../04-debug/05-q1.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../04-debug/07-trace.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -67,7 +99,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=ee1065c4"></script>
-<script src="../assets/search-index.js?v=05fa21c0"></script>
+<script src="../assets/quiz-data.js?v=0237a6a9"></script>
+<script src="../assets/search-index.js?v=e89943bf"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>
