@@ -302,19 +302,45 @@ export const COVER = {
   },
   "context-management": {
     sections: ["prune", "isolate", "fresh"],
-    topics: {},
+    topics: {
+      "Analyzing context bloat or drift": ["膨らみ", "ずれ"],
+      "selecting the management technique that restores intended behavior": "戻す手",
+      "compaction": "圧縮（compaction）",
+      "tool-output pruning": "刈り込み（tool-output pruning）",
+      "subagent isolation": "子（subagent）",
+      "criteria for starting a fresh session": "始め直す基準",
+    },
   },
   "prompt-revision": {
     sections: ["place", "clear", "refine"],
-    topics: {},
+    topics: {
+      "Revising a prompt to close a gap between intended and actual output that regression evaluations have exposed": "評価で見つかった差を、プロンプトの直しで閉じる",
+      "instruction clarity": "はっきり頼む",
+      "system-versus-user placement": "指示は system に、材料は user に",
+      "zero-, single-, or multi-shot examples": ["zero-shot", "single-shot", "multi-shot"],
+      "output constraints": "出力の制約",
+      "input sanitization": "入力を整えてから渡す",
+      "closing the gap and keeping it closed": "閉じた差がまた開かない",
+    },
   },
   "structured-output": {
     sections: ["struct"],
-    topics: {},
+    topics: {
+      "structured outputs with strict schema validation": ["output_config.format", "strict: true"],
+      "response validation": "形が正しくても、中身は確かめる",
+      "defensive parsing of free-text fallbacks": "自由な文章で返ってきたときの受け方",
+      "protect downstream code from malformed or unexpected model output": "後ろの処理を壊さずに",
+    },
   },
   "grounding": {
     sections: ["ground", "cite"],
-    topics: {},
+    topics: {
+      "grounds answers in the supplied documents": "資料に基づいて答えさせる",
+      "cites their source": "出典を付けさせ",
+      "returns ‘not found’ when the documents do not contain the answer": "資料に見つからない",
+      "based on corpus size, cost, and freshness": ["資料の量", "費用", "新しさ"],
+      "whether to supply the full document set in context or retrieve only the relevant passages": "全部渡すか、探して渡すか",
+    },
   },
   "injection-defense": {
     sections: ["inject", "leak"],

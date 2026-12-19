@@ -40,7 +40,7 @@
   <div class="toc-head">Domain 6</div>
   <nav class="toc-list"><a class="itm toc-link" href="../06-prompt/01-place.html"><span class="itm-n">6-1</span><span class="itm-t">指示は system に、材料は user に</span></a>
 <a class="itm toc-link" href="../06-prompt/02-clear.html"><span class="itm-n">6-2</span><span class="itm-t">はっきり頼む ─ 基準・制約・例</span></a>
-<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">直しながら寄せる・入力を整える</span></a>
+<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">評価で見つかった差を、プロンプトの直しで閉じる</span></a>
 <a class="itm toc-link itm-quiz" href="../06-prompt/04-q1.html"><span class="itm-n">6-4</span><span class="itm-t">理解度チェック ─ プロンプト</span></a>
 <a class="itm toc-link" href="../06-prompt/05-prune.html"><span class="itm-n">6-5</span><span class="itm-t">窓を守る ─ 刈り込みと圧縮</span></a>
 <a class="itm toc-link" href="../06-prompt/06-isolate.html"><span class="itm-n">6-6</span><span class="itm-t">文脈を分ける ─ 子と段階処理</span></a>
@@ -48,8 +48,9 @@
 <a class="itm toc-link on" href="../06-prompt/08-struct.html"><span class="itm-n">6-8</span><span class="itm-t">出力を形で受け取り、確かめる</span></a>
 <a class="toc-link toc-sub" href="#struct-validate">形が正しくても、中身は確かめる</a>
 <a class="toc-link toc-sub" href="#struct-defend">壊れた出力に備える</a>
+<a class="toc-link toc-sub" href="#struct-free">自由な文章で返ってきたときの受け方</a>
 <a class="itm toc-link" href="../06-prompt/09-ground.html"><span class="itm-n">6-9</span><span class="itm-t">資料に基づいて答えさせる ─ 全部渡すか、探して渡すか</span></a>
-<a class="itm toc-link" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">自信のある出力ほど疑う</span></a>
+<a class="itm toc-link" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">出典を付けさせ、無いときは「見つからない」と返させる</span></a>
 <a class="itm toc-link itm-quiz" href="../06-prompt/11-q2.html"><span class="itm-n">6-11</span><span class="itm-t">理解度チェック ─ 文脈と出力</span></a></nav>
 </aside>
 <main class="doc">
@@ -113,6 +114,22 @@
   </table>
   <p>JSON は必ずパーサで読みます。文字列の照合や正規表現で拾うと、書き方の小さな違いで壊れます。形の保証にも1つ例外があり、<code>enum</code> の値は<b>大文字小文字だけが違う形</b>で返ることがあります。英字の値は大文字小文字を区別せずに比べ、大文字小文字だけで違う値は作りません。</p>
 </div>
+
+<h3 class="sub" id="struct-free">自由な文章で返ってきたときの受け方</h3>
+<p class="goal"><b>ゴール</b>形を保証できない応答を、後ろの処理を壊さずに受け取れる。</p>
+<div class="detail">
+  <p>出典を付けさせたいときや、文章の中に結果を書かせるときは、構造化出力を使えません。形を保証できない応答は、<b>読めないことがある前提</b>で受け取ります。</p>
+</div>
+<div class="figbox"><figure class="fig run">
+  <p class="fig-t">自由な文章から、安全に値を取り出す</p>
+  <ol class="fig-steps">
+    <li class="s1"><span class="fig-who">囲ませる</span><span class="fig-do">結果だけを <code>&lt;result&gt;</code> タグの中に書かせ、そこだけ取り出す</span></li>
+    <li class="s2"><span class="fig-who">読む</span><span class="fig-do">パーサで読む。読めなければ、既定の値で埋めずに失敗とする</span></li>
+    <li class="s3"><span class="fig-who">確かめる</span><span class="fig-do">決めた値の中にあるか、範囲に入っているかを見る</span></li>
+    <li class="s4"><span class="fig-who">逃がす</span><span class="fig-do">駄目なら誤りを添えて1回だけ頼み直し、それでも駄目なら人に回す</span></li>
+  </ol>
+  <p class="fig-f">後ろの処理に渡すのは、<b>確かめを通った値だけ</b>。読めなかった応答は、「その他」に混ぜずに数えておく。</p>
+</figure></div>
 <p class="note">※ 応答の書き出しをこちらで先に埋めて形を誘導する方法（prefill）は、新しいモデルでは受け付けられません。形を決めたいときは、構造化出力を使います。</p>
 </section>
 <!-- ▲ 本文 -->
@@ -126,7 +143,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=0237a6a9"></script>
-<script src="../assets/search-index.js?v=e89943bf"></script>
+<script src="../assets/quiz-data.js?v=9728d94c"></script>
+<script src="../assets/search-index.js?v=7bbc3502"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

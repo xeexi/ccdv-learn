@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>6-10　自信のある出力ほど疑う ─ Domain 6 ─ CCDV-F 学習ノート</title>
+<title>6-10　出典を付けさせ、無いときは「見つからない」と返させる ─ Domain 6 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -40,15 +40,16 @@
   <div class="toc-head">Domain 6</div>
   <nav class="toc-list"><a class="itm toc-link" href="../06-prompt/01-place.html"><span class="itm-n">6-1</span><span class="itm-t">指示は system に、材料は user に</span></a>
 <a class="itm toc-link" href="../06-prompt/02-clear.html"><span class="itm-n">6-2</span><span class="itm-t">はっきり頼む ─ 基準・制約・例</span></a>
-<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">直しながら寄せる・入力を整える</span></a>
+<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">評価で見つかった差を、プロンプトの直しで閉じる</span></a>
 <a class="itm toc-link itm-quiz" href="../06-prompt/04-q1.html"><span class="itm-n">6-4</span><span class="itm-t">理解度チェック ─ プロンプト</span></a>
 <a class="itm toc-link" href="../06-prompt/05-prune.html"><span class="itm-n">6-5</span><span class="itm-t">窓を守る ─ 刈り込みと圧縮</span></a>
 <a class="itm toc-link" href="../06-prompt/06-isolate.html"><span class="itm-n">6-6</span><span class="itm-t">文脈を分ける ─ 子と段階処理</span></a>
 <a class="itm toc-link" href="../06-prompt/07-fresh.html"><span class="itm-n">6-7</span><span class="itm-t">膨らみか、ずれか ─ 手を選び、始め直す</span></a>
 <a class="itm toc-link" href="../06-prompt/08-struct.html"><span class="itm-n">6-8</span><span class="itm-t">出力を形で受け取り、確かめる</span></a>
 <a class="itm toc-link" href="../06-prompt/09-ground.html"><span class="itm-n">6-9</span><span class="itm-t">資料に基づいて答えさせる ─ 全部渡すか、探して渡すか</span></a>
-<a class="itm toc-link on" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">自信のある出力ほど疑う</span></a>
-<a class="toc-link toc-sub" href="#doubt-sure">自信と正しさは別</a>
+<a class="itm toc-link on" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">出典を付けさせ、無いときは「見つからない」と返させる</span></a>
+<a class="toc-link toc-sub" href="#cite-how">出典の付け方を選ぶ</a>
+<a class="toc-link toc-sub" href="#cite-none">「見つからない」を正しい答えにする</a>
 <a class="itm toc-link itm-quiz" href="../06-prompt/11-q2.html"><span class="itm-n">6-11</span><span class="itm-t">理解度チェック ─ 文脈と出力</span></a></nav>
 </aside>
 <main class="doc">
@@ -57,33 +58,65 @@
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="cite">
 <header class="sec-head">
-  <h2>6-10　自信のある出力ほど疑う</h2>
+  <h2>6-10　出典を付けさせ、無いときは「見つからない」と返させる</h2>
 </header>
-<p class="goal"><b>ゴール</b>もっともらしい誤りを、確かめ方と止め方で防げる。</p>
-<p class="lead">口調の確かさと、中身の正しさは関係しません（〈<a href="../05-models/01-token.html">次の1トークンを選び続ける</a>〉）。確かさが要るところでは、出力をそのまま信じず、<b>確かめる仕組みを先に組みます</b>。</p>
+<p class="goal"><b>ゴール</b>答えに出典を付けさせ、資料に無いことを無いと言わせるリクエストを組める。</p>
+<p class="cast" data-cast="claude,app"><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-blue">アプリ</span></p>
+<p class="lead">資料を渡しても、答えがその資料に基づいているとは限りません。<b>どの箇所を根拠にしたかを示させ、根拠が無ければ答えさせない</b>ことで、初めて確かめられる答えになります。</p>
 <p class="task" data-s="grounding"><span class="tn">DOMAIN 6</span><b>Grounding and Source Citation</b></p>
 
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">Citations を使う ─ <code>user</code> メッセージの <code>content</code></p>
+  <pre class="code">[
+  { <span class="k">"type"</span>: <span class="s">"document"</span>,
+    <span class="k">"title"</span>: <span class="s">"返金規程"</span>,
+    <span class="k">"source"</span>: { <span class="k">"type"</span>: <span class="s">"text"</span>,
+      <span class="k">"media_type"</span>: <span class="s">"text/plain"</span>,
+      <span class="k">"data"</span>: <span class="s">"（規程の本文）"</span> },
+    <span class="k">"citations"</span>: { <span class="k">"enabled"</span>: <span class="v">true</span> } },<span class="n">1</span>
+  { <span class="k">"type"</span>: <span class="s">"text"</span>,
+    <span class="k">"text"</span>: <span class="s">"渡した資料だけを根拠に答える。
+      書かれていなければ「資料に見つからない」と返す。
+      質問：開封後の返金はできますか"</span> }<span class="n">2</span>
+]</pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>出典を付ける指定。1つのリクエストの中の資料は、<b>全部そろえて有効にする</b>。</span></li>
+    <li><span class="n">2</span><span>根拠を資料に限ること、<b>無いときの返し方</b>、質問を、資料の後ろに置く。</span></li>
+  </ol>
+</div>
+<p class="point"><b>ポイント</b>資料を渡す・根拠を資料に限る・出典を付けさせる・無いときの返し方を決める、の4つをそろえる。</p>
+
+<h3 class="sub" id="cite-how">出典の付け方を選ぶ</h3>
+<p class="goal"><b>ゴール</b>資料の渡し方に合う、出典の付け方を選べる。</p>
 <table class="tbl">
-  <thead><tr><th>手</th><th>すること</th></tr></thead>
+  <thead><tr><th>付け方</th><th>向くとき</th><th>気をつけること</th></tr></thead>
   <tbody>
-    <tr><td data-l="手">不明を許す</td><td data-l="すること">分からないときは「分からない」と答えてよい、と明示する</td></tr>
-    <tr><td data-l="手">引用を先に</td><td data-l="すること">長い資料から、根拠になる箇所を一字一句抜き出させてから答えさせる</td></tr>
-    <tr><td data-l="手">出典を示す</td><td data-l="すること">主張ごとに出典を示させ、支える箇所が無い主張は取り下げさせる。Citations の機能を使うと、資料の該当箇所を指させられる</td></tr>
-    <tr><td data-l="手">資料に限る</td><td data-l="すること">渡した資料だけを根拠にするよう指示する</td></tr>
-    <tr><td data-l="手">何回か出す</td><td data-l="すること">同じ問いに何回か答えさせ、答えが割れたら疑う</td></tr>
-    <tr><td data-l="手">外で検証</td><td data-l="すること">コードはテストで、計算は計算で、事実はツールで確かめる</td></tr>
+    <tr><td data-l="付け方"><code>document</code></td><td data-l="向くとき">資料を丸ごと渡し、根拠の文を指させたい</td><td data-l="気をつけること">引用できるのは文字だけ。画像だけの PDF は引用されない</td></tr>
+    <tr><td data-l="付け方"><code>search_result</code></td><td data-l="向くとき">探して渡した箇所に、出どころと題名を付けたい</td><td data-l="気をつけること">塊の単位で引用される。細かく示したければ、塊を小さく分ける</td></tr>
+    <tr><td data-l="付け方">プロンプトで頼む</td><td data-l="向くとき">先に根拠の文を抜き出させてから、答えさせたい</td><td data-l="気をつけること">抜き出した文が本当に資料にあるかは、アプリで照合する</td></tr>
   </tbody>
 </table>
-<p class="point"><b>ポイント</b>減らす手はあっても、もっともらしい誤りはなくならない。確かさが要る出力は、使う前に外で確かめる。</p>
-
-<h3 class="sub" id="doubt-sure">自信と正しさは別</h3>
-<p class="goal"><b>ゴール</b>自信のある口調の出力でも、確かめが要る理由を言える。</p>
 <div class="detail">
-  <p>Claude は、もっともらしい続きを選んで書きます。存在しない関数名や、ありそうな数字も、同じ滑らかさで書かれます。<b>口調が確かなことは、確かめなくてよい理由になりません。</b></p>
-  <p>コードの作業では、開いていないファイルの中身を推測させず、必ず読ませてから答えさせます。</p>
+  <p>Citations が返す引用文は、渡した資料から取り出されるので、<b>実在しない文が引用されることはありません</b>。引用文は出力トークンにも数えられません。</p>
+  <p>組み合わせに注意があります。Citations と <code>output_config.format</code> は一緒に使えず、<code>400</code> のエラーになります。「JSON だけで答えて」と頼むだけでも、出典が付きにくくなります。</p>
+</div>
+
+<h3 class="sub" id="cite-none">「見つからない」を正しい答えにする</h3>
+<p class="goal"><b>ゴール</b>資料に答えが無いときに、作り話をさせない仕組みを組める。</p>
+<table class="tbl">
+  <thead><tr><th>場所</th><th>すること</th></tr></thead>
+  <tbody>
+    <tr><td data-l="場所">指示</td><td data-l="すること">資料に無ければ「見つからない」と返してよい、と書く。書かないと、もっともらしい答えで埋めようとする</td></tr>
+    <tr><td data-l="場所">検索の結果</td><td data-l="すること">0件のときは、空のまま返さず「該当なし」と文で返す</td></tr>
+    <tr><td data-l="場所">アプリ</td><td data-l="すること">出典の無い答えは、そのまま出さずに止めるか、人に回す</td></tr>
+    <tr><td data-l="場所">評価</td><td data-l="すること">資料に答えが無い質問を例に入れ、「見つからない」と返せたかを数える</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>確かさが特に要るときは、同じ問いに何回か答えさせて割れないかを見る、計算やコードは実行して確かめる、といった手を足します。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「自信ありげに、はっきり答えた出力は正しい」</span>
-    <span class="t o">実際は</span><span>口調も、もっともらしさで選ばれている。<b>確かさは、出典やテストで外から確かめる</b>。</span>
+    <span class="t o">実際は</span><span>口調も、もっともらしさで選ばれている（〈<a href="../05-models/01-token.html">次の1トークンを選び続ける</a>〉）。<b>確かさは、出典やテストで外から確かめる</b>。</span>
   </div>
 </div>
 </section>
@@ -98,7 +131,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=0237a6a9"></script>
-<script src="../assets/search-index.js?v=e89943bf"></script>
+<script src="../assets/quiz-data.js?v=9728d94c"></script>
+<script src="../assets/search-index.js?v=7bbc3502"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

@@ -43,14 +43,14 @@
 <a class="toc-link toc-sub" href="#clear-why">理由を添え、してほしいことを書く</a>
 <a class="toc-link toc-sub" href="#clear-example">例を見せる</a>
 <a class="toc-link toc-sub" href="#clear-output">出力の制約</a>
-<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">直しながら寄せる・入力を整える</span></a>
+<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">評価で見つかった差を、プロンプトの直しで閉じる</span></a>
 <a class="itm toc-link itm-quiz" href="../06-prompt/04-q1.html"><span class="itm-n">6-4</span><span class="itm-t">理解度チェック ─ プロンプト</span></a>
 <a class="itm toc-link" href="../06-prompt/05-prune.html"><span class="itm-n">6-5</span><span class="itm-t">窓を守る ─ 刈り込みと圧縮</span></a>
 <a class="itm toc-link" href="../06-prompt/06-isolate.html"><span class="itm-n">6-6</span><span class="itm-t">文脈を分ける ─ 子と段階処理</span></a>
 <a class="itm toc-link" href="../06-prompt/07-fresh.html"><span class="itm-n">6-7</span><span class="itm-t">膨らみか、ずれか ─ 手を選び、始め直す</span></a>
 <a class="itm toc-link" href="../06-prompt/08-struct.html"><span class="itm-n">6-8</span><span class="itm-t">出力を形で受け取り、確かめる</span></a>
 <a class="itm toc-link" href="../06-prompt/09-ground.html"><span class="itm-n">6-9</span><span class="itm-t">資料に基づいて答えさせる ─ 全部渡すか、探して渡すか</span></a>
-<a class="itm toc-link" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">自信のある出力ほど疑う</span></a>
+<a class="itm toc-link" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">出典を付けさせ、無いときは「見つからない」と返させる</span></a>
 <a class="itm toc-link itm-quiz" href="../06-prompt/11-q2.html"><span class="itm-n">6-11</span><span class="itm-t">理解度チェック ─ 文脈と出力</span></a></nav>
 </aside>
 <main class="doc">
@@ -92,7 +92,18 @@
 </div>
 
 <h3 class="sub" id="clear-example">例を見せる</h3>
-<p class="goal"><b>ゴール</b>よい例の条件を言える。</p>
+<p class="goal"><b>ゴール</b>例を見せるかどうかと、その数を選び、よい例の条件を言える。</p>
+<table class="tbl">
+  <thead><tr><th>呼び名</th><th>例の数</th><th>向いている場面</th><th>気をつけること</th></tr></thead>
+  <tbody>
+    <tr><td data-l="呼び名"><b>zero-shot</b></td><td data-l="例の数">0</td><td data-l="向いている場面">指示だけで伝わる、よくある作業（要約・翻訳）</td><td data-l="気をつけること">出力の形や、判断の基準が揺れやすい</td></tr>
+    <tr><td data-l="呼び名"><b>single-shot</b></td><td data-l="例の数">1</td><td data-l="向いている場面">出力の形を1つ見せれば足りる</td><td data-l="気をつけること">例の話題や長さまで真似しやすい</td></tr>
+    <tr><td data-l="呼び名"><b>multi-shot</b></td><td data-l="例の数">複数</td><td data-l="向いている場面">形をそろえたい、判断の境目を教えたい</td><td data-l="気をつけること">例の分だけ、毎回の入力トークンが増える</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>手本が入っていると、<b>手本と同じ形の続きが「もっともらしく」なる</b>ので、出力がそちらに寄ります。裏返すと、意図しない特徴まで真似されます。例は毎回の入力に乗るので、足りない分だけ足し、前のほうに置いてキャッシュします。</p>
+</div>
 <table class="tbl">
   <thead><tr><th>条件</th><th>中身</th></tr></thead>
   <tbody>
@@ -102,7 +113,6 @@
     <tr><td data-l="条件">区切る</td><td data-l="中身">例は <code>&lt;example&gt;</code> のようなタグで囲み、指示と分ける</td></tr>
   </tbody>
 </table>
-<p class="note">※ 例の数と費用の関係は〈<a href="02-clear.html">例を何個見せるか</a>〉で扱いました。</p>
 
 <h3 class="sub" id="clear-output">出力の制約</h3>
 <p class="goal"><b>ゴール</b>出力の形と長さを決める方法を選べる。</p>
@@ -122,7 +132,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=0237a6a9"></script>
-<script src="../assets/search-index.js?v=e89943bf"></script>
+<script src="../assets/quiz-data.js?v=9728d94c"></script>
+<script src="../assets/search-index.js?v=7bbc3502"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>6-3　直しながら寄せる・入力を整える ─ Domain 6 ─ CCDV-F 学習ノート</title>
+<title>6-3　評価で見つかった差を、プロンプトの直しで閉じる ─ Domain 6 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@
   <div class="toc-head">Domain 6</div>
   <nav class="toc-list"><a class="itm toc-link" href="../06-prompt/01-place.html"><span class="itm-n">6-1</span><span class="itm-t">指示は system に、材料は user に</span></a>
 <a class="itm toc-link" href="../06-prompt/02-clear.html"><span class="itm-n">6-2</span><span class="itm-t">はっきり頼む ─ 基準・制約・例</span></a>
-<a class="itm toc-link on" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">直しながら寄せる・入力を整える</span></a>
+<a class="itm toc-link on" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">評価で見つかった差を、プロンプトの直しで閉じる</span></a>
 <a class="toc-link toc-sub" href="#refine-adjust">失敗の見え方から、直す場所を選ぶ</a>
 <a class="toc-link toc-sub" href="#refine-input">入力を整えてから渡す</a>
 <a class="itm toc-link itm-quiz" href="../06-prompt/04-q1.html"><span class="itm-n">6-4</span><span class="itm-t">理解度チェック ─ プロンプト</span></a>
@@ -49,7 +49,7 @@
 <a class="itm toc-link" href="../06-prompt/07-fresh.html"><span class="itm-n">6-7</span><span class="itm-t">膨らみか、ずれか ─ 手を選び、始め直す</span></a>
 <a class="itm toc-link" href="../06-prompt/08-struct.html"><span class="itm-n">6-8</span><span class="itm-t">出力を形で受け取り、確かめる</span></a>
 <a class="itm toc-link" href="../06-prompt/09-ground.html"><span class="itm-n">6-9</span><span class="itm-t">資料に基づいて答えさせる ─ 全部渡すか、探して渡すか</span></a>
-<a class="itm toc-link" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">自信のある出力ほど疑う</span></a>
+<a class="itm toc-link" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">出典を付けさせ、無いときは「見つからない」と返させる</span></a>
 <a class="itm toc-link itm-quiz" href="../06-prompt/11-q2.html"><span class="itm-n">6-11</span><span class="itm-t">理解度チェック ─ 文脈と出力</span></a></nav>
 </aside>
 <main class="doc">
@@ -58,22 +58,22 @@
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="refine">
 <header class="sec-head">
-  <h2>6-3　直しながら寄せる・入力を整える</h2>
+  <h2>6-3　評価で見つかった差を、プロンプトの直しで閉じる</h2>
 </header>
-<p class="goal"><b>ゴール</b>結果を見てプロンプトを直す手順と、入力を整えてから渡す理由を説明できる。</p>
-<p class="lead">最初のプロンプトで完成することは、まずありません。<b>何をもって成功とするかを先に決め</b>、確かめながら直していきます。</p>
+<p class="goal"><b>ゴール</b>評価で見つかった差を見て、直す場所を選び、直した後も閉じたままにできる。</p>
+<p class="lead">最初のプロンプトで完成することは、まずありません。望む出力と実際の出力の差を<b>評価で見つけ、1か所ずつ直し、直ったことを同じ評価で確かめます</b>。</p>
 <p class="task" data-s="prompt-revision"><span class="tn">DOMAIN 6</span><b>Prompt Revision</b></p>
 
 <div class="figbox"><figure class="fig run">
   <p class="fig-t">プロンプトを直していく手順 ─ 直すたびに、同じテストで比べる</p>
   <ol class="fig-steps">
-    <li class="s1"><span class="fig-who">基準</span><span class="fig-do">成功の基準を決める。具体的で、測れるものにする</span></li>
-    <li class="s2"><span class="fig-who">テスト</span><span class="fig-do">確かめる例を集める。端の場合も入れ、なるべく自動で採点する</span></li>
-    <li class="s3"><span class="fig-who">初稿</span><span class="fig-do">プロンプトを書いて、テストを流す</span></li>
-    <li class="s4"><span class="fig-who">直す</span><span class="fig-do">失敗を見て、指示や例を足す・直す。1回に1か所ずつ</span></li>
-    <li class="s5"><span class="fig-who">出す</span><span class="fig-do">基準を満たしたら、最後の確かめをして出す</span></li>
+    <li class="s1"><span class="fig-who">見つける</span><span class="fig-do">決めた基準のテストを流し、望む出力と違う例を集める</span></li>
+    <li class="s2"><span class="fig-who">読む</span><span class="fig-do">違い方をそろえて見る。形か、判断か、やりすぎか</span></li>
+    <li class="s3"><span class="fig-who">直す</span><span class="fig-do">その違いに効く所を、1回に1か所だけ直す</span></li>
+    <li class="s4"><span class="fig-who">比べる</span><span class="fig-do">前にできていた例も含め、同じテストをもう一度流す</span></li>
+    <li class="s5"><span class="fig-who">残す</span><span class="fig-do">今回の失敗をテストに足し、次の変更でも流す</span></li>
   </ol>
-  <p class="fig-f">感覚で直すと、ある例が良くなった代わりに別の例が悪くなっても気づけない。<b>比べる相手は、いつも同じテスト</b>。</p>
+  <p class="fig-f">最後の「残す」が無いと、<b>次の変更で同じ差がまた開いても気づけない</b>。比べる相手は、いつも同じテスト。</p>
 </figure></div>
 
 <h3 class="sub" id="refine-adjust">失敗の見え方から、直す場所を選ぶ</h3>
@@ -84,6 +84,7 @@
     <tr><td data-l="見えた失敗">形の崩れ</td><td data-l="直す場所">出力の形をはっきり書く。例を見せる。プログラムで読むなら構造化出力</td></tr>
     <tr><td data-l="見えた失敗">判断の揺れ</td><td data-l="直す場所">判断の基準と理由を書く。迷いやすい例を、例として見せる</td></tr>
     <tr><td data-l="見えた失敗">やりすぎ</td><td data-l="直す場所">頼んでいないことまでする。してほしい範囲を、はっきり書く</td></tr>
+    <tr><td data-l="見えた失敗">置き場所</td><td data-l="直す場所">毎回守ってほしい決まりが、途中から効かない。<code>user</code> の発言ではなく <code>system</code> に置く</td></tr>
     <tr><td data-l="見えた失敗">効きすぎ</td><td data-l="直す場所">不要な場面でも従おうとする。強い口調を和らげ、細かすぎる手順を減らす</td></tr>
   </tbody>
 </table>
@@ -106,7 +107,7 @@
   </table>
   <p>入力を整えるのは、答えの質のためだけでなく、仕込まれた指示から守るためでもあります（〈<a href="../07-security/01-inject.html">仕込まれた指示を効かせない</a>〉）。</p>
 </div>
-<p class="point"><b>ポイント</b>直すときは基準とテストを先に決め、1か所ずつ比べる。外から来た中身は、区切って、データとして渡す。</p>
+<p class="point"><b>ポイント</b>直すのは1か所ずつ、比べるのは同じテストで。直った失敗はテストに残し、閉じた差がまた開かないようにする。</p>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../06-prompt/02-clear.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../06-prompt/04-q1.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -119,7 +120,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=0237a6a9"></script>
-<script src="../assets/search-index.js?v=e89943bf"></script>
+<script src="../assets/quiz-data.js?v=9728d94c"></script>
+<script src="../assets/search-index.js?v=7bbc3502"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>
