@@ -91,10 +91,10 @@
 </table>
 <div class="figbox" style="padding:16px 18px">
   <p class="codelabel">読んでみる ─ 上限の 40 周で止まった記録</p>
-  <pre class="code">周  道具（引数）            結果    入力トークン
- 7  search(<span class="s">"返金 規程"</span>)     []       9,100<span class="n">1</span>
- 8  search(<span class="s">"返金 規程"</span>)     []       9,200
- 9  search(<span class="s">"返金の規程"</span>)   []       9,300<span class="n">2</span>
+  <pre class="code">周  結果  入力トークン  道具（引数）
+ 7  []    9,100        search(<span class="s">"返金 規程"</span>)<span class="n">1</span>
+ 8  []    9,200        search(<span class="s">"返金 規程"</span>)
+ 9  []    9,300        search(<span class="s">"返金の規程"</span>)<span class="n">2</span>
 …
 40  max_turns で停止<span class="n">3</span></pre>
   <ol class="ann">
@@ -110,7 +110,7 @@
 <table class="tbl">
   <thead><tr><th>起きた所</th><th>原因</th><th>直す手</th></tr></thead>
   <tbody>
-    <tr><td data-l="起きた所">長い会話の後半</td><td data-l="原因">古い結果に埋もれ、決まりへの注意が薄れた</td><td data-l="直す手">要らない結果を刈り込む。決まりは system に置く</td></tr>
+    <tr><td data-l="起きた所">会話の後半</td><td data-l="原因">古い結果に埋もれ、決まりへの注意が薄れた</td><td data-l="直す手">要らない結果を刈り込む。決まりは system に置く</td></tr>
     <tr><td data-l="起きた所">圧縮の直後</td><td data-l="原因">要約から、決まりが落ちた</td><td data-l="直す手">圧縮で残すものを指示する。消えて困る決まりは、system か記憶に置く</td></tr>
     <tr><td data-l="起きた所">翌日の会話</td><td data-l="原因">前の会話の中身は、残っていない</td><td data-l="直す手">記憶に書き、始めに読ませる</td></tr>
     <tr><td data-l="起きた所">子の仕事</td><td data-l="原因">子は、親の会話を知らない</td><td data-l="直す手">子に渡す文か、子の定義に書く</td></tr>
@@ -120,11 +120,11 @@
 <h3 class="sub" id="diagnose-mis">型を使いすぎる誤り</h3>
 <p class="goal"><b>ゴール</b>要らない型を足したせいの不具合を見分け、外す判断ができる。</p>
 <table class="tbl">
-  <thead><tr><th>誤った使い方</th><th>起きること</th><th>直す手</th></tr></thead>
+  <thead><tr><th>型</th><th>誤った使い方</th><th>起きること</th><th>直す手</th></tr></thead>
   <tbody>
-    <tr><td data-l="誤った使い方">小さな仕事を子に分ける</td><td data-l="起きること">1行の調べ物に子が何体も起き、費用と待ち時間が跳ねる</td><td data-l="直す手">親が自分で済ませる。子を使う条件と、数の上限を決める</td></tr>
-    <tr><td data-l="誤った使い方">互いに依存する仕事を分ける</td><td data-l="起きること">子ごとに決め方が食い違い、つなぐと合わない</td><td data-l="直す手">1体に戻して、同じ文脈で進める</td></tr>
-    <tr><td data-l="誤った使い方">何でも記憶に書く</td><td data-l="起きること">古くなったメモに従って、いまは無い手順を試す</td><td data-l="直す手">変わることは書かない。古いメモは消し、今の状態を確かめてから動かす</td></tr>
+    <tr><td data-l="型">子</td><td data-l="誤った使い方">小さな仕事を子に分ける</td><td data-l="起きること">1行の調べ物に子が何体も起き、費用と待ち時間が跳ねる</td><td data-l="直す手">親が自分で済ませる。子を使う条件と、数の上限を決める</td></tr>
+    <tr><td data-l="型">子</td><td data-l="誤った使い方">互いに依存する仕事を分ける</td><td data-l="起きること">子ごとに決め方が食い違い、つなぐと合わない</td><td data-l="直す手">1体に戻して、同じ文脈で進める</td></tr>
+    <tr><td data-l="型">記憶</td><td data-l="誤った使い方">何でも記憶に書く</td><td data-l="起きること">古くなったメモに従って、いまは無い手順を試す</td><td data-l="直す手">変わることは書かない。古いメモは消し、今の状態を確かめてから動かす</td></tr>
   </tbody>
 </table>
 <div class="detail">
@@ -146,6 +146,6 @@
   </div>
 </div>
 <script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=158b10a4"></script>
+<script src="../assets/search-index.js?v=13a5e767"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

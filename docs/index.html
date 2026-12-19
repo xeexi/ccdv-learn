@@ -82,7 +82,7 @@
 </figure></div><!--/#readorder-->
 
   <h2 style="margin-top:44px">公式のブループリント</h2>
-  <p>出題の単位は<b>スキル</b>です。スキルには<b>番号がなく</b>、名前と重みだけが決まっています。各項の冒頭に <code>DOMAIN 2</code> のような札とスキルの名前（原文のまま）が出ていれば、その項がそのスキルを扱っています。</p>
+  <p>出題の単位は<b>スキル</b>です。スキルには<b>番号がなく</b>、決まっているのは名前と中身の説明だけです。重みは<b>ドメインごと</b>に付いています。各項の冒頭に <code>DOMAIN 2</code> のような札とスキルの名前（原文のまま）が出ていれば、その項がそのスキルを扱っています。</p>
 <!--#blueprintfig--><table class="tbl bp">
   <thead><tr><th>ドメイン</th><th>スキル（原文）</th><th>扱う項</th></tr></thead>
   <tbody>
@@ -186,6 +186,16 @@
         <td>キャッシュの置き方と、使用量の見方</td></tr>
       <tr><th><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">Batch processing</a></th>
         <td>急がない大量の処理をまとめて送る</td></tr>
+      <tr><th><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">Structured outputs</a></th>
+        <td>出力を、決めた形で受け取る</td></tr>
+      <tr><th><a href="https://platform.claude.com/docs/en/build-with-claude/citations">Citations</a></th>
+        <td>答えに、資料のどこが根拠かを付ける</td></tr>
+      <tr><th><a href="https://platform.claude.com/docs/en/api/errors">Errors</a></th>
+        <td>エラーの種類と、再試行してよいもの</td></tr>
+      <tr><th><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Develop tests</a></th>
+        <td>評価の目標・例・採点の作り方</td></tr>
+      <tr><th><a href="https://platform.claude.com/docs/en/managed-agents/overview">Managed Agents</a></th>
+        <td>Anthropic の側で動かすエージェント</td></tr>
       <tr><th><a href="https://platform.claude.com/docs/en/models/overview">Models overview</a></th>
         <td>モデルの種類と選び方</td></tr>
     </tbody>
@@ -206,6 +216,8 @@
         <td>仕事を別の文脈に切り出す</td></tr>
       <tr><th><a href="https://code.claude.com/docs/en/skills">Skills</a></th>
         <td>手順をまとめて呼び出せるようにする</td></tr>
+      <tr><th><a href="https://code.claude.com/docs/en/plugins">Plugins</a></th>
+        <td>拡張をまとめて配る</td></tr>
       <tr><th><a href="https://code.claude.com/docs/en/headless">Headless</a></th>
         <td>対話なしで動かす</td></tr>
       <tr><th><a href="https://code.claude.com/docs/en/agent-sdk/overview">Agent SDK</a></th>
@@ -225,7 +237,7 @@
 
   <div class="detail">
     <div class="ex"><span class="exl">先に解いておくもの ─ 公式の例題</span>
-    Exam Guide の「8. Sample Questions」に、<b>解説つきの例題</b>が入っています。<b>なぜその選択肢が正解で、他がなぜ誤りか</b>まで書かれています。<br>
+    Exam Guide の「7. Sample Questions」に、<b>解説つきの例題</b>が入っています。<b>なぜその選択肢が正解で、他がなぜ誤りか</b>まで書かれています。<br>
     <b>この教材の設問より、こちらが正です。</b>読み終えたら必ず解いて、答えが食い違ったら原文を採ってください。</div>
 <!--#examadmin--><div class="ex"><span class="exl">受験の実務 ─ 計画に効くものだけ</span>
   <b>予約する前に</b>　身分証の氏名と<b>登録名が完全に一致</b>している必要があります。違っていたら、<b>予約する前に</b> Partner Academy のプロフィールで直します。<b>自分で直せるのは1回だけ</b>で、確定したあとの変更は <code>certifications-support@anthropic.com</code> へ頼みます。テストセンターで受けるなら、反映に時間がかかるので <b>24時間以上前</b>に直します。配慮（accommodations）が要るときも、Pearson の承認を得てから予約します。<br>
@@ -246,6 +258,6 @@
   </div>
 </div>
 <script src="assets/quiz-data.js?v=1df17b7b"></script>
-<script src="assets/search-index.js?v=158b10a4"></script>
+<script src="assets/search-index.js?v=13a5e767"></script>
 <script src="assets/app.js?v=2b56021b"></script>
 </body></html>

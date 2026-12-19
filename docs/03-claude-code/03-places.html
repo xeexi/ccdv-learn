@@ -78,13 +78,13 @@
   <p>CLI・Desktop・IDE は、同じマシンなら<b>同じ設定ファイルを読みます</b>。クラウドのセッションは、リポジトリを新しく複製した所から始まるので、<b>リポジトリに入っているものしか届きません</b>。</p>
 </div>
 <table class="tbl">
-  <thead><tr><th>設定</th><th>クラウドで</th><th>理由と直し方</th></tr></thead>
+  <thead><tr><th>置き場所</th><th>設定</th><th>クラウドで</th><th>理由と直し方</th></tr></thead>
   <tbody>
-    <tr><td data-l="設定">リポジトリの CLAUDE.md・rules・Skills・Agents</td><td data-l="クラウドで">読まれる</td><td data-l="理由と直し方">複製に含まれる</td></tr>
-    <tr><td data-l="設定">リポジトリの settings.json のフックと <code>deny</code>・<code>ask</code></td><td data-l="クラウドで">効く</td><td data-l="理由と直し方">複製に含まれる。<code>allow</code> は、フォルダを信頼する確認が要るので効かない</td></tr>
-    <tr><td data-l="設定">個人の <code>~/.claude/</code> の CLAUDE.md・Skills・設定</td><td data-l="クラウドで">届かない</td><td data-l="理由と直し方">自分のマシンにしか無い。要るものはリポジトリに入れる</td></tr>
-    <tr><td data-l="設定">自分用に足した MCP サーバ</td><td data-l="クラウドで">届かない</td><td data-l="理由と直し方"><code>--scope project</code> で足し、<code>.mcp.json</code> をリポジトリに入れる</td></tr>
-    <tr><td data-l="設定">自分用に入れたプラグイン</td><td data-l="クラウドで">届かない</td><td data-l="理由と直し方">claude.ai のアカウントに足すと、新しいセッションから使える</td></tr>
+    <tr><td data-l="置き場所">リポジトリ</td><td data-l="設定">CLAUDE.md・rules・Skills・Agents</td><td data-l="クラウドで">読まれる</td><td data-l="理由と直し方">複製に含まれる</td></tr>
+    <tr><td data-l="置き場所">リポジトリ</td><td data-l="設定">settings.json のフックと <code>deny</code>・<code>ask</code></td><td data-l="クラウドで">効く</td><td data-l="理由と直し方">複製に含まれる。<code>allow</code> は、フォルダを信頼する確認が要るので効かない</td></tr>
+    <tr><td data-l="置き場所">個人</td><td data-l="設定"><code>~/.claude/</code> の CLAUDE.md・Skills・設定</td><td data-l="クラウドで">届かない</td><td data-l="理由と直し方">自分のマシンにしか無い。要るものはリポジトリに入れる</td></tr>
+    <tr><td data-l="置き場所">個人</td><td data-l="設定">自分用の範囲（local・user）に足した MCP サーバ</td><td data-l="クラウドで">届かない</td><td data-l="理由と直し方"><code>--scope project</code> で足し、<code>.mcp.json</code> をリポジトリに入れる</td></tr>
+    <tr><td data-l="置き場所">個人</td><td data-l="設定">手元で入れたプラグイン</td><td data-l="クラウドで">届かない</td><td data-l="理由と直し方">claude.ai のアカウントに足すと、新しいセッションから使える</td></tr>
   </tbody>
 </table>
 
@@ -116,6 +116,6 @@
   </div>
 </div>
 <script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=158b10a4"></script>
+<script src="../assets/search-index.js?v=13a5e767"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

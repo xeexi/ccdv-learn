@@ -365,11 +365,12 @@ head('[11] スキルの参照（札 ⇄ COVER）');
    **重みはドメインにしか無い**（v1.1）ので、比べるのもドメインの単位にする。
    節の本文の文字数を、その節の札のスキルに等分し、スキルの属するドメインに足し上げて、
    全体に占める割合を重みと比べる。書きかけのうちは意味が無いので、全ドメインが対象のときだけ見る。
-   比が RATIO_MAX 倍を超えるか、1/RATIO_MAX を下回ったら落とす。 */
+   比が RATIO_MAX 倍を超えるか、1/RATIO_MAX を下回ったら落とす。
+   1.4 は v1.1 の本文がそろった時点の実測（0.77〜1.24 倍）から決めた。 */
 head('[12] 分量の釣り合い（ドメインの重みとの比）');
 {
   const n0 = ng; let n = 0;
-  const RATIO_MAX = 1.6;
+  const RATIO_MAX = 1.4;
   const keys = Object.keys(BP_DOM), len = Object.fromEntries(keys.map(d => [d, 0]));
   order.filter(s => !s.quiz && s.skills.length).forEach(s => {
     const c = textOf(s.body).replace(/\s+/g, '').length;

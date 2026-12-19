@@ -101,13 +101,13 @@
 <h3 class="sub" id="schema-judge">要件と突き合わせる</h3>
 <p class="goal"><b>ゴール</b>受け取る側の要件から、形のどこを決め直すかを言える。</p>
 <table class="tbl">
-  <thead><tr><th>要件の例</th><th>形の決め方</th></tr></thead>
+  <thead><tr><th>観点</th><th>要件の例</th><th>形の決め方</th></tr></thead>
   <tbody>
-    <tr><td data-l="要件の例">会計のシステムは、円の整数しか受け付けない</td><td data-l="形の決め方">金額は <code>integer</code> にし、名前に単位を入れる（<code>amount_jpy</code>）</td></tr>
-    <tr><td data-l="要件の例">書類に無い項目を、担当者が見分けられるようにしたい</td><td data-l="形の決め方"><code>null</code> を取れるようにする。必須にすると、作り話で埋まる</td></tr>
-    <tr><td data-l="要件の例">分類の種類は、後から増える</td><td data-l="形の決め方"><code>enum</code> に「その他」を置き、自由に書ける欄を添える。たまった中身を見て、種類を足す</td></tr>
-    <tr><td data-l="要件の例">合計の間違いに、取り込む前に気づきたい</td><td data-l="形の決め方">明細と合計を別の欄で受け、足し算はアプリの側で行って比べる</td></tr>
-    <tr><td data-l="要件の例">判断の根拠を、画面で示したい</td><td data-l="形の決め方">根拠になった原文を入れる欄を足す</td></tr>
+    <tr><td data-l="観点">型</td><td data-l="要件の例">会計のシステムは、円の整数しか受け付けない</td><td data-l="形の決め方">金額は <code>integer</code> にし、名前に単位を入れる（<code>amount_jpy</code>）</td></tr>
+    <tr><td data-l="観点">欠け</td><td data-l="要件の例">書類に無い項目を、担当者が見分けられるようにしたい</td><td data-l="形の決め方"><code>null</code> を取れるようにする。必須にすると、作り話で埋まる</td></tr>
+    <tr><td data-l="観点">種類</td><td data-l="要件の例">分類の種類は、後から増える</td><td data-l="形の決め方"><code>enum</code> に「その他」を置き、自由に書ける欄を添える。たまった中身を見て、種類を足す</td></tr>
+    <tr><td data-l="観点">検算</td><td data-l="要件の例">合計の間違いに、取り込む前に気づきたい</td><td data-l="形の決め方">明細と合計を別の欄で受け、足し算はアプリの側で行って比べる</td></tr>
+    <tr><td data-l="観点">根拠</td><td data-l="要件の例">判断の根拠を、画面で示したい</td><td data-l="形の決め方">根拠になった原文を入れる欄を足す</td></tr>
   </tbody>
 </table>
 <div class="detail">
@@ -130,6 +130,6 @@
   </div>
 </div>
 <script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=158b10a4"></script>
+<script src="../assets/search-index.js?v=13a5e767"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

@@ -95,8 +95,8 @@
   <tbody>
     <tr><td data-l="手">キャッシュ</td><td data-l="1件の費用">6,000×0.1 ＋ 5,000×0.1 ＋ 100 ＋ 2,000 ＝ 3,200</td><td data-l="減る割合"><b>約76%</b></td><td data-l="条件">同じ前半を、寿命のうちに読み返す。モデルの振る舞いは変わらない</td></tr>
     <tr><td data-l="手">Batch</td><td data-l="1件の費用">13,100 × 0.5 ＝ 6,550</td><td data-l="減る割合">50%</td><td data-l="条件">答えを待てる仕事だけ</td></tr>
-    <tr><td data-l="手">指示を2割削る</td><td data-l="1件の費用">13,100 − 1,200 ＝ 11,900</td><td data-l="減る割合">約9%</td><td data-l="条件">出来が落ちないかを、評価で確かめる</td></tr>
-    <tr><td data-l="手">出力を半分に</td><td data-l="1件の費用">13,100 − 1,000 ＝ 12,100</td><td data-l="減る割合">約8%</td><td data-l="条件">短くしても足りるか</td></tr>
+    <tr><td data-l="手">指示</td><td data-l="1件の費用">2割削る。13,100 − 1,200 ＝ 11,900</td><td data-l="減る割合">約9%</td><td data-l="条件">出来が落ちないかを、評価で確かめる</td></tr>
+    <tr><td data-l="手">出力</td><td data-l="1件の費用">半分にする。13,100 − 1,000 ＝ 12,100</td><td data-l="減る割合">約8%</td><td data-l="条件">短くしても足りるか</td></tr>
   </tbody>
 </table>
 <div class="detail">
@@ -112,7 +112,7 @@
   <tbody>
     <tr><td data-l="上限"><code>max_tokens</code></td><td data-l="掛かる範囲">1回のリクエストの出力</td><td data-l="達すると">その場で切れる。必ず守られる</td></tr>
     <tr><td data-l="上限"><code>task_budget</code></td><td data-l="掛かる範囲">仕事が終わるまでのループ全体（ベータ）</td><td data-l="達すると">残りの量を見ながら、Claude が切り上げる。<b>目安</b>なので、超えることもある</td></tr>
-    <tr><td data-l="上限">コードの上限</td><td data-l="掛かる範囲">反復の回数や、積み上がった費用</td><td data-l="達すると">アプリがループを止める。必ず守られる</td></tr>
+    <tr><td data-l="上限">コード</td><td data-l="掛かる範囲">反復の回数や、積み上がった費用</td><td data-l="達すると">アプリがループを止める。必ず守られる</td></tr>
   </tbody>
 </table>
 <div class="detail">
@@ -134,6 +134,6 @@
   </div>
 </div>
 <script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=158b10a4"></script>
+<script src="../assets/search-index.js?v=13a5e767"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>
