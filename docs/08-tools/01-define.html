@@ -39,6 +39,7 @@
 <aside class="toc">
   <div class="toc-head">Domain 8</div>
   <nav class="toc-list"><a class="itm toc-link on" href="../08-tools/01-define.html"><span class="itm-n">8-1</span><span class="itm-t">ツールを渡すとは、説明書を渡すこと</span></a>
+<a class="toc-link toc-sub" href="#define-desc">説明で、正しく呼ばせる</a>
 <a class="toc-link toc-sub" href="#define-call">呼ばれると、応答は tool_use で止まる</a>
 <a class="toc-link toc-sub" href="#define-set">ツールの組をそろえる</a>
 <a class="itm toc-link" href="../08-tools/02-dispatch.html"><span class="itm-n">8-2</span><span class="itm-t">実行するのはアプリ ─ 呼び出しの配り方</span></a>
@@ -85,6 +86,19 @@
 </div>
 <p class="point"><b>ポイント</b>Claude が選ぶ手がかりは、<code>name</code>・<code>description</code>・<code>input_schema</code>（必要なら <code>input_examples</code>）。選び間違いの多くは、説明の書き方で直る。</p>
 
+<h3 class="sub" id="define-desc">説明で、正しく呼ばせる</h3>
+<p class="goal"><b>ゴール</b>呼び間違いの記録を見て、説明のどこを直すかを言える。</p>
+<table class="tbl">
+  <thead><tr><th>書くこと</th><th>足りないとき</th><th>書き方の例</th></tr></thead>
+  <tbody>
+    <tr><td data-l="書くこと">使う場面</td><td data-l="足りないとき">使うべきときに呼ばない</td><td data-l="書き方の例">「配送や注文の状況を尋ねられたら使う」</td></tr>
+    <tr><td data-l="書くこと">使わない場面</td><td data-l="足りないとき">似たツールと取り違える</td><td data-l="書き方の例">「返品の受付には使わない。それは create_return」</td></tr>
+    <tr><td data-l="書くこと">引数の意味</td><td data-l="足りないとき">違う種類の値を入れる</td><td data-l="書き方の例">「英数字の予約番号。会員の名前ではない。例: R-5521」</td></tr>
+    <tr><td data-l="書くこと">欠けたとき</td><td data-l="足りないとき">値を作って埋める</td><td data-l="書き方の例">「番号が分からなければ、呼ばずに利用者に尋ねる」</td></tr>
+    <tr><td data-l="書くこと">限り</td><td data-l="足りないとき">返らないものを期待する</td><td data-l="書き方の例">「過去1年分だけ。金額は含まない」</td></tr>
+  </tbody>
+</table>
+
 <h3 class="sub" id="define-call">呼ばれると、応答は tool_use で止まる</h3>
 <p class="goal"><b>ゴール</b>ツールを渡したときに、応答がどう変わるかを言える。</p>
 <div class="detail">
@@ -125,7 +139,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=d7f6d429"></script>
-<script src="../assets/search-index.js?v=874daaa7"></script>
+<script src="../assets/quiz-data.js?v=1df17b7b"></script>
+<script src="../assets/search-index.js?v=158b10a4"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

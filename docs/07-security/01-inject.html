@@ -39,6 +39,7 @@
 <aside class="toc">
   <div class="toc-head">Domain 7</div>
   <nav class="toc-list"><a class="itm toc-link on" href="../07-security/01-inject.html"><span class="itm-n">7-1</span><span class="itm-t">仕込まれた指示を効かせない</span></a>
+<a class="toc-link toc-sub" href="#inject-map">どこが危ないかを洗い出す</a>
 <a class="toc-link toc-sub" href="#inject-jailbreak">ジェイルブレイクへの守り</a>
 <a class="toc-link toc-sub" href="#inject-indirect">間接のインジェクションへの守り</a>
 <a class="itm toc-link" href="../07-security/02-leak.html"><span class="itm-n">7-2</span><span class="itm-t">漏らさない ─ 個人情報と、認証・認可</span></a>
@@ -67,6 +68,22 @@
   </tbody>
 </table>
 <p class="point"><b>ポイント</b>利用者の入力は事前に検査し、外から来た中身は <code>tool_result</code> として材料の扱いにする。どちらも、破られたときの被害を権限で小さくしておく。</p>
+
+<h3 class="sub" id="inject-map">どこが危ないかを洗い出す</h3>
+<p class="goal"><b>ゴール</b>エージェントの作りを見て、仕込まれた指示でどんな被害が出うるかを言える。</p>
+<p>守りを選ぶ前に、エージェントについて3つを書き出します。</p>
+<table class="tbl">
+  <thead><tr><th>問い</th><th>メールを整理するエージェントなら</th><th>断つ手</th></tr></thead>
+  <tbody>
+    <tr><td data-l="問い">読むもの</td><td data-l="メールを整理するエージェントなら">社外の誰でも送れるメールの本文（信頼できない中身）</td><td data-l="断つ手">材料の扱いにし、使う前に検査する</td></tr>
+    <tr><td data-l="問い">見えるもの</td><td data-l="メールを整理するエージェントなら">受信箱の全件、連絡先（漏れると困るもの）</td><td data-l="断つ手">その仕事に要るメールだけを渡す</td></tr>
+    <tr><td data-l="問い">できること</td><td data-l="メールを整理するエージェントなら">メールの送信・転送（外へ出す道）</td><td data-l="断つ手">送信の道具を外すか、人の承認を挟む</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p><b>3つがそろうと、仕込まれた1通のメールで受信箱が外へ出ます</b>。どれか1つを断てば、指示に従ってしまっても、漏らせないか、外へ出せません。</p>
+  <p>断つのは、仕事に要らないものからです。整理に「下書き」までで足りるなら、送信を外しても仕事は止まりません。外のメールを全部読まないようにすると安全にはなりますが、整理の仕事そのものができなくなります。<b>守りを足したら、攻撃の試しと、ふだんの仕事の評価を両方流し</b>、仕事が壊れていないかを確かめます。</p>
+</div>
 
 <h3 class="sub" id="inject-jailbreak">ジェイルブレイクへの守り</h3>
 <p class="goal"><b>ゴール</b>利用者が決まりを破らせようとするときの守りを挙げられる。</p>
@@ -113,7 +130,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=d7f6d429"></script>
-<script src="../assets/search-index.js?v=874daaa7"></script>
+<script src="../assets/quiz-data.js?v=1df17b7b"></script>
+<script src="../assets/search-index.js?v=158b10a4"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

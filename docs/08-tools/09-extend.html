@@ -49,6 +49,7 @@
 <a class="itm toc-link on" href="../08-tools/09-extend.html"><span class="itm-n">8-9</span><span class="itm-t">Skills か、MCP か</span></a>
 <a class="toc-link toc-sub" href="#extend-skill">Skills は、必要になるまで読まない</a>
 <a class="toc-link toc-sub" href="#extend-choose">4つの手の選び方</a>
+<a class="toc-link toc-sub" href="#extend-why">選んだ理由を、3つの問いで示す</a>
 <a class="itm toc-link itm-quiz" href="../08-tools/10-q2.html"><span class="itm-n">8-10</span><span class="itm-t">理解度チェック ─ MCP と使い分け</span></a></nav>
 </aside>
 <main class="doc">
@@ -90,7 +91,21 @@
     <tr><td data-l="選ぶ手">Skills</td><td data-l="場面">決まった手順や作法を、必要なときに守らせる</td></tr>
   </tbody>
 </table>
-<p class="note">※ 公式の例題にも、社内の REST API を複数のアプリから使い回す場面が出ます。戻り先は〈<a href="../09-summary/02-samples.html">公式の例題</a>〉にまとめてあります。</p>
+
+<h3 class="sub" id="extend-why">選んだ理由を、3つの問いで示す</h3>
+<p class="goal"><b>ゴール</b>置き場所・保守する人・見つけ方の3つから、選んだ手の理由を説明できる。</p>
+<table class="tbl">
+  <thead><tr><th>手</th><th>どこに置くか</th><th>誰が保守するか</th><th>Claude はどう見つけて使うか</th></tr></thead>
+  <tbody>
+    <tr><td data-l="手">組み込み</td><td data-l="どこに置くか">定義は Anthropic。実行は、道具により Anthropic かアプリ</td><td data-l="誰が保守するか">Anthropic（アプリで動かす分は、自分）</td><td data-l="Claude はどう見つけて使うか"><code>tools</code> に宣言したものを、直に呼ぶ</td></tr>
+    <tr><td data-l="手">自作</td><td data-l="どこに置くか">そのアプリのコードの中</td><td data-l="誰が保守するか">アプリのチーム</td><td data-l="Claude はどう見つけて使うか"><code>tools</code> の説明を読んで呼ぶ</td></tr>
+    <tr><td data-l="手">MCP</td><td data-l="どこに置くか">アプリの外のサーバ</td><td data-l="誰が保守するか">サーバの持ち主。直せば、つなぐ全アプリに届く</td><td data-l="Claude はどう見つけて使うか">つないだときに一覧が届き、ツールとして呼ぶ</td></tr>
+    <tr><td data-l="手">Skills</td><td data-l="どこに置くか">SKILL.md のフォルダ</td><td data-l="誰が保守するか">手順を知る人。コードを書かなくてもよい</td><td data-l="Claude はどう見つけて使うか">名前と説明から、当てはまると判断して読む</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>先に見るのは<b>「何が足りないのか」</b>です。届く手段が無いのか（組み込み・自作・MCP）、やり方を知らないのか（Skills）で二手に分かれます。届く手段が要るなら、使うアプリの数と、保守する人で選びます。1つのアプリだけが使う小さな道具に MCP サーバを立てると、動かし続けて守る手間だけが増えます。</p>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../08-tools/08-builtin.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../08-tools/10-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -103,7 +118,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=d7f6d429"></script>
-<script src="../assets/search-index.js?v=874daaa7"></script>
+<script src="../assets/quiz-data.js?v=1df17b7b"></script>
+<script src="../assets/search-index.js?v=158b10a4"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

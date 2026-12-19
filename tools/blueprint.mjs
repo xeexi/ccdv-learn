@@ -424,27 +424,63 @@ export const COVER = {
   },
   "injection-defense": {
     sections: ["inject", "leak"],
-    topics: {},
+    topics: {
+      "Analyzing the prompt-injection and jailbreak exposure of an agent that processes untrusted content": "どこが危ないかを洗い出す",
+      "selecting layered mitigations": "守り",
+      "that prevent data leakage and unintended actions": ["漏らさない", "外へ出す道"],
+      "without breaking the agent’s function": "仕事が壊れていないか",
+    },
   },
   "deterministic-guardrails": {
     sections: ["layer", "hookstop"],
-    topics: {},
+    topics: {
+      "guardrail layering": "守りを重ねる",
+      "least privilege": "最小権限",
+      "hooks as deterministic enforcement": "フック",
+      "so that destructive actions cannot execute even under adversarial instruction": ["破られても", "取り返しのつかない操作"],
+    },
   },
   "credentials": {
     sections: ["secret"],
-    topics: {},
+    topics: {
+      "server-side proxying rather than client embedding": "自分のサーバを通す",
+      "workspace-scoped keys versus admin keys": "Admin API キー",
+      "environment separation": "開発・検証・本番",
+      "rotation": "替える",
+      "access monitoring": "見張る",
+      "without exposing any key beyond its intended scope": "鍵の届く範囲",
+    },
   },
   "tool-design": {
     sections: ["define", "dispatch", "shape", "fail"],
-    topics: {},
+    topics: {
+      "a function schema": "input_schema",
+      "a description that drives correct invocation": "説明で、正しく呼ばせる",
+      "response shaping so the model receives a minimal and actionable result": "次の手の材料",
+      "error handling": "is_error",
+      "the choice of execution side": "サーバ側",
+      "an approval pattern": "承認を挟む",
+      "assembling the tool set for performance": "ツールの組をそろえる",
+    },
   },
   "mcp-server": {
     sections: ["mcp", "transport"],
-    topics: {},
+    topics: {
+      "Building, deploying, and integrating an MCP server into Claude applications and workflows": "作って、アプリにつなぐ",
+      "its resources, tools, and prompts": ["Tools", "Resources", "Prompts"],
+      "the choice of transport (stdio or HTTP)": "Streamable HTTP",
+      "authentication": "認証",
+    },
   },
   "mechanism-selection": {
     sections: ["builtin", "extend"],
-    topics: {},
+    topics: {
+      "built-in tools, custom tools, Skills, and MCP servers": "組み込みのツール・自作のツール・Skills・MCP",
+      "where the capability must live": "どこに置くか",
+      "who maintains it": "誰が保守するか",
+      "how Claude discovers and invokes it": "どう見つけて使うか",
+      "justifying the selection": "選んだ理由を",
+    },
   },
 };
 

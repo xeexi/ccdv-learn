@@ -41,6 +41,7 @@
   <nav class="toc-list"><a class="itm toc-link" href="../08-tools/01-define.html"><span class="itm-n">8-1</span><span class="itm-t">ツールを渡すとは、説明書を渡すこと</span></a>
 <a class="itm toc-link" href="../08-tools/02-dispatch.html"><span class="itm-n">8-2</span><span class="itm-t">実行するのはアプリ ─ 呼び出しの配り方</span></a>
 <a class="itm toc-link on" href="../08-tools/03-shape.html"><span class="itm-n">8-3</span><span class="itm-t">結果の形を整える ─ 少なく、次の手につながるように</span></a>
+<a class="toc-link toc-sub" href="#shape-cut">切り詰めたら、続きの取り方を書く</a>
 <a class="itm toc-link" href="../08-tools/04-fail.html"><span class="itm-n">8-4</span><span class="itm-t">失敗の返し方と、承認の挟み方</span></a>
 <a class="itm toc-link itm-quiz" href="../08-tools/05-q1.html"><span class="itm-n">8-5</span><span class="itm-t">理解度チェック ─ ツールの設計</span></a>
 <a class="itm toc-link" href="../08-tools/06-mcp.html"><span class="itm-n">8-6</span><span class="itm-t">MCP サーバが出すもの ─ Tools・Resources・Prompts</span></a>
@@ -57,6 +58,53 @@
 <header class="sec-head">
   <h2>8-3　結果の形を整える ─ 少なく、次の手につながるように</h2>
 </header>
+<p class="goal"><b>ゴール</b>ツールの結果を、Claude が次の手を選ぶのに要る分だけに整えられる。</p>
+<p class="cast" data-cast="app,claude"><span class="c-blue">アプリ</span><span class="c-ar">→</span><span class="c-amber">Claude</span></p>
+<p class="lead">ツールの結果は、そのまま Claude の読む材料になります。社内の API が返したものを丸ごと渡すと、<b>窓を使ううえに、大事な項目が埋もれます</b>。次の判断に要るものだけに整えてから返します。</p>
+<p class="task" data-s="tool-design"><span class="tn">DOMAIN 8</span><b>Tool Design and Response Shaping</b></p>
+
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">整える前 ─ 社内の API の応答を、丸ごと返す</p>
+  <pre class="code">{ <span class="k">"ord_uuid"</span>: <span class="s">"9f3c1e7a-…"</span>, <span class="k">"cst_ref"</span>: <span class="s">"c_88213"</span>,
+  <span class="k">"st_cd"</span>: <span class="v">30</span>, <span class="k">"wh_id"</span>: <span class="s">"w-07"</span>,
+  <span class="k">"upd_ts"</span>: <span class="v">1766102400</span>, <span class="s">（ほかに40項目）</span> }</pre>
+  <p class="codelabel">整えた後 ─ 次の手に要るものだけ</p>
+  <pre class="code">{ <span class="k">"order_id"</span>: <span class="s">"A-1024"</span>,<span class="n">1</span>
+  <span class="k">"status"</span>: <span class="s">"配送中"</span>,<span class="n">2</span>
+  <span class="k">"arrives_on"</span>: <span class="s">"2026-12-21"</span>,
+  <span class="k">"can_cancel"</span>: <span class="v">false</span> }<span class="n">3</span></pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>次の呼び出しに使える ID だけを残す。内部だけで使う ID は落とす。</span></li>
+    <li><span class="n">2</span><span>番号のコードではなく、読んで分かる言葉にする。</span></li>
+    <li><span class="n">3</span><span>取り消せるかどうかを、ツールの側で決めて渡す。Claude に規則から推測させない。</span></li>
+  </ol>
+</div>
+<table class="tbl">
+  <thead><tr><th>観点</th><th>整え方</th></tr></thead>
+  <tbody>
+    <tr><td data-l="観点">項目</td><td data-l="整え方">次の判断に効くものだけを返す</td></tr>
+    <tr><td data-l="観点">名前</td><td data-l="整え方">意味の分かる名前と値にする。ID は、後で使うものだけを残す</td></tr>
+    <tr><td data-l="観点">量</td><td data-l="整え方">件数の上限・絞り込み・ページ分けを用意し、既定を小さめにする</td></tr>
+    <tr><td data-l="観点">詳しさ</td><td data-l="整え方">「簡潔」と「詳細」を引数で選べるようにする</td></tr>
+  </tbody>
+</table>
+<p class="point"><b>ポイント</b>結果は「データの写し」ではなく「次の手の材料」。要る項目だけを、読んで分かる形で返す。</p>
+
+<h3 class="sub" id="shape-cut">切り詰めたら、続きの取り方を書く</h3>
+<p class="goal"><b>ゴール</b>多すぎる結果を、Claude が自分で絞り直せる形で返せる。</p>
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">2,314 件のうち、20 件だけを返すとき</p>
+  <pre class="code">{ <span class="k">"items"</span>: [ <span class="s">（20件）</span> ],
+  <span class="k">"total"</span>: <span class="v">2314</span>,
+  <span class="k">"note"</span>: <span class="s">"先頭の20件。期間か状態で絞ると減る。続きは page=2"</span> }</pre>
+</div>
+<div class="detail">
+  <p>黙って 20 件で切ると、Claude は<b>それで全部だと思い込みます</b>。全体の件数と、絞り方・続きの取り方を添えれば、自分で条件を足して呼び直せます。</p>
+  <div class="myth">
+    <span class="t">誤解</span><span>「項目を多く返すほど、Claude は正しく判断できる」</span>
+    <span class="t o">実際は</span><span>関係の薄い項目は窓を使い、大事な項目を探しにくくする。<b>足りないときに詳しく取り直せる</b>ようにしておくほうがよい。</span>
+  </div>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../08-tools/02-dispatch.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../08-tools/04-fail.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -69,7 +117,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=d7f6d429"></script>
-<script src="../assets/search-index.js?v=874daaa7"></script>
+<script src="../assets/quiz-data.js?v=1df17b7b"></script>
+<script src="../assets/search-index.js?v=158b10a4"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

@@ -87,6 +87,10 @@
     <tr><td data-l="失敗の種類">直らない</td><td data-l="返し方">権限が無い、存在しない、など。再試行しても無駄だと分かるように書く</td></tr>
   </tbody>
 </table>
+<div class="detail">
+  <p>入力の誤りには、<b>期待する形を機械でも読める欄で</b>返すと、直し方がはっきりします。たとえば <code>{"error": "invalid_format", "field": "reservation_id", "expected": "R- と数字4桁", "received": "田中"}</code>。「見つかりません」とだけ返すと、Claude は利用者に「予約はありません」と伝えてしまいます。<b>値が間違っているのか、本当に無いのかを分けて返します</b>。</p>
+  <p>同じ誤りが何度も起きるなら、エラーの文だけでなくツールの説明も直します（〈<a href="01-define.html">ツールを渡すとは、説明書を渡すこと</a>〉）。</p>
+</div>
 <p class="point"><b>ポイント</b>失敗は <code>is_error</code> と説明の文で返す。空の結果や「error」の一語では、Claude は次の手を選べない。</p>
 
 <h3 class="sub" id="fail-approve">取り返しのつかない操作の前に、承認を挟む</h3>
@@ -112,7 +116,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=d7f6d429"></script>
-<script src="../assets/search-index.js?v=874daaa7"></script>
+<script src="../assets/quiz-data.js?v=1df17b7b"></script>
+<script src="../assets/search-index.js?v=158b10a4"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>
