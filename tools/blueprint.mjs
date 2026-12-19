@@ -351,15 +351,34 @@ export const COVER = {
   },
   "generation-mechanics": {
     sections: ["token", "window", "think", "control"],
-    topics: {},
+    topics: {
+      "tokens": "トークン",
+      "context windows": "context window",
+      "sampling and non-determinism": "サンプリングと非決定性",
+      "adaptive thinking": "adaptive thinking",
+      "effort levels": "effort",
+      "predict, explain, and control an observed behavior": ["仕組みで説明する", "変える前に予測する"],
+    },
   },
   "model-tier": {
     sections: ["choose"],
-    topics: {},
+    topics: {
+      "model tier options across quality, latency, and cost": "品質・待ち時間・費用",
+      "against task requirements and binding constraints": "要件の縛りから絞り",
+      "justifying the selection": "選んだ理由",
+      "planning for behavior change across model releases using regression evaluations": "乗り換えの計画",
+    },
   },
   "cost-optimization": {
     sections: ["cost", "cache", "spend"],
-    topics: {},
+    topics: {
+      "Analyzing usage or cost data to identify the dominant cost driver": "いちばん大きな原因",
+      "selecting the optimization that addresses it": "効く手",
+      "single, layered, and rolling breakpoints and checkpoint placement": ["single", "layered", "rolling"],
+      "batch processing": "Batch",
+      "token budgets": "task_budget",
+      "quantifying the expected impact": "効果を見積もって",
+    },
   },
   "context-management": {
     sections: ["prune", "isolate", "fresh"],

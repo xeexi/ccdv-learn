@@ -96,17 +96,27 @@
 <p class="goal"><b>ゴール</b>共通部分の終わりに区切りを置く理由を言える。</p>
 <div class="detail">
   <p>キャッシュしたい範囲の、終わりのブロックに <code>cache_control</code> を付けます。これが<span data-en="キャッシュの区切り">キャッシュの区切り（breakpoint）</span>で、1回のリクエストに4つまで置けます。</p>
-  <pre class="code"><span class="k">"system"</span>: [{ <span class="k">"type"</span>: <span class="s">"text"</span>, <span class="k">"text"</span>: <span class="s">"（長い指示）"</span>,
-             <span class="k">"cache_control"</span>: { <span class="k">"type"</span>: <span class="s">"ephemeral"</span> } }]</pre>
+  <pre class="code"><span class="k">"system"</span>: [
+  { <span class="k">"type"</span>: <span class="s">"text"</span>, <span class="k">"text"</span>: <span class="s">"（長い指示）"</span>,
+    <span class="k">"cache_control"</span>: { <span class="k">"type"</span>: <span class="s">"ephemeral"</span> } },<span class="n">1</span>
+  { <span class="k">"type"</span>: <span class="s">"text"</span>, <span class="k">"text"</span>: <span class="s">"（顧客ごとの規程）"</span>,
+    <span class="k">"cache_control"</span>: { <span class="k">"type"</span>: <span class="s">"ephemeral"</span> } } ],<span class="n">2</span>
+<span class="k">"messages"</span>: [ <span class="s">（質問）</span> ]<span class="n">3</span></pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>1つめの区切り。ツールの定義から指示までが、1つの段になる。全顧客で読み回せる。</span></li>
+    <li><span class="n">2</span><span>2つめの区切り。規程が変わっても外れるのはこの段だけで、1つめの段は読み続けられる。</span></li>
+    <li><span class="n">3</span><span>毎回違う質問には、区切りを付けない。</span></li>
+  </ol>
   <table class="tbl">
-    <thead><tr><th>使い方</th><th>区切りの置き場所</th></tr></thead>
+    <thead><tr><th>置き方</th><th>区切りの場所</th><th>向くとき</th></tr></thead>
     <tbody>
-      <tr><td data-l="使い方">長い指示</td><td data-l="区切りの置き場所"><code>system</code> の最後。多くのリクエストが同じ指示を読み出す</td></tr>
-      <tr><td data-l="使い方">資料と質問</td><td data-l="区切りの置き場所"><b>共通の資料の終わり</b>（毎回違う質問の手前）</td></tr>
-      <tr><td data-l="使い方">続く会話</td><td data-l="区切りの置き場所">最新の発言の最後。前回までの区切りも、読み出し口として残る</td></tr>
+      <tr><td data-l="置き方">1つ<br><span class="n">single</span></td><td data-l="区切りの場所">共通部分の終わり</td><td data-l="向くとき">変わらない前半が1種類だけ</td></tr>
+      <tr><td data-l="置き方">段に分ける<br><span class="n">layered</span></td><td data-l="区切りの場所">変わる頻度が違う所ごとに、その終わり</td><td data-l="向くとき">指示はほぼ変わらず、資料は1日に何度か変わる</td></tr>
+      <tr><td data-l="置き方">動かす<br><span class="n">rolling</span></td><td data-l="区切りの場所">毎回、会話の最後のブロック</td><td data-l="向くとき">続く会話や、道具の往復。前回までの分を読み、増えた分だけを書く</td></tr>
     </tbody>
   </table>
-  <p>会話を続ける使い方なら、リクエストの外側に <code>cache_control</code> を1つ付けるだけで、最後のブロックに自動で置かれます。</p>
+  <p>会話を続ける使い方なら、リクエストの外側に <code>cache_control</code> を1つ付けるだけで、区切りは最後のブロックへ自動で動きます。</p>
+  <p>キャッシュが<b>書かれるのは区切りの位置だけ</b>で、読むときは、区切りから20ブロックまでさかのぼって、前に書かれた位置を探します。一度に20ブロック以上を足す会話では、前に書いた位置まで届かず、外れます。途中にもう1つ区切りを置いて、届く所に残しておきます。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「区切りは末尾に置けば、全部キャッシュされて得」</span>
     <span class="t o">実際は</span><span>毎回違う質問まで含めると、<b>毎回別のものとして書き込まれ、読み出しが起きない</b>。書き込みの割増だけを払うことになる。</span>
@@ -117,7 +127,8 @@
 <p class="goal"><b>ゴール</b>キャッシュが得になる条件と、効いているかの確かめ方を言える。</p>
 <div class="detail">
   <p>置いたキャッシュは<b>既定で5分</b>残り、読み出されるたびに延びます。間が空くなら、1時間の指定もできます。書き込みは通常の入力より割高、読み出しは大幅に割安なので、<b>同じ前半を繰り返し使うほど得</b>になります。一度しか使わない部分に区切りを置くと、割増だけを払います。</p>
-  <p>短すぎる前半は、区切りを付けても<b>黙ってキャッシュされません</b>（最小の長さはモデルで決まります）。効いているかは、応答の <code>usage</code> の <code>cache_read_input_tokens</code> で確かめます。繰り返し送っているのに 0 のままなら、どこかで前半が変わっています。どこで変わったかは、API のキャッシュ診断（cache diagnostics）に前の応答と比べさせて調べられます。会話が長くなったら、区切りを後ろへ置き直します（区切りからさかのぼって探すのは20ブロックまでです）。</p>
+  <p>同じ前半を何件も同時に送るときは、最初の1件の応答が始まるまで待ちます。それまでは、まだ読み出せません。</p>
+  <p>短すぎる前半は、区切りを付けても<b>黙ってキャッシュされません</b>（最小の長さはモデルで決まります）。効いているかは、応答の <code>usage</code> の <code>cache_read_input_tokens</code> で確かめます。繰り返し送っているのに 0 のままなら、どこかで前半が変わっています。どこで変わったかは、API のキャッシュ診断（cache diagnostics）に前の応答と比べさせて調べられます。</p>
 </div>
 <p class="point"><b>ポイント</b>変わらないものを前に、変わるものを後ろに並べ、共通部分の終わりに区切りを置く。効いているかは推測せず、<code>usage</code> で確かめる。</p>
 </section>
@@ -132,7 +143,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=e51c6641"></script>
-<script src="../assets/search-index.js?v=f488ef85"></script>
+<script src="../assets/quiz-data.js?v=d7f6d429"></script>
+<script src="../assets/search-index.js?v=874daaa7"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

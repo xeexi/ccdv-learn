@@ -48,6 +48,8 @@
 <a class="itm toc-link" href="../05-models/08-cost.html"><span class="itm-n">5-8</span><span class="itm-t">トークンを数え、費用を見積もる</span></a>
 <a class="itm toc-link" href="../05-models/09-cache.html"><span class="itm-n">5-9</span><span class="itm-t">プロンプトキャッシュ ─ 同じ前半を安く使い回す</span></a>
 <a class="itm toc-link on" href="../05-models/10-spend.html"><span class="itm-n">5-10</span><span class="itm-t">費用のいちばん大きな原因を見つけて、効く手を選ぶ</span></a>
+<a class="toc-link toc-sub" href="#spend-estimate">効果を見積もって比べる</a>
+<a class="toc-link toc-sub" href="#spend-budget">トークンの予算を決める</a>
 <a class="itm toc-link itm-quiz" href="../05-models/11-q2.html"><span class="itm-n">5-11</span><span class="itm-t">理解度チェック ─ モデルの選択と費用</span></a></nav>
 </aside>
 <main class="doc">
@@ -58,6 +60,67 @@
 <header class="sec-head">
   <h2>5-10　費用のいちばん大きな原因を見つけて、効く手を選ぶ</h2>
 </header>
+<p class="goal"><b>ゴール</b>使用量の記録から費用のいちばん大きな原因を特定し、それに効く手を選び、効果を数字で見積もれる。</p>
+<p class="lead">費用を下げる手はいくつもありますが、どれが効くかは、<b>何にいちばん払っているか</b>で決まります。先に内訳を出し、いちばん大きな塊に効く手から試します。</p>
+<p class="task" data-s="cost-optimization"><span class="tn">DOMAIN 5</span><b>Cost Diagnosis and Optimization</b></p>
+
+<div class="figbox"><figure class="fig run">
+  <p class="fig-t">書類の確認を1件流したときの内訳 ─ 入力1トークンの費用を1として</p>
+  <div class="fig-bars s1">
+    <div class="fig-bar"><span class="b-name">指示と道具</span><span class="b-track"><span class="b-fill" style="width:46%"></span></span><span class="b-val">6,000</span></div>
+    <div class="fig-bar"><span class="b-name">顧客の規程</span><span class="b-track"><span class="b-fill" style="width:38%"></span></span><span class="b-val">5,000</span></div>
+    <div class="fig-bar"><span class="b-name">質問</span><span class="b-track"><span class="b-fill" style="width:1%"></span></span><span class="b-val">100</span></div>
+    <div class="fig-bar"><span class="b-name">出力</span><span class="b-track"><span class="b-fill" style="width:15%"></span></span><span class="b-val">2,000</span></div>
+  </div>
+  <p class="fig-f">合計 13,100。出力は 400 トークンで、単価が入力の5倍。<b>8割以上が、毎回ほぼ同じ入力</b>に消えている。</p>
+</figure></div>
+
+<table class="tbl">
+  <thead><tr><th>大きな原因</th><th>見分け方</th><th>効く手</th></tr></thead>
+  <tbody>
+    <tr><td data-l="大きな原因">同じ前半</td><td data-l="見分け方">入力が大きく、<code>cache_read_input_tokens</code> がほぼ 0</td><td data-l="効く手">キャッシュ。変わる頻度ごとに、段に分けて区切る（〈<a href="09-cache.html">プロンプトキャッシュ</a>〉）</td></tr>
+    <tr><td data-l="大きな原因">伸びる履歴</td><td data-l="見分け方">往復のたびに、入力が増えていく</td><td data-l="効く手">区切りを後ろへ動かしながらキャッシュし、要らない結果を刈り込む</td></tr>
+    <tr><td data-l="大きな原因">出力と思考</td><td data-l="見分け方"><code>output_tokens</code> が大きく、その多くが考えた分</td><td data-l="効く手">effort を下げる。出力の長さと形を決める</td></tr>
+    <tr><td data-l="大きな原因">件数</td><td data-l="見分け方">1件は小さいが、数が多い。すぐ要る答えではない</td><td data-l="効く手">Batch に回す（〈<a href="../02-apps/04-batch.html">まとめて安く</a>〉）</td></tr>
+    <tr><td data-l="大きな原因">回りすぎ</td><td data-l="見分け方">1つの仕事で、道具の往復が何十回も続く</td><td data-l="効く手">トークンの予算と、反復の上限を決める</td></tr>
+  </tbody>
+</table>
+<p class="point"><b>ポイント</b>いちばん大きな塊に効く手を選ぶ。小さな塊をどれだけ削っても、全体はほとんど変わらない。</p>
+
+<h3 class="sub" id="spend-estimate">効果を見積もって比べる</h3>
+<p class="goal"><b>ゴール</b>手を打つ前に、どれだけ下がるかを計算して比べられる。</p>
+<p>上の 13,100 に、4つの手を当ててみます。読み出しの単価は通常の 0.1 倍、Batch は半額として計算します。</p>
+<table class="tbl">
+  <thead><tr><th>手</th><th>1件の費用</th><th>減る割合</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td data-l="手">キャッシュ</td><td data-l="1件の費用">6,000×0.1 ＋ 5,000×0.1 ＋ 100 ＋ 2,000 ＝ 3,200</td><td data-l="減る割合"><b>約76%</b></td><td data-l="条件">同じ前半を、寿命のうちに読み返す。モデルの振る舞いは変わらない</td></tr>
+    <tr><td data-l="手">Batch</td><td data-l="1件の費用">13,100 × 0.5 ＝ 6,550</td><td data-l="減る割合">50%</td><td data-l="条件">答えを待てる仕事だけ</td></tr>
+    <tr><td data-l="手">指示を2割削る</td><td data-l="1件の費用">13,100 − 1,200 ＝ 11,900</td><td data-l="減る割合">約9%</td><td data-l="条件">出来が落ちないかを、評価で確かめる</td></tr>
+    <tr><td data-l="手">出力を半分に</td><td data-l="1件の費用">13,100 − 1,000 ＝ 12,100</td><td data-l="減る割合">約8%</td><td data-l="条件">短くしても足りるか</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>キャッシュの書き込みには、割増がかかります。5分のものは 1.25 倍なので、<b>1回読み返せば元が取れます</b>（1.25 ＋ 0.1 ＜ 2）。1時間のものは2倍なので、2回読み返す必要があります。一度も読まれない区切りは、割増だけが残ります。</p>
+  <p>区分を下げる手も費用は下がりますが、振る舞いが変わります。<b>振る舞いを変えない手から先に</b>試し、区分を下げるのは、評価で品質が保てると確かめてからにします。</p>
+</div>
+<p class="note">※ 割引と割増の倍率は標準のものです。読み出しがさらに安いモデルもあるので、実際の見積もりでは、使うモデルの料金表の値を入れます。</p>
+
+<h3 class="sub" id="spend-budget">トークンの予算を決める</h3>
+<p class="goal"><b>ゴール</b>回り続けるエージェントの費用を抑える上限を、効き方の違いで選べる。</p>
+<table class="tbl">
+  <thead><tr><th>上限</th><th>掛かる範囲</th><th>達すると</th></tr></thead>
+  <tbody>
+    <tr><td data-l="上限"><code>max_tokens</code></td><td data-l="掛かる範囲">1回のリクエストの出力</td><td data-l="達すると">その場で切れる。必ず守られる</td></tr>
+    <tr><td data-l="上限"><code>task_budget</code></td><td data-l="掛かる範囲">仕事が終わるまでのループ全体（ベータ）</td><td data-l="達すると">残りの量を見ながら、Claude が切り上げる。<b>目安</b>なので、超えることもある</td></tr>
+    <tr><td data-l="上限">コードの上限</td><td data-l="掛かる範囲">反復の回数や、積み上がった費用</td><td data-l="達すると">アプリがループを止める。必ず守られる</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <div class="myth">
+    <span class="t">誤解</span><span>「<code>task_budget</code> を小さくするほど、同じ仕事が安く済む」</span>
+    <span class="t o">実際は</span><span>足りない予算では、仕事を断ったり、途中で切り上げたりする。<b>ふだんの使用量を測ってから決め</b>、必ず守らせたい上限は <code>max_tokens</code> とコードに置く。</span>
+  </div>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../05-models/09-cache.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../05-models/11-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -70,7 +133,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=e51c6641"></script>
-<script src="../assets/search-index.js?v=f488ef85"></script>
+<script src="../assets/quiz-data.js?v=d7f6d429"></script>
+<script src="../assets/search-index.js?v=874daaa7"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

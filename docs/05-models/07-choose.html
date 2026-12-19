@@ -46,6 +46,7 @@
 <a class="itm toc-link itm-quiz" href="../05-models/06-q1.html"><span class="itm-n">5-6</span><span class="itm-t">理解度チェック ─ 生成の仕組み</span></a>
 <a class="itm toc-link on" href="../05-models/07-choose.html"><span class="itm-n">5-7</span><span class="itm-t">モデルを選ぶ・乗り換える</span></a>
 <a class="toc-link toc-sub" href="#choose-start">2つの始め方</a>
+<a class="toc-link toc-sub" href="#choose-judge">要件の縛りから絞り、理由を示す</a>
 <a class="toc-link toc-sub" href="#choose-migrate">乗り換えで壊れるもの</a>
 <a class="itm toc-link" href="../05-models/08-cost.html"><span class="itm-n">5-8</span><span class="itm-t">トークンを数え、費用を見積もる</span></a>
 <a class="itm toc-link" href="../05-models/09-cache.html"><span class="itm-n">5-9</span><span class="itm-t">プロンプトキャッシュ ─ 同じ前半を安く使い回す</span></a>
@@ -61,7 +62,7 @@
   <h2>5-7　モデルを選ぶ・乗り換える</h2>
 </header>
 <p class="goal"><b>ゴール</b>Opus・Sonnet・Haiku を品質・待ち時間・費用で選び、乗り換えで挙動が変わる危険に備えられる。</p>
-<p class="lead">モデルは「いちばん賢いもの」を選ぶのではなく、<b>課題に要る能力・速さ・費用のかね合い</b>で選びます。</p>
+<p class="lead">Claude には、能力・速さ・費用の違う<span data-en="区分">区分（model tier）</span>があります。「いちばん賢いもの」を選ぶのではなく、<b>課題に要る能力・速さ・費用のかね合い</b>で選びます。</p>
 <p class="task" data-s="model-tier"><span class="tn">DOMAIN 5</span><b>Model Tier Selection and Release Planning</b></p>
 
 <table class="tbl">
@@ -93,6 +94,21 @@
   <p>考え方の対応（adaptive thinking など）も、モデルごとに違います。たとえば小さい区分には、予算を決める古い方式でしか考えられないものがあります。<b>使いたい機能に対応しているか</b>は、Models API の <code>capabilities</code> か、公式の一覧で確かめます。</p>
 </div>
 
+<h3 class="sub" id="choose-judge">要件の縛りから絞り、理由を示す</h3>
+<p class="goal"><b>ゴール</b>動かせない条件で候補を絞り、残った中から選んだ理由を数字で示せる。</p>
+<table class="tbl">
+  <thead><tr><th>縛り</th><th>要件の書き方の例</th><th>選び方</th></tr></thead>
+  <tbody>
+    <tr><td data-l="縛り">待ち時間</td><td data-l="要件の書き方の例">9割の問い合わせで、1秒以内に最初の文字を出す</td><td data-l="選び方">満たせない区分を、品質の比較より先に外す</td></tr>
+    <tr><td data-l="縛り">品質の下限</td><td data-l="要件の書き方の例">分類の正解率が 95% 以上</td><td data-l="選び方">下限を満たす区分のうち、いちばん安く速いものにする。超えた分の賢さに払わない</td></tr>
+    <tr><td data-l="縛り">費用の上限</td><td data-l="要件の書き方の例">1か月の費用に上限がある</td><td data-l="選び方">1件の費用 × 件数で比べる。先に、キャッシュと effort で下げられないかを見る</td></tr>
+    <tr><td data-l="縛り">難しさの差</td><td data-l="要件の書き方の例">9割は定型で、1割だけ込み入った判断が要る</td><td data-l="選び方">分けて使う。ふだんは小さい区分で受け、難しいものだけ大きい区分に回す</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>選んだ理由は、同じ評価セットで測った<b>品質・待ち時間・1件の費用</b>を並べて示します。「縛りを満たしたのはこの2つ、品質の差は誤差の範囲、費用は片方が3分の1」と言えれば、後から条件が変わっても選び直せます。「いちばん新しいから」「いちばん賢いから」は、理由になりません。</p>
+</div>
+
 <h3 class="sub" id="choose-migrate">乗り換えで壊れるもの</h3>
 <p class="goal"><b>ゴール</b>新しい版に替えたときに起きうる変化と、その備えを言える。</p>
 <div class="detail">
@@ -105,6 +121,20 @@
       <tr><td data-l="変化"><b>数え方</b></td><td data-l="例">トークンの区切り方が変わり、同じ文でもトークン数が増減する</td><td data-l="備え">トークン数を数え直し、<code>max_tokens</code> と費用の見積もりを直す</td></tr>
     </tbody>
   </table>
+  <p>乗り換えは、日付のある計画にします。モデルには引退の日があり、それを過ぎると呼べなくなるからです。</p>
+</div>
+<div class="figbox"><figure class="fig run">
+  <p class="fig-t">乗り換えの計画 ─ 引退の日から逆算する</p>
+  <ol class="fig-steps">
+    <li class="s1"><span class="fig-who">基準</span><span class="fig-do">今の版で評価セットを流し、点数を控える</span></li>
+    <li class="s2"><span class="fig-who">1件</span><span class="fig-do">新しい版に1件だけ送り、エラーが出ないかを見る</span></li>
+    <li class="s3"><span class="fig-who">比べる</span><span class="fig-do">同じ評価セットを流し、前は通って今は落ちる例を読む</span></li>
+    <li class="s4"><span class="fig-who">直す</span><span class="fig-do">プロンプト・effort・<code>max_tokens</code> を合わせ直し、流し直す</span></li>
+    <li class="s5"><span class="fig-who">広げる</span><span class="fig-do">一部の利用者から切り替え、前の版に戻せるようにしておく</span></li>
+  </ol>
+  <p class="fig-f">平均の点数が同じでも、<b>落ちる例が入れ替わっている</b>ことがある。</p>
+</figure></div>
+<div class="detail">
   <p>備えの土台は、版を固定しておくことです。モデル ID は版ごとに固定された名前なので、<b>いつ替えるかをこちらで決められます</b>（〈<a href="../02-apps/15-version.html">版を固定する</a>〉）。</p>
 </div>
 <p class="point"><b>ポイント</b>乗り換えは、同じ区分の新しい版でも挙動が変わる。まず1件、次に評価セット、トークン数も数え直してから切り替える。</p>
@@ -120,7 +150,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=e51c6641"></script>
-<script src="../assets/search-index.js?v=f488ef85"></script>
+<script src="../assets/quiz-data.js?v=d7f6d429"></script>
+<script src="../assets/search-index.js?v=874daaa7"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

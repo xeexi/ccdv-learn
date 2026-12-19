@@ -42,6 +42,8 @@
 <a class="itm toc-link" href="../05-models/02-window.html"><span class="itm-n">5-2</span><span class="itm-t">コンテキストウィンドウ ─ 入力と出力が同じ枠を使う</span></a>
 <a class="itm toc-link" href="../05-models/03-think.html"><span class="itm-n">5-3</span><span class="itm-t">考えさせる量を選ぶ ─ thinking・effort・fast mode</span></a>
 <a class="itm toc-link on" href="../05-models/04-control.html"><span class="itm-n">5-4</span><span class="itm-t">見えた動きを、仕組みで説明する</span></a>
+<a class="toc-link toc-sub" href="#control-read">記録から説明する</a>
+<a class="toc-link toc-sub" href="#control-predict">変える前に予測する</a>
 <a class="itm toc-link" href="../05-models/05-sdk.html"><span class="itm-n">5-5</span><span class="itm-t">SDK は REST を包んでいる</span></a>
 <a class="itm toc-link itm-quiz" href="../05-models/06-q1.html"><span class="itm-n">5-6</span><span class="itm-t">理解度チェック ─ 生成の仕組み</span></a>
 <a class="itm toc-link" href="../05-models/07-choose.html"><span class="itm-n">5-7</span><span class="itm-t">モデルを選ぶ・乗り換える</span></a>
@@ -58,6 +60,60 @@
 <header class="sec-head">
   <h2>5-4　見えた動きを、仕組みで説明する</h2>
 </header>
+<p class="goal"><b>ゴール</b>見えた動きの理由をトークン・窓・確率・考える量で説明し、次に起きることを予測して、効く手を選べる。</p>
+<p class="lead">答えが揺れる、途中で切れる、会話が進むほど遅くなる。こうした動きは、モデルの気まぐれではありません。<b>これまでの3つの項で見た仕組みのどれか</b>で説明でき、説明がつけば、効く手も決まります。</p>
+<p class="task" data-s="generation-mechanics"><span class="tn">DOMAIN 5</span><b>Generation Mechanics and Model Options</b></p>
+
+<table class="tbl">
+  <thead><tr><th>動き</th><th>仕組みでの説明</th><th>効く手</th><th>効かない手</th></tr></thead>
+  <tbody>
+    <tr><td data-l="動き">揺れる</td><td data-l="仕組みでの説明">次のトークンを、毎回確率で選んでいる</td><td data-l="効く手">形を縛る。文字列の一致ではなく、要点で確かめる</td><td data-l="効かない手">「毎回同じ答えにして」と頼む</td></tr>
+    <tr><td data-l="動き">切れる</td><td data-l="仕組みでの説明">考えた分と答えの合計が、<code>max_tokens</code> に達した</td><td data-l="効く手">上限を上げる。考えすぎなら effort を下げる</td><td data-l="効かない手">入力を短くする</td></tr>
+    <tr><td data-l="動き">待たせる</td><td data-l="仕組みでの説明">1トークンずつ書くので、出力と考えた量に比例して延びる</td><td data-l="効く手">effort を下げ、出力を短くする。見せ方なら逐次で受ける</td><td data-l="効かない手"><code>max_tokens</code> だけを下げる（途中で切れる）</td></tr>
+    <tr><td data-l="動き">膨らむ</td><td data-l="仕組みでの説明">会話のたびに、履歴を全部送り直している</td><td data-l="効く手">古い部分を刈り込む。同じ前半はキャッシュに置く</td><td data-l="効かない手">質問の文を短くする</td></tr>
+  </tbody>
+</table>
+<p class="point"><b>ポイント</b>動きを見たら、<code>usage</code> と <code>stop_reason</code> を先に読む。どの仕組みで起きたかが数字に出る。手を選ぶのは、その後。</p>
+
+<h3 class="sub" id="control-read">記録から説明する</h3>
+<p class="goal"><b>ゴール</b>応答の記録を読んで、起きたことを仕組みで説明できる。</p>
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">「答えが1行で途切れる」と言われた応答</p>
+  <pre class="code">max_tokens = <span class="v">4096</span>、effort = <span class="s">"high"</span>
+
+<span class="k">"stop_reason"</span>: <span class="s">"max_tokens"</span>,<span class="n">1</span>
+<span class="k">"usage"</span>: {
+  <span class="k">"input_tokens"</span>: <span class="v">900</span>,<span class="n">2</span>
+  <span class="k">"output_tokens"</span>: <span class="v">4096</span>,
+  <span class="k">"output_tokens_details"</span>: {
+    <span class="k">"thinking_tokens"</span>: <span class="v">4010</span> } }<span class="n">3</span></pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>言い終えたのではなく、出力の上限で切られている。</span></li>
+    <li><span class="n">2</span><span>入力は小さい。窓が足りないわけではない。</span></li>
+    <li><span class="n">3</span><span>出力の大半が、考えた分。答えに残ったのは 86 トークンだけだった。</span></li>
+  </ol>
+</div>
+<div class="detail">
+  <p>説明がつけば、手は2つに絞れます。難しい問題で考える量が要るなら <code>max_tokens</code> を上げ、簡単な問題に考えすぎているなら effort を下げます。<b>「最後まで書いて」とプロンプトに足しても、上限は変わりません</b>。</p>
+</div>
+
+<h3 class="sub" id="control-predict">変える前に予測する</h3>
+<p class="goal"><b>ゴール</b>設定を1つ変えたとき、品質・待ち時間・費用がどう動くかを言える。</p>
+<table class="tbl">
+  <thead><tr><th>変えること</th><th>起きること</th></tr></thead>
+  <tbody>
+    <tr><td data-l="変えること">effort を上げる</td><td data-l="起きること">難しい問題の出来は上がりうる。考えた分だけ、待ち時間と出力の費用が増える。簡単な問題では、増えた分が無駄になる</td></tr>
+    <tr><td data-l="変えること">上限を上げる</td><td data-l="起きること"><code>max_tokens</code> は許す量の上限で、払うのは使った分だけ。短い答えなら、費用は変わらない</td></tr>
+    <tr><td data-l="変えること">資料を足す</td><td data-l="起きること">毎回の入力が増える。関係の薄い資料なら、答えの質が下がることもある</td></tr>
+    <tr><td data-l="変えること">同じ入力を10回送る</td><td data-l="起きること">言い回しは変わる。結論まで変わるなら、問いが曖昧か、根拠が足りないしるし</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <div class="myth">
+    <span class="t">誤解</span><span>「<code>max_tokens</code> を小さくすれば、Claude が短くまとめて答えてくれる」</span>
+    <span class="t o">実際は</span><span>達した所で切られるだけ。<b>短くさせたいなら、長さと形をプロンプトで示す</b>。</span>
+  </div>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../05-models/03-think.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../05-models/05-sdk.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -70,7 +126,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=e51c6641"></script>
-<script src="../assets/search-index.js?v=f488ef85"></script>
+<script src="../assets/quiz-data.js?v=d7f6d429"></script>
+<script src="../assets/search-index.js?v=874daaa7"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>
