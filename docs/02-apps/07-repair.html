@@ -45,15 +45,19 @@
 <a class="itm toc-link itm-quiz" href="../02-apps/05-q1.html"><span class="itm-n">2-5</span><span class="itm-t">理解度チェック ─ API の仕組み</span></a>
 <a class="itm toc-link" href="../02-apps/06-errors.html"><span class="itm-n">2-6</span><span class="itm-t">エラーの種類と、立て直し方</span></a>
 <a class="itm toc-link on" href="../02-apps/07-repair.html"><span class="itm-n">2-7</span><span class="itm-t">壊れた組み込みを直す</span></a>
+<a class="toc-link toc-sub" href="#repair-end">終わりを取り違えたコードを直す</a>
+<a class="toc-link toc-sub" href="#repair-retry">エラーの種類で、次の手を分ける</a>
+<a class="toc-link toc-sub" href="#repair-files">Files API で読ませたファイルが使えない</a>
+<a class="toc-link toc-sub" href="#repair-judge">どの直し方も効きそうに見えるとき</a>
 <a class="itm toc-link itm-quiz" href="../02-apps/08-q2.html"><span class="itm-n">2-8</span><span class="itm-t">理解度チェック ─ 壊れた組み込み</span></a>
 <a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">入口ごとに、指示の読まれ方が違う</span></a>
 <a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境目</span></a>
 <a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションとプラグインを管理する</span></a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
 <a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
 <a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
-<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">変更を管理する ─ バージョン管理・開発工程・レビュー</span></a>
+<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
 </aside>
 <main class="doc">
@@ -64,6 +68,99 @@
 <header class="sec-head">
   <h2>2-7　壊れた組み込みを直す</h2>
 </header>
+<p class="goal"><b>ゴール</b>壊れたコードとエラーの出力から誤りを見つけ、その原因に効く直し方を選べる。</p>
+<p class="cast" data-cast="claude,app"><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-blue">アプリ</span></p>
+<p class="lead">アプリが Claude をうまく使えないとき、原因はモデルではなく、<b>つなぎ目のコードの誤り</b>であることがよくあります。誤りはほぼ3つの型に分かれ、症状とエラーの種類から見分けられます。</p>
+<p class="task" data-s="integration-resilience"><span class="tn">DOMAIN 2</span><b>Integration Resilience</b></p>
+
+<table class="tbl">
+  <thead><tr><th>型</th><th>症状</th><th>誤り</th><th>直し方</th></tr></thead>
+  <tbody>
+    <tr><td data-l="型">終わり</td><td data-l="症状">長い答えが文の途中で切れるのに、エラーは出ない</td><td data-l="誤り">ブロックの終わりを応答の終わりとみなし、<code>stop_reason</code> を見ていない</td><td data-l="直し方"><code>message_stop</code> を終わりとし、<code>stop_reason</code> で切れたかを見る</td></tr>
+    <tr><td data-l="型">再試行</td><td data-l="症状">同じエラーが何度も続き、待ち時間だけが延びる</td><td data-l="誤り">エラーの種類を見ずに、全部を同じように送り直している</td><td data-l="直し方">種類で分け、一時的なものだけを送り直す</td></tr>
+    <tr><td data-l="型">ファイル</td><td data-l="症状">上げたはずのファイルを使うと <code>400</code> や <code>404</code> になる</td><td data-l="誤り">種類に合わないブロックで指しているか、ID が使えない</td><td data-l="直し方">種類に合うブロックで指し、期限と workspace を確かめる</td></tr>
+  </tbody>
+</table>
+<p class="point"><b>ポイント</b>先にエラーの種類と <code>stop_reason</code> を読む。送り直すのは一時的な失敗だけ。毎回同じように起きる失敗は、コードを直す。</p>
+
+<h3 class="sub" id="repair-end">終わりを取り違えたコードを直す</h3>
+<p class="goal"><b>ゴール</b>逐次で受け取るコードのどこが誤りかを指摘し、直した形を書ける。</p>
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">壊れている（Python）</p>
+  <pre class="code"><span class="k">for</span> event <span class="k">in</span> stream:
+    <span class="k">if</span> event.type == <span class="s">"content_block_delta"</span>:
+        page.add(event.delta.text)<span class="n">1</span>
+    <span class="k">elif</span> event.type == <span class="s">"content_block_stop"</span>:
+        page.done()<span class="n">2</span></pre>
+  <p class="codelabel">直した形</p>
+  <pre class="code">stop = <span class="v">None</span>
+<span class="k">for</span> event <span class="k">in</span> stream:
+    <span class="k">if</span> event.type == <span class="s">"content_block_delta"</span>:
+        <span class="k">if</span> event.delta.type == <span class="s">"text_delta"</span>:
+            page.add(event.delta.text)
+    <span class="k">elif</span> event.type == <span class="s">"message_delta"</span>:
+        stop = event.delta.stop_reason<span class="n">3</span>
+    <span class="k">elif</span> event.type == <span class="s">"message_stop"</span>:
+        page.done(cut=(stop == <span class="s">"max_tokens"</span>))<span class="n">4</span></pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>差分には、道具の引数（<code>input_json_delta</code>）や考えた内容（<code>thinking_delta</code>）もある。種類を見ずに <code>text</code> を読むと落ちる。</span></li>
+    <li><span class="n">2</span><span><code>content_block_stop</code> は、ブロック1つの終わり。応答の終わりではない。</span></li>
+    <li><span class="n">3</span><span>止まった理由が届くのは <code>message_delta</code> だけ。<code>message_start</code> の時点では、まだ <code>null</code>。</span></li>
+    <li><span class="n">4</span><span><code>message_stop</code> が応答の終わり。<code>max_tokens</code> なら、切れたことを画面に示すか、続きを頼む。</span></li>
+  </ol>
+</div>
+<div class="detail">
+  <p><code>message_stop</code> が来ないまま流れが終わったら、正常な終わりではありません。途中で <code>error</code> イベントが届いたか、接続が切れています。HTTP の状態はすでに <code>200</code> で返っているので、<b>状態コードだけを見る処理では気づけず、SDK も自動では送り直しません</b>。受け取った分を残し、続きを頼みます（〈<a href="03-stream.html">逐次で受け取る</a>〉）。</p>
+</div>
+
+<h3 class="sub" id="repair-retry">エラーの種類で、次の手を分ける</h3>
+<p class="goal"><b>ゴール</b>利用上限・混雑・形の誤り・時間切れを見分け、送り直す・別に回す・直すを選べる。</p>
+<table class="tbl">
+  <thead><tr><th>種類</th><th>見分け方</th><th>送り直すか</th><th>続くときの手</th></tr></thead>
+  <tbody>
+    <tr><td data-l="種類">利用上限</td><td data-l="見分け方"><code>429</code>・<code>rate_limit_error</code>。自分の組織の送りすぎ</td><td data-l="送り直すか"><code>retry-after</code> の秒数を待ってから</td><td data-l="続くときの手">同時に送る数を絞る。待てる仕事は Batch へ移す</td></tr>
+    <tr><td data-l="種類">混雑</td><td data-l="見分け方"><code>529</code>・<code>overloaded_error</code>。API 全体が混んでいる</td><td data-l="送り直すか">間を延ばしながら、回数を決めて</td><td data-l="続くときの手">別のモデルに回す（フォールバック）。自分の送る数を絞っても、原因は消えない</td></tr>
+    <tr><td data-l="種類">形の誤り</td><td data-l="見分け方"><code>400</code>・<code>invalid_request_error</code></td><td data-l="送り直すか">送り直さない</td><td data-l="続くときの手"><code>message</code> が指す項目を直す。別のモデルに回しても、同じ形なら通らない</td></tr>
+    <tr><td data-l="種類">時間切れ</td><td data-l="見分け方"><code>504</code>・<code>timeout_error</code>、または手元の待ち時間の上限</td><td data-l="送り直すか">一度はよい。出力が長いせいなら、同じ所でまた切れる</td><td data-l="続くときの手">逐次で受けるか、Batch に回す</td></tr>
+  </tbody>
+</table>
+<p class="note">※ 自分で決めた支出の上限に達したときは <code>400</code>、プランごとの月の支出の上限に達したときは <code>429</code> が返ります。どちらも、待つ間隔を延ばしても通りません。使う量を急に増やしたときも、利用上限より少ない量で <code>429</code> になることがあります。</p>
+<div class="detail">
+  <p>断られた応答（<code>refusal</code>）は、エラーではなく <code>200</code> で返ります。<b>再試行の処理には引っかからない</b>ので、<code>stop_reason</code> を見て、別のモデルに回す道を別に用意します（〈<a href="06-errors.html">エラーの種類と、立て直し方</a>〉）。同じモデルに送り直しても、たいていまた断られます。</p>
+  <div class="myth">
+    <span class="t">誤解</span><span>「例外をすべて受け止めて3回送り直せば、壊れにくいコードになる」</span>
+    <span class="t o">実際は</span><span><code>400</code> は3回とも断られ、待たせるだけ。しかも SDK の再試行と重なる。<b>種類で分け、一時的なものだけを送り直す</b>。</span>
+  </div>
+</div>
+
+<h3 class="sub" id="repair-files">Files API で読ませたファイルが使えない</h3>
+<p class="goal"><b>ゴール</b>形式の違うファイルを混ぜて受けるアプリで、どの形式をどう渡すかを決められる。</p>
+<table class="tbl">
+  <thead><tr><th>形式</th><th>正しい渡し方</th><th>よくある誤り</th></tr></thead>
+  <tbody>
+    <tr><td data-l="形式">PDF・文章</td><td data-l="正しい渡し方"><code>document</code> のブロックで <code>file_id</code> を指す</td><td data-l="よくある誤り">窓に入らない大きさのまま渡して <code>400</code> になる</td></tr>
+    <tr><td data-l="形式">画像</td><td data-l="正しい渡し方"><code>image</code> のブロックで <code>file_id</code> を指す</td><td data-l="よくある誤り">PDF と同じ処理に流し、<code>document</code> で指して <code>400</code> になる</td></tr>
+    <tr><td data-l="形式">表データ</td><td data-l="正しい渡し方">分析させるなら <code>container_upload</code> で、コードを動かす道具に渡す</td><td data-l="よくある誤り">中身を全部読ませようとして、窓を使い切る</td></tr>
+    <tr><td data-l="形式">Word・Excel</td><td data-l="正しい渡し方">文章に変えて本文に入れる。図を含む Word は、PDF に変える</td><td data-l="よくある誤り"><code>.docx</code> のまま <code>document</code> で指す</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>形式が正しいのに <code>404</code> が返るなら、その鍵から見えない <code>file_id</code> です。ファイルは上げた鍵の <b>workspace</b> に属するので、開発用の鍵で上げたものを本番用の鍵では指せません。期限を付けて上げたファイルは、期限を過ぎると使えません。</p>
+  <p>逆に、同じ workspace の鍵なら、誰が上げたファイルでも読めてしまいます。<b><code>file_id</code> を利用者から受け取ってはいけません</b>。どの利用者のファイルかは、アプリの側で対応を持ちます。</p>
+</div>
+
+<h3 class="sub" id="repair-judge">どの直し方も効きそうに見えるとき</h3>
+<p class="goal"><b>ゴール</b>もっともらしい直し方から、原因を消すものを1つ選べる。</p>
+<p>「長い答えが途中で切れて見えるが、エラーは出ない」を直すとします。</p>
+<table class="tbl">
+  <thead><tr><th>直し方</th><th>原因に効くか</th></tr></thead>
+  <tbody>
+    <tr><td data-l="直し方">終わりの見方を直す</td><td data-l="原因に効くか"><b>効く</b>。切れたことが分かり、続きを頼める</td></tr>
+    <tr><td data-l="直し方">上限を上げる</td><td data-l="原因に効くか">切れる回数は減るが、切れたときに気づけないまま</td></tr>
+    <tr><td data-l="直し方">逐次をやめる</td><td data-l="原因に効くか">最初の文字が遅くなるだけ。<code>stop_reason</code> を見なければ、同じように見逃す</td></tr>
+    <tr><td data-l="直し方">短ければ送り直す</td><td data-l="原因に効くか">上限で切れるのは一時的な失敗ではない。送り直しても、また切れる</td></tr>
+  </tbody>
+</table>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../02-apps/06-errors.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../02-apps/08-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -76,7 +173,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=59e2b7ac"></script>
-<script src="../assets/search-index.js?v=0763e253"></script>
+<script src="../assets/quiz-data.js?v=43b791fc"></script>
+<script src="../assets/search-index.js?v=2e610b7e"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

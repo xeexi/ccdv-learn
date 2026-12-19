@@ -41,6 +41,7 @@
   <nav class="toc-list"><a class="itm toc-link" href="../02-apps/01-blocks.html"><span class="itm-n">2-1</span><span class="itm-t">メッセージと content ブロック</span></a>
 <a class="itm toc-link" href="../02-apps/02-data.html"><span class="itm-n">2-2</span><span class="itm-t">データの渡し方と、呼び出し口</span></a>
 <a class="itm toc-link on" href="../02-apps/03-stream.html"><span class="itm-n">2-3</span><span class="itm-t">逐次で受け取る ─ streaming</span></a>
+<a class="toc-link toc-sub" href="#stream-delta">断片を組み立てる</a>
 <a class="toc-link toc-sub" href="#stream-sdk">組み立ては SDK に任せる</a>
 <a class="toc-link toc-sub" href="#stream-recover">途中で切れたら</a>
 <a class="itm toc-link" href="../02-apps/04-batch.html"><span class="itm-n">2-4</span><span class="itm-t">まとめて安く ─ Batch API</span></a>
@@ -51,11 +52,11 @@
 <a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">入口ごとに、指示の読まれ方が違う</span></a>
 <a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境目</span></a>
 <a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションとプラグインを管理する</span></a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
 <a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
 <a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
-<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">変更を管理する ─ バージョン管理・開発工程・レビュー</span></a>
+<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
 </aside>
 <main class="doc">
@@ -68,9 +69,28 @@
 </header>
 <p class="goal"><b>ゴール</b>逐次で受け取ると何が変わり、途中で切れたらどう立て直すかを説明できる。</p>
 <p class="cast" data-cast="claude,app"><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-blue">アプリ</span></p>
-<p class="lead">逐次で受け取っても、全体にかかる時間とトークンは変わりません。変わるのは、<b>最初の文字が早く届く</b>ことと、長い応答でも待ち時間の上限に掛かりにくいことです。届くのは断片なので、組み立てはアプリの側で行います（届く順は〈<a href="03-stream.html">つなぎ方の違い</a>〉）。</p>
+<p class="lead">逐次で受け取っても、全体にかかる時間とトークンは変わりません。変わるのは、<b>最初の文字が早く届く</b>ことと、長い応答でも待ち時間の上限に掛かりにくいことです。届くのは断片なので、組み立てはアプリの側で行います。</p>
 <p class="task" data-s="messages-api"><span class="tn">DOMAIN 2</span><b>Messages API Mechanics</b></p>
 
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">届く順（SSE のイベント）</p>
+  <pre class="code">message_start
+content_block_start<span class="n">1</span>
+content_block_delta   <span class="c"># 何度も来る</span>
+content_block_stop<span class="n">2</span>
+message_delta<span class="n">3</span>
+message_stop<span class="n">4</span></pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>ブロックの始まり。ブロックが複数あれば、1〜2の組が、ブロックの数だけ繰り返される。</span></li>
+    <li><span class="n">2</span><span>ブロック1つの終わり。<b>応答の終わりではない</b>。</span></li>
+    <li><span class="n">3</span><span>止まった理由（<code>stop_reason</code>）と、使ったトークン（<code>usage</code>）が届く。</span></li>
+    <li><span class="n">4</span><span>応答の終わり。</span></li>
+  </ol>
+</div>
+<p class="note">※ <code>"stream": true</code> を付けて呼ぶと、1つの HTTP の応答の中に、イベントが SSE（server-sent events）という形で順に流れてきます。WebSocket は使いません。</p>
+
+<h3 class="sub" id="stream-delta">断片を組み立てる</h3>
+<p class="goal"><b>ゴール</b>差分の種類ごとに、どう組み立てるかを言える。</p>
 <table class="tbl">
   <thead><tr><th>差分の種類</th><th>何の断片か</th><th>組み立て方</th></tr></thead>
   <tbody>
@@ -80,7 +100,7 @@
   </tbody>
 </table>
 <p class="note">※ 引用を有効にすると、出典の断片（<code>citations_delta</code>）も届きます。途中には、何も運ばない <code>ping</code> のイベントも混ざります。</p>
-<p class="point"><b>ポイント</b>断片は、ブロックの <code>index</code> ごとにつなげる。<code>stop_reason</code> は最後の <code>message_delta</code> で届くので、途中の断片を見て分岐しない。</p>
+<p class="point"><b>ポイント</b>断片は、ブロックの <code>index</code> ごとにつなげる。終わりは <code>message_stop</code> で判断し、止まった理由は <code>message_delta</code> で読む。</p>
 
 <h3 class="sub" id="stream-sdk">組み立ては SDK に任せる</h3>
 <p class="goal"><b>ゴール</b>断片を自分で組み立てずに済む書き方を言える。</p>
@@ -131,7 +151,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=59e2b7ac"></script>
-<script src="../assets/search-index.js?v=0763e253"></script>
+<script src="../assets/quiz-data.js?v=43b791fc"></script>
+<script src="../assets/search-index.js?v=2e610b7e"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

@@ -51,11 +51,11 @@
 <a class="toc-link toc-sub" href="#boundary-design">設計で決めること</a>
 <a class="toc-link toc-sub" href="#boundary-out">出力の境目</a>
 <a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションとプラグインを管理する</span></a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
 <a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
 <a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
-<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">変更を管理する ─ バージョン管理・開発工程・レビュー</span></a>
+<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
 </aside>
 <main class="doc">
@@ -88,7 +88,7 @@
   <thead><tr><th>決めること</th><th>中身</th></tr></thead>
   <tbody>
     <tr><td data-l="決めること">経路</td><td data-l="中身">入力ごとに、どこに入れるかを決める（system・user・<code>tool_result</code>・<code>document</code> のブロック）</td></tr>
-    <tr><td data-l="決めること">印</td><td data-l="中身">材料はタグや <code>document</code> のブロックで囲み、出どころを添える（〈<a href="../06-prompt/03-refine.html">直しながら寄せる・入力を整える</a>〉）</td></tr>
+    <tr><td data-l="決めること">印</td><td data-l="中身">材料はタグや <code>document</code> のブロックで囲み、出どころを添える（〈<a href="../06-prompt/03-refine.html">評価で見つかった差を、プロンプトの直しで閉じる</a>〉）</td></tr>
     <tr><td data-l="決めること">方針</td><td data-l="中身">材料の中の指示には従わないことを、system に書いておく</td></tr>
     <tr><td data-l="決めること">権限</td><td data-l="中身">外の中身を読んだ後に使える道具を絞る（〈<a href="../07-security/01-inject.html">仕込まれた指示を効かせない</a>〉）</td></tr>
   </tbody>
@@ -118,7 +118,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=59e2b7ac"></script>
-<script src="../assets/search-index.js?v=0763e253"></script>
+<script src="../assets/quiz-data.js?v=43b791fc"></script>
+<script src="../assets/search-index.js?v=2e610b7e"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

@@ -49,12 +49,12 @@
 <a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">入口ごとに、指示の読まれ方が違う</span></a>
 <a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境目</span></a>
 <a class="itm toc-link on" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="toc-link toc-sub" href="#schema-result">道具の結果の形</a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションとプラグインを管理する</span></a>
+<a class="toc-link toc-sub" href="#schema-judge">要件と突き合わせる</a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
 <a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
 <a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
-<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">変更を管理する ─ バージョン管理・開発工程・レビュー</span></a>
+<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
 </aside>
 <main class="doc">
@@ -65,7 +65,7 @@
 <header class="sec-head">
   <h2>2-11　入出力の形を設計する</h2>
 </header>
-<p class="goal"><b>ゴール</b>ツールや出力の形を、間違えにくい形に設計できる。</p>
+<p class="goal"><b>ゴール</b>要件に合い、間違えにくい入出力の形を設計できる。</p>
 <p class="lead">道具の引数も、構造化出力の応答も、形は JSON Schema で決めます。形の設計は、プロンプトの言葉を足すより確実に、表記の揺れと作り話を減らします。決めるのは、<b>正しい値の形と、迷ったときの逃げ道</b>の両方です。</p>
 <p class="task" data-s="app-boundary"><span class="tn">DOMAIN 2</span><b>Application Boundary and Surface Behavior</b></p>
 
@@ -98,22 +98,23 @@
 </table>
 <p class="point"><b>ポイント</b>形の設計は、正しい値の形と逃げ道の両方を決めること。逃げ道が無いと、Claude はそれらしい値で埋める。</p>
 
-<h3 class="sub" id="schema-result">道具の結果の形</h3>
-<p class="goal"><b>ゴール</b>道具が返す結果を、次の判断に使いやすい形にできる。</p>
+<h3 class="sub" id="schema-judge">要件と突き合わせる</h3>
+<p class="goal"><b>ゴール</b>受け取る側の要件から、形のどこを決め直すかを言える。</p>
 <table class="tbl">
-  <thead><tr><th>決まり</th><th>中身</th></tr></thead>
+  <thead><tr><th>要件の例</th><th>形の決め方</th></tr></thead>
   <tbody>
-    <tr><td data-l="決まり">項目</td><td data-l="中身">次の判断に効く項目だけを返す。使わない項目や内部の技術的な値は省く</td></tr>
-    <tr><td data-l="決まり">名前</td><td data-l="中身">意味のない英数字の ID より、名前や題を返す。次の呼び出しに要る ID は残す</td></tr>
-    <tr><td data-l="決まり">量</td><td data-l="中身">件数の上限・絞り込み・ページ分けを用意し、既定値を小さめにする</td></tr>
-    <tr><td data-l="決まり">詳しさ</td><td data-l="中身">引数で「簡潔」か「詳細」かを選べるようにする</td></tr>
-    <tr><td data-l="決まり">失敗</td><td data-l="中身">何が悪く、どう直せばよいかを書く（〈<a href="../08-tools/04-fail.html">失敗の返し方と、承認の挟み方</a>〉）</td></tr>
+    <tr><td data-l="要件の例">会計のシステムは、円の整数しか受け付けない</td><td data-l="形の決め方">金額は <code>integer</code> にし、名前に単位を入れる（<code>amount_jpy</code>）</td></tr>
+    <tr><td data-l="要件の例">書類に無い項目を、担当者が見分けられるようにしたい</td><td data-l="形の決め方"><code>null</code> を取れるようにする。必須にすると、作り話で埋まる</td></tr>
+    <tr><td data-l="要件の例">分類の種類は、後から増える</td><td data-l="形の決め方"><code>enum</code> に「その他」を置き、自由に書ける欄を添える。たまった中身を見て、種類を足す</td></tr>
+    <tr><td data-l="要件の例">合計の間違いに、取り込む前に気づきたい</td><td data-l="形の決め方">明細と合計を別の欄で受け、足し算はアプリの側で行って比べる</td></tr>
+    <tr><td data-l="要件の例">判断の根拠を、画面で示したい</td><td data-l="形の決め方">根拠になった原文を入れる欄を足す</td></tr>
   </tbody>
 </table>
 <div class="detail">
+  <p>形を縛っても、保証されるのは<b>形だけ</b>です。日付の形をしていても、書類と違う日付かもしれません。中身の確かめは、アプリの側で行います（〈<a href="../06-prompt/08-struct.html">出力を形で受け取り、確かめる</a>〉）。道具が返す結果の形は〈<a href="../08-tools/03-shape.html">結果の形を整える</a>〉で扱いました。</p>
   <div class="myth">
-    <span class="t">誤解</span><span>「項目を多く返すほど、Claude は正しく判断できる」</span>
-    <span class="t o">実際は</span><span>使わない項目や意味のない ID は、窓を食い、判断を迷わせる。<b>次の判断に効くものに絞る</b>。</span>
+    <span class="t">誤解</span><span>「項目をすべて必須にしておけば、漏れの無いデータがそろう」</span>
+    <span class="t o">実際は</span><span>書類に無い項目まで、それらしい値で埋められる。<b>必須にするのは、必ず書いてあるものだけ</b>。</span>
   </div>
 </div>
 </section>
@@ -128,7 +129,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=59e2b7ac"></script>
-<script src="../assets/search-index.js?v=0763e253"></script>
+<script src="../assets/quiz-data.js?v=43b791fc"></script>
+<script src="../assets/search-index.js?v=2e610b7e"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

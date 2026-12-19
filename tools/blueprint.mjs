@@ -241,19 +241,47 @@ export const COVER = {
   },
   "messages-api": {
     sections: ["sdk", "cache", "blocks", "data", "stream", "batch"],
-    topics: {},
+    topics: {
+      "message structure": "content ブロック",
+      "tool use": "tool_use",
+      "streaming": "逐次で受け取る",
+      "vision": "画像を読ませる",
+      "thinking": "thinking",
+      "prompt caching": "キャッシュ",
+      "structured output": "構造化出力",
+      "stop reasons": "stop_reason",
+      "choosing between realtime and batch processing": "すぐ答えが要るか",
+    },
   },
   "app-boundary": {
     sections: ["surface", "boundary", "schema", "session"],
-    topics: {},
+    topics: {
+      "how Claude interprets instructions on different surfaces": "前から入っている指示",
+      "what content crosses the application boundary": "外から来た中身",
+      "whether its schema and session decisions meet the stated requirements": ["要件と突き合わせる", "要件から決める"],
+    },
   },
   "config-sdlc": {
     sections: ["config", "version", "ci"],
-    topics: {},
+    topics: {
+      "CLAUDE.md files": "CLAUDE.md",
+      "settings.json": "settings.json",
+      "model version pinning": "モデル ID を指定",
+      "prompt versioning": "プロンプトとプラグインの版",
+      "plugin dependencies": "dependencies",
+      "CI integration": "CI に組み込む",
+      "assessing how a configuration change affects each environment": "どの環境に届くか",
+    },
   },
   "integration-resilience": {
     sections: ["sdk", "errors", "repair"],
-    topics: {},
+    topics: {
+      "select a correction consistent with documented API error semantics": "エラーの種類で、次の手を分ける",
+      "mishandled streaming events and terminal-event semantics": "message_stop",
+      "retry and fallback logic": ["再試行", "フォールバック"],
+      "rate limits, overloaded, invalid request, timeout": ["rate_limit_error", "overloaded_error", "invalid_request_error", "timeout_error"],
+      "faulty multi-format ingestion through the Files API": "Files API で読ませたファイル",
+    },
   },
   "claude-code-operation": {
     sections: ["parts", "run", "places"],

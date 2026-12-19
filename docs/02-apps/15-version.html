@@ -49,13 +49,14 @@
 <a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">入口ごとに、指示の読まれ方が違う</span></a>
 <a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境目</span></a>
 <a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションとプラグインを管理する</span></a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
 <a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
 <a class="itm toc-link on" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
 <a class="toc-link toc-sub" href="#version-model">モデルの ID と、引退</a>
 <a class="toc-link toc-sub" href="#version-prompt">プロンプトとプラグインの版</a>
-<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">変更を管理する ─ バージョン管理・開発工程・レビュー</span></a>
+<a class="toc-link toc-sub" href="#version-reach">変えた設定は、どの環境に届くか</a>
+<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
 </aside>
 <main class="doc">
@@ -87,15 +88,31 @@
   <p>モデルは、提供中 → 更新の止まった旧版（Legacy）→ 非推奨（引退の日と代わりのモデルが示される）→ 引退、と進みます。公開済みのモデルの引退は、少なくとも60日前に知らされます。<b>引退したモデルへのリクエストは失敗します</b>。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「モデル ID を固定しておけば、いつまでも同じモデルを使い続けられる」</span>
-    <span class="t o">実際は</span><span>固定しても、引退すれば呼べなくなる。非推奨の知らせを追い、乗り換えを評価で確かめる（〈<a href="12-lifecycle.html">作って終わりではない</a>〉）。</span>
+    <span class="t o">実際は</span><span>固定しても、引退すれば呼べなくなる。非推奨の知らせを追い、乗り換えを評価で確かめる（〈<a href="../05-models/07-choose.html">モデルを選ぶ・乗り換える</a>〉）。</span>
   </div>
 </div>
 
 <h3 class="sub" id="version-prompt">プロンプトとプラグインの版</h3>
 <p class="goal"><b>ゴール</b>プロンプトとプラグインを、壊さずに更新する方法を言える。</p>
 <div class="detail">
-  <p>プロンプトは、コードと同じリポジトリで管理し、変えるたびに<b>前の版と同じテストで比べ</b>ます（〈<a href="../06-prompt/03-refine.html">直しながら寄せる</a>〉）。どの版のプロンプトを、どのモデルに送ったかを記録しておくと、挙動が変わったときに原因をたどれます。Managed Agents では、モデル・system・道具の組（agent）そのものに版が付きます。</p>
+  <p>プロンプトは、コードと同じリポジトリで管理し、変えるたびに<b>前の版と同じテストで比べ</b>ます（〈<a href="../06-prompt/03-refine.html">評価で見つかった差を、プロンプトの直しで閉じる</a>〉）。どの版のプロンプトを、どのモデルに送ったかを記録しておくと、挙動が変わったときに原因をたどれます。Managed Agents では、モデル・system・道具の組（agent）そのものに版が付きます。</p>
   <p>プラグインは、<code>plugin.json</code> の <code>version</code> を上げて配ります。<b>version を書いたまま変えずに中身だけ更新しても、利用者は手元に残った古い写しを使い続けます</b>（version を書かなければ、コミットごとの SHA が版になり、コミットのたびに更新が届きます）。ほかのプラグインに頼るなら、依存（<code>dependencies</code>）として、試した版の範囲（<code>^2.0</code> など）を書きます。</p>
+</div>
+
+<h3 class="sub" id="version-reach">変えた設定は、どの環境に届くか</h3>
+<p class="goal"><b>ゴール</b>設定を1つ変えたとき、手元・CI・本番のどこに効くかを言える。</p>
+<table class="tbl">
+  <thead><tr><th>変えたもの</th><th>手元の Claude Code</th><th>CI の <code>claude -p</code></th><th>本番のアプリ</th></tr></thead>
+  <tbody>
+    <tr><td data-l="変えたもの">CLAUDE.md</td><td data-l="手元の Claude Code">取り込んだ人の、次の会話から効く</td><td data-l="CI の claude -p">効く。<code>--bare</code> を付けていれば、読まれない</td><td data-l="本番のアプリ">API のアプリには届かない。Agent SDK は、既定では読む</td></tr>
+    <tr><td data-l="変えたもの">共有の設定</td><td data-l="手元の Claude Code"><code>.claude/settings.json</code>。取り込んだ全員に効く</td><td data-l="CI の claude -p">権限の規則が効く。フックは、<code>--bare</code> なら動かない</td><td data-l="本番のアプリ">同上</td></tr>
+    <tr><td data-l="変えたもの">個人の設定</td><td data-l="手元の Claude Code"><code>~/.claude</code> や <code>settings.local.json</code>。自分だけに効く</td><td data-l="CI の claude -p">届かない</td><td data-l="本番のアプリ">届かない</td></tr>
+    <tr><td data-l="変えたもの">別名の先</td><td data-l="手元の Claude Code"><code>opus</code> などの別名で使う全員が、新しい版に替わる</td><td data-l="CI の claude -p">別名で指定していれば、同じように替わる</td><td data-l="本番のアプリ">モデル ID で呼んでいれば、変わらない</td></tr>
+  </tbody>
+</table>
+<p class="note">※ 「手元では動くのに CI では動かない」ときは、自分だけに効く設定に頼っていないかを、まず疑います。Agent SDK のアプリで手元の設定に左右されたくないなら、<code>settingSources</code> を空にして、要る決まりを自分の system に書きます。</p>
+<div class="detail">
+  <p>本番のプロンプトやモデルを替えるときは、評価を通したうえで、<b>一部の利用者から広げ、前の版にすぐ戻せる</b>ようにしておきます。評価の点数が同じでも、応答を読む下流の処理が、書きぶりの違いで崩れることがあります。</p>
 </div>
 </section>
 <!-- ▲ 本文 -->
@@ -109,7 +126,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=59e2b7ac"></script>
-<script src="../assets/search-index.js?v=0763e253"></script>
+<script src="../assets/quiz-data.js?v=43b791fc"></script>
+<script src="../assets/search-index.js?v=2e610b7e"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

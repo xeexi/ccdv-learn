@@ -51,11 +51,11 @@
 <a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">入口ごとに、指示の読まれ方が違う</span></a>
 <a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境目</span></a>
 <a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションとプラグインを管理する</span></a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
 <a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
 <a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
-<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">変更を管理する ─ バージョン管理・開発工程・レビュー</span></a>
+<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
 </aside>
 <main class="doc">
@@ -74,7 +74,7 @@
 <table class="tbl">
   <thead><tr><th>状態</th><th>種類</th><th>次の手</th></tr></thead>
   <tbody>
-    <tr><td data-l="状態"><code>400</code></td><td data-l="種類"><code>invalid_request_error</code></td><td data-l="次の手">リクエストの形の誤り。直してから送る</td></tr>
+    <tr><td data-l="状態"><code>400</code></td><td data-l="種類"><code>invalid_request_error</code></td><td data-l="次の手">リクエストの形の誤り。直してから送る。自分で決めた支出の上限に達したときも、これが返る</td></tr>
     <tr><td data-l="状態"><code>401</code></td><td data-l="種類"><code>authentication_error</code></td><td data-l="次の手">鍵が無いか、正しくない。鍵を確かめる</td></tr>
     <tr><td data-l="状態"><code>402</code></td><td data-l="種類"><code>billing_error</code></td><td data-l="次の手">請求や支払いの問題。支払いの情報を確かめる</td></tr>
     <tr><td data-l="状態"><code>403</code></td><td data-l="種類"><code>permission_error</code></td><td data-l="次の手">その鍵には許されていない。権限を確かめる</td></tr>
@@ -102,7 +102,7 @@
   </tbody>
 </table>
 <div class="detail">
-  <p><code>refusal</code> は HTTP の <code>200</code> で返るので、<b>エラーの率だけを見張っていると気づけません</b>。<code>stop_reason</code> の内訳を、別の記録として見張ります（〈<a href="../02-apps/12-lifecycle.html">作って終わりではない</a>〉）。</p>
+  <p><code>refusal</code> は HTTP の <code>200</code> で返るので、<b>エラーの率だけを見張っていると気づけません</b>。<code>stop_reason</code> の内訳を、別の記録として見張ります。</p>
 </div>
 
 <h3 class="sub" id="errors-retry">再試行の決まり</h3>
@@ -110,7 +110,7 @@
 <table class="tbl">
   <thead><tr><th>決まり</th><th>中身</th></tr></thead>
   <tbody>
-    <tr><td data-l="決まり">間を延ばす</td><td data-l="中身">間隔を少しずつ延ばして再試行する（指数バックオフ）。<code>retry-after</code> が付いていれば従う</td></tr>
+    <tr><td data-l="決まり">間を延ばす</td><td data-l="中身">間隔を少しずつ延ばして再試行する（指数バックオフ）。<code>retry-after</code> が付いていれば、その秒数を待つ。<code>x-should-retry</code> が <code>false</code> なら再試行しない</td></tr>
     <tr><td data-l="決まり">重ねない</td><td data-l="中身">SDK は既定で再試行する。その上に自前の再試行を重ねない（〈<a href="../05-models/05-sdk.html">SDK は REST を包んでいる</a>〉）</td></tr>
     <tr><td data-l="決まり">上限</td><td data-l="中身">回数に上限を置き、超えたら人に知らせる</td></tr>
     <tr><td data-l="決まり">二重にしない</td><td data-l="中身">副作用のある道具は、同じ要求が2回来ても一度しか実行しない形にしておく</td></tr>
@@ -135,7 +135,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=59e2b7ac"></script>
-<script src="../assets/search-index.js?v=0763e253"></script>
+<script src="../assets/quiz-data.js?v=43b791fc"></script>
+<script src="../assets/search-index.js?v=2e610b7e"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

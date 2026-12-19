@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2-16　変更を管理する ─ バージョン管理・開発工程・レビュー ─ Domain 2 ─ CCDV-F 学習ノート</title>
+<title>2-16　CI に組み込む ─ Domain 2 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -49,13 +49,13 @@
 <a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">入口ごとに、指示の読まれ方が違う</span></a>
 <a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境目</span></a>
 <a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションとプラグインを管理する</span></a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
 <a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
 <a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
-<a class="itm toc-link on" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">変更を管理する ─ バージョン管理・開発工程・レビュー</span></a>
-<a class="toc-link toc-sub" href="#change-sdlc">Claude を工程に組み込む</a>
-<a class="toc-link toc-sub" href="#change-review">レビューする</a>
+<a class="itm toc-link on" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
+<a class="toc-link toc-sub" href="#ci-config">CI の構成で決めること</a>
+<a class="toc-link toc-sub" href="#ci-review">Claude の変更を取り込む</a>
 <a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
 </aside>
 <main class="doc">
@@ -64,45 +64,44 @@
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="ci">
 <header class="sec-head">
-  <h2>2-16　変更を管理する ─ バージョン管理・開発工程・レビュー</h2>
+  <h2>2-16　CI に組み込む</h2>
 </header>
-<p class="goal"><b>ゴール</b>Claude が書いた変更を、バージョン管理と開発工程とレビューにどう載せるかを説明できる。</p>
+<p class="goal"><b>ゴール</b>人の見ていない CI の中で Claude を動かすときの構成を決められる。</p>
 <p class="cast" data-cast="dev,cc,dev"><span class="c-blue">開発者</span><span class="c-ar">→</span><span class="c-blue">Claude Code</span><span class="c-ar">→</span><span class="c-blue">開発者</span></p>
-<p class="lead">Claude が書いたコードも、人が書いたコードと同じ道を通します。ブランチで作り、テストで確かめ、プルリクエストでレビューを受けてから取り込む。この<b>開発工程</b>に Claude を組み込めば、速さを保ったまま、変更を追えて戻せる状態を保てます。</p>
+<p class="lead">変更を取り込む前に、テストなどを自動で走らせる仕組みを CI と呼びます。ここに Claude を組み込むと、直す・レビューする・評価を回すといった仕事を任せられます。手元との違いは、<b>途中で承認する人がいない</b>ことです。</p>
 <p class="task" data-s="config-sdlc"><span class="tn">DOMAIN 2</span><b>Configuration and SDLC Integration</b></p>
 
-<div class="figbox"><figure class="fig run">
-  <p class="fig-t">Claude の変更が取り込まれるまで</p>
-  <ol class="fig-steps">
-    <li class="s1"><span class="fig-who">分ける</span><span class="fig-do">仕事ごとにブランチを切る。並行するなら worktree で作業場所も分ける</span></li>
-    <li class="s2"><span class="fig-who">作る</span><span class="fig-do">Claude Code が編集し、テストを走らせ、コミットする</span></li>
-    <li class="s3"><span class="fig-who">確かめる</span><span class="fig-do">CI でテストを流す。Claude を CI の中で動かすこともできる</span></li>
-    <li class="s4"><span class="fig-who">レビュー</span><span class="fig-do">プルリクエストで、人と Claude がレビューする</span></li>
-    <li class="s5"><span class="fig-who">取り込む</span><span class="fig-do">人が承認して取り込む。問題があれば、コミット単位で戻せる</span></li>
-  </ol>
-  <p class="fig-f">工程は人の変更と同じで、<b>速さだけが違う</b>。</p>
-</figure></div>
-<p class="point"><b>ポイント</b>Claude が書いた変更も、人の変更と同じ工程に載せる。取り込むかどうかは、テストとレビューで決める。</p>
-
-<h3 class="sub" id="change-sdlc">Claude を工程に組み込む</h3>
-<p class="goal"><b>ゴール</b>開発工程のどこで、どう Claude を動かせるかを挙げられる。</p>
 <table class="tbl">
-  <thead><tr><th>場所</th><th>動かし方</th></tr></thead>
+  <thead><tr><th>組み込み方</th><th>動き方</th><th>向く仕事</th></tr></thead>
   <tbody>
-    <tr><td data-l="場所">GitHub</td><td data-l="動かし方">プルリクエストや issue に <code>@claude</code> と書くと、Claude Code が GitHub Actions の中で動き、調べる・直す・プルリクエストを作る</td></tr>
-    <tr><td data-l="場所">CI の中</td><td data-l="動かし方">CI の手順から、対話なしの実行（<code>claude -p</code>）で動かす。人が承認できないので、使える道具を先に決めておく（〈<a href="../03-claude-code/02-run.html">Claude Code の動かし方</a>〉）</td></tr>
-    <tr><td data-l="場所">手元</td><td data-l="動かし方">「プルリクエストを作って」と頼めば、コミットからプルリクエストまで進める</td></tr>
+    <tr><td data-l="組み込み方">呼び出し</td><td data-l="動き方">プルリクエストや issue に <code>@claude</code> と書くと、GitHub Actions の中で動く</td><td data-l="向く仕事">頼まれたときに調べ、直し、プルリクエストを作る</td></tr>
+    <tr><td data-l="組み込み方">決まった手順</td><td data-l="動き方">CI の手順から <code>claude -p</code> を動かす</td><td data-l="向く仕事">プルリクエストのたびのレビューや、毎朝の報告</td></tr>
+    <tr><td data-l="組み込み方">評価</td><td data-l="動き方">プロンプト・モデル・設定を変える変更で、評価のテストを流す</td><td data-l="向く仕事">点数が線を下回ったら、取り込みを止める（〈<a href="../04-debug/04-regress.html">直すたびに流す</a>〉）</td></tr>
   </tbody>
 </table>
+<p class="point"><b>ポイント</b>CI では、使える道具・鍵・上限を先に決めておく。Claude に任せるのは作るところまでで、取り込むかどうかはテストと人のレビューで決める。</p>
 
-<h3 class="sub" id="change-review">レビューする</h3>
-<p class="goal"><b>ゴール</b>Claude の変更をレビューするときの進め方を言える。</p>
+<h3 class="sub" id="ci-config">CI の構成で決めること</h3>
+<p class="goal"><b>ゴール</b>CI で動かすときに決める項目と、決めなかったときの失敗を挙げられる。</p>
+<table class="tbl">
+  <thead><tr><th>項目</th><th>決め方</th><th>決めないと</th></tr></thead>
+  <tbody>
+    <tr><td data-l="項目">道具</td><td data-l="決め方"><code>--allowedTools</code> で、使うものだけを許す</td><td data-l="決めないと">確認の要る操作が断られ、仕事が終わらない</td></tr>
+    <tr><td data-l="項目">鍵</td><td data-l="決め方">リポジトリの secret に置き、環境変数で渡す</td><td data-l="決めないと">設定のファイルやログから漏れる</td></tr>
+    <tr><td data-l="項目">読む設定</td><td data-l="決め方"><code>--bare</code> で、フック・Skills・MCP・CLAUDE.md を読まずに始める</td><td data-l="決めないと">機械ごとの設定の違いで、結果が変わる</td></tr>
+    <tr><td data-l="項目">上限</td><td data-l="決め方"><code>--max-turns</code>（回数）と <code>--max-budget-usd</code>（費用）</td><td data-l="決めないと">直せないまま回り続け、費用がかさむ</td></tr>
+    <tr><td data-l="項目">出力</td><td data-l="決め方"><code>--output-format json</code> と <code>--json-schema</code> で、次の手順が読める形にする</td><td data-l="決めないと">文章から合否を読み取ることになり、壊れやすい</td></tr>
+  </tbody>
+</table>
+<p class="note">※ <code>--bare</code> を付けると、リポジトリの CLAUDE.md に書いた決まりも読みません。CI でもその決まりが要るなら、要る分を依頼に書くか、<code>--bare</code> を付けずに読ませます。書き方は〈<a href="../03-claude-code/02-run.html">Claude Code の動かし方</a>〉で扱います。</p>
+
+<h3 class="sub" id="ci-review">Claude の変更を取り込む</h3>
+<p class="goal"><b>ゴール</b>Claude が書いた変更を、何で確かめて取り込むかを言える。</p>
 <div class="detail">
-  <p>レビューは、書いた本人とは別の目で行います。Claude の変更なら、人が読むのに加えて、<b>新しい文脈の Claude</b> にもレビューさせます。書いたセッションは、自分が書いたコードに引きずられるからです（書く役とレビューする役を分ける形）。</p>
-  <p>「直しました」という言葉ではなく、テストの出力や、実行したコマンドとその結果のような<b>証拠</b>を見せさせます。証拠を見るほうが、自分で確かめ直すより速く確かです。Claude Code には手元の変更を調べるコマンド（<code>/code-review</code>・<code>/security-review</code>）があり、プルリクエストに自動でレビューのコメントを付ける機能もあります。自動のレビューは指摘を付けるだけで、承認や差し戻しはしません。</p>
+  <p>Claude が書いた変更も、人の変更と同じ道を通します。ブランチで作り、テストを通し、プルリクエストでレビューを受けます。レビューは、書いたセッションではなく<b>新しい文脈の Claude</b> と人が行います。書いたセッションは、自分の書いたコードに引きずられるからです。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「Claude が『テストは通りました』と言ったら、そのまま取り込んでよい」</span>
-    <span class="t o">実際は</span><span>言葉ではなく証拠を見せさせ、CI でも確かめる。<b>取り込む判断は人が行う</b>。</span>
+    <span class="t o">実際は</span><span>言葉ではなく、テストの出力という<b>証拠</b>で確かめる。CI でも同じテストを流し、取り込む判断は人が行う。</span>
   </div>
 </div>
 </section>
@@ -117,7 +116,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=59e2b7ac"></script>
-<script src="../assets/search-index.js?v=0763e253"></script>
+<script src="../assets/quiz-data.js?v=43b791fc"></script>
+<script src="../assets/search-index.js?v=2e610b7e"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>
