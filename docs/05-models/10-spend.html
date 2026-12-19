@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>5-10　費用のいちばん大きな原因を見つけて、効く手を選ぶ ─ Domain 5 ─ CCDV-F 学習ノート</title>
+<title>5-10　主要なコスト要因を見つけて、効く手を選ぶ ─ 分野5 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="spend">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item on" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item on" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,37 +37,37 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 5</div>
+  <div class="toc-head">分野5</div>
   <nav class="toc-list"><a class="itm toc-link" href="../05-models/01-token.html"><span class="itm-n">5-1</span><span class="itm-t">次の1トークンを選び続ける</span></a>
 <a class="itm toc-link" href="../05-models/02-window.html"><span class="itm-n">5-2</span><span class="itm-t">コンテキストウィンドウ ─ 入力と出力が同じ枠を使う</span></a>
 <a class="itm toc-link" href="../05-models/03-think.html"><span class="itm-n">5-3</span><span class="itm-t">考えさせる量を選ぶ ─ thinking・effort・fast mode</span></a>
-<a class="itm toc-link" href="../05-models/04-control.html"><span class="itm-n">5-4</span><span class="itm-t">見えた動きを、仕組みで説明する</span></a>
+<a class="itm toc-link" href="../05-models/04-control.html"><span class="itm-n">5-4</span><span class="itm-t">観察された動作を、仕組みで説明する</span></a>
 <a class="itm toc-link" href="../05-models/05-sdk.html"><span class="itm-n">5-5</span><span class="itm-t">SDK は REST を包んでいる</span></a>
 <a class="itm toc-link itm-quiz" href="../05-models/06-q1.html"><span class="itm-n">5-6</span><span class="itm-t">理解度チェック ─ 生成の仕組み</span></a>
 <a class="itm toc-link" href="../05-models/07-choose.html"><span class="itm-n">5-7</span><span class="itm-t">モデルを選ぶ・乗り換える</span></a>
-<a class="itm toc-link" href="../05-models/08-cost.html"><span class="itm-n">5-8</span><span class="itm-t">トークンを数え、費用を見積もる</span></a>
-<a class="itm toc-link" href="../05-models/09-cache.html"><span class="itm-n">5-9</span><span class="itm-t">プロンプトキャッシュ ─ 同じ前半を安く使い回す</span></a>
-<a class="itm toc-link on" href="../05-models/10-spend.html"><span class="itm-n">5-10</span><span class="itm-t">費用のいちばん大きな原因を見つけて、効く手を選ぶ</span></a>
+<a class="itm toc-link" href="../05-models/08-cost.html"><span class="itm-n">5-8</span><span class="itm-t">トークンを数え、コストを見積もる</span></a>
+<a class="itm toc-link" href="../05-models/09-cache.html"><span class="itm-n">5-9</span><span class="itm-t">プロンプトキャッシュ ─ 同じ入力を安く使い回す</span></a>
+<a class="itm toc-link on" href="../05-models/10-spend.html"><span class="itm-n">5-10</span><span class="itm-t">主要なコスト要因を見つけて、効く手を選ぶ</span></a>
 <a class="toc-link toc-sub" href="#spend-estimate">効果を見積もって比べる</a>
-<a class="toc-link toc-sub" href="#spend-budget">トークンの予算を決める</a>
-<a class="itm toc-link itm-quiz" href="../05-models/11-q2.html"><span class="itm-n">5-11</span><span class="itm-t">理解度チェック ─ モデルの選択と費用</span></a></nav>
+<a class="toc-link toc-sub" href="#spend-budget">トークン予算を決める</a>
+<a class="itm toc-link itm-quiz" href="../05-models/11-q2.html"><span class="itm-n">5-11</span><span class="itm-t">理解度チェック ─ モデルの選択とコスト</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="models"><b>Domain 5</b><span>モデルの選択と最適化</span></p>
+<p class="crumb" data-domain="models"><b>分野5</b><span>モデルの選択と最適化</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../05-models/09-cache.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../05-models/11-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="spend">
 <header class="sec-head">
-  <h2>5-10　費用のいちばん大きな原因を見つけて、効く手を選ぶ</h2>
+  <h2>5-10　主要なコスト要因を見つけて、効く手を選ぶ</h2>
 </header>
-<p class="goal"><b>ゴール</b>使用量の記録から費用のいちばん大きな原因を特定し、それに効く手を選び、効果を数字で見積もれる。</p>
-<p class="lead">費用を下げる手はいくつもありますが、どれが効くかは、<b>何にいちばん払っているか</b>で決まります。先に内訳を出し、いちばん大きな塊に効く手から試します。</p>
-<p class="task" data-s="cost-optimization"><span class="tn">DOMAIN 5</span><b>Cost Diagnosis and Optimization</b></p>
+<p class="goal"><b>ゴール</b>使用量データから主要なコスト要因を特定し、それに効く手を選び、効果を数字で見積もれる。</p>
+<p class="lead">コストを下げる手はいくつもありますが、どれが効くかは、<b>何にいちばん払っているか</b>で決まります。先に内訳を出し、いちばん大きな塊に効く手から試します。</p>
+<p class="task" data-s="cost-optimization"><span class="tn">分野5</span><b>コストの診断と最適化</b> <span class="en">Cost Diagnosis and Optimization</span></p>
 
 <div class="figbox"><figure class="fig run">
-  <p class="fig-t">書類の確認を1件流したときの内訳 ─ 入力1トークンの費用を1として</p>
+  <p class="fig-t">書類の確認を1件流したときの内訳 ─ 入力1トークンのコストを1として</p>
   <div class="fig-bars s1">
-    <div class="fig-bar"><span class="b-name">指示と道具</span><span class="b-track"><span class="b-fill" style="width:46%"></span></span><span class="b-val">6,000</span></div>
+    <div class="fig-bar"><span class="b-name">指示とツール</span><span class="b-track"><span class="b-fill" style="width:46%"></span></span><span class="b-val">6,000</span></div>
     <div class="fig-bar"><span class="b-name">顧客の規程</span><span class="b-track"><span class="b-fill" style="width:38%"></span></span><span class="b-val">5,000</span></div>
     <div class="fig-bar"><span class="b-name">質問</span><span class="b-track"><span class="b-fill" style="width:1%"></span></span><span class="b-val">100</span></div>
     <div class="fig-bar"><span class="b-name">出力</span><span class="b-track"><span class="b-fill" style="width:15%"></span></span><span class="b-val">2,000</span></div>
@@ -78,41 +78,41 @@
 <table class="tbl">
   <thead><tr><th>大きな原因</th><th>見分け方</th><th>効く手</th></tr></thead>
   <tbody>
-    <tr><td data-l="大きな原因">同じ前半</td><td data-l="見分け方">入力が大きく、<code>cache_read_input_tokens</code> がほぼ 0</td><td data-l="効く手">キャッシュ。変わる頻度ごとに、段に分けて区切る（〈<a href="09-cache.html">プロンプトキャッシュ</a>〉）</td></tr>
-    <tr><td data-l="大きな原因">伸びる履歴</td><td data-l="見分け方">往復のたびに、入力が増えていく</td><td data-l="効く手">区切りを後ろへ動かしながらキャッシュし、要らない結果を刈り込む</td></tr>
+    <tr><td data-l="大きな原因">同じプレフィックス</td><td data-l="見分け方">入力が大きく、<code>cache_read_input_tokens</code> がほぼ 0</td><td data-l="効く手">キャッシュ。変わる頻度ごとに、階層型でブレークポイントを置く（〈<a href="09-cache.html">プロンプトキャッシュ</a>〉）</td></tr>
+    <tr><td data-l="大きな原因">伸びる履歴</td><td data-l="見分け方">往復のたびに、入力が増えていく</td><td data-l="効く手">ブレークポイントを後ろへ動かしながらキャッシュし、要らない結果を削減する</td></tr>
     <tr><td data-l="大きな原因">出力と思考</td><td data-l="見分け方"><code>output_tokens</code> が大きく、その多くが考えた分</td><td data-l="効く手">effort を下げる。出力の長さと形を決める</td></tr>
-    <tr><td data-l="大きな原因">件数</td><td data-l="見分け方">1件は小さいが、数が多い。すぐ要る答えではない</td><td data-l="効く手">Batch に回す（〈<a href="../02-apps/04-batch.html">まとめて安く</a>〉）</td></tr>
-    <tr><td data-l="大きな原因">回りすぎ</td><td data-l="見分け方">1つの仕事で、道具の往復が何十回も続く</td><td data-l="効く手">トークンの予算と、反復の上限を決める</td></tr>
+    <tr><td data-l="大きな原因">件数</td><td data-l="見分け方">1件は小さいが、数が多い。すぐ要る答えではない</td><td data-l="効く手">Batch に回す（〈<a href="../02-apps/04-batch.html">バッチ処理</a>〉）</td></tr>
+    <tr><td data-l="大きな原因">回りすぎ</td><td data-l="見分け方">1つの仕事で、ツールの往復が何十回も続く</td><td data-l="効く手">トークン予算と、反復の上限を決める</td></tr>
   </tbody>
 </table>
 <p class="point"><b>ポイント</b>いちばん大きな塊に効く手を選ぶ。小さな塊をどれだけ削っても、全体はほとんど変わらない。</p>
 
 <h3 class="sub" id="spend-estimate">効果を見積もって比べる</h3>
 <p class="goal"><b>ゴール</b>手を打つ前に、どれだけ下がるかを計算して比べられる。</p>
-<p>上の 13,100 に、4つの手を当ててみます。読み出しの単価は通常の 0.1 倍、Batch は半額として計算します。</p>
+<p>上の 13,100 に、4つの手を当ててみます。読み取りの単価は通常の 0.1 倍、Batch は半額として計算します。</p>
 <table class="tbl">
-  <thead><tr><th>手</th><th>1件の費用</th><th>減る割合</th><th>条件</th></tr></thead>
+  <thead><tr><th>手</th><th>1件のコスト</th><th>減る割合</th><th>条件</th></tr></thead>
   <tbody>
-    <tr><td data-l="手">キャッシュ</td><td data-l="1件の費用">6,000×0.1 ＋ 5,000×0.1 ＋ 100 ＋ 2,000 ＝ 3,200</td><td data-l="減る割合"><b>約76%</b></td><td data-l="条件">同じ前半を、寿命のうちに読み返す。モデルの振る舞いは変わらない</td></tr>
-    <tr><td data-l="手">Batch</td><td data-l="1件の費用">13,100 × 0.5 ＝ 6,550</td><td data-l="減る割合">50%</td><td data-l="条件">答えを待てる仕事だけ</td></tr>
-    <tr><td data-l="手">指示</td><td data-l="1件の費用">2割削る。13,100 − 1,200 ＝ 11,900</td><td data-l="減る割合">約9%</td><td data-l="条件">出来が落ちないかを、評価で確かめる</td></tr>
-    <tr><td data-l="手">出力</td><td data-l="1件の費用">半分にする。13,100 − 1,000 ＝ 12,100</td><td data-l="減る割合">約8%</td><td data-l="条件">短くしても足りるか</td></tr>
+    <tr><td data-l="手">キャッシュ</td><td data-l="1件のコスト">6,000×0.1 ＋ 5,000×0.1 ＋ 100 ＋ 2,000 ＝ 3,200</td><td data-l="減る割合"><b>約76%</b></td><td data-l="条件">同じプレフィックスを、寿命のうちに読み返す。モデルの動作は変わらない</td></tr>
+    <tr><td data-l="手">Batch</td><td data-l="1件のコスト">13,100 × 0.5 ＝ 6,550</td><td data-l="減る割合">50%</td><td data-l="条件">答えを待てる仕事だけ</td></tr>
+    <tr><td data-l="手">指示</td><td data-l="1件のコスト">2割削る。13,100 − 1,200 ＝ 11,900</td><td data-l="減る割合">約9%</td><td data-l="条件">出来が落ちないかを、評価で確かめる</td></tr>
+    <tr><td data-l="手">出力</td><td data-l="1件のコスト">半分にする。13,100 − 1,000 ＝ 12,100</td><td data-l="減る割合">約8%</td><td data-l="条件">短くしても足りるか</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>キャッシュの書き込みには、割増がかかります。5分のものは 1.25 倍なので、<b>1回読み返せば元が取れます</b>（1.25 ＋ 0.1 ＜ 2）。1時間のものは2倍なので、2回読み返す必要があります。一度も読まれない区切りは、割増だけが残ります。</p>
-  <p>区分を下げる手も費用は下がりますが、振る舞いが変わります。<b>振る舞いを変えない手から先に</b>試し、区分を下げるのは、評価で品質が保てると確かめてからにします。</p>
+  <p>キャッシュの書き込みには、割増がかかります。5分のものは 1.25 倍なので、<b>1回読み返せば元が取れます</b>（1.25 ＋ 0.1 ＜ 2）。1時間のものは2倍なので、2回読み返す必要があります。一度も読まれないブレークポイントは、割増だけが残ります。</p>
+  <p>ティアを下げる手もコストは下がりますが、動作が変わります。<b>動作を変えない手から先に</b>試し、ティアを下げるのは、評価で品質が保てると確かめてからにします。</p>
 </div>
-<p class="note">※ 割引と割増の倍率は標準のものです。読み出しがさらに安いモデルもあるので、実際の見積もりでは、使うモデルの料金表の値を入れます。</p>
+<p class="note">※ 割引と割増の倍率は標準のものです。読み取りがさらに安いモデルもあるので、実際の見積もりでは、使うモデルの料金表の値を入れます。</p>
 
-<h3 class="sub" id="spend-budget">トークンの予算を決める</h3>
-<p class="goal"><b>ゴール</b>回り続けるエージェントの費用を抑える上限を、効き方の違いで選べる。</p>
+<h3 class="sub" id="spend-budget">トークン予算を決める</h3>
+<p class="goal"><b>ゴール</b>回り続けるエージェントのコストを抑える上限を、効き方の違いで選べる。</p>
 <table class="tbl">
   <thead><tr><th>上限</th><th>掛かる範囲</th><th>達すると</th></tr></thead>
   <tbody>
     <tr><td data-l="上限"><code>max_tokens</code></td><td data-l="掛かる範囲">1回のリクエストの出力</td><td data-l="達すると">その場で切れる。必ず守られる</td></tr>
     <tr><td data-l="上限"><code>task_budget</code></td><td data-l="掛かる範囲">仕事が終わるまでのループ全体（ベータ）</td><td data-l="達すると">残りの量を見ながら、Claude が切り上げる。<b>目安</b>なので、超えることもある</td></tr>
-    <tr><td data-l="上限">コード</td><td data-l="掛かる範囲">反復の回数や、積み上がった費用</td><td data-l="達すると">アプリがループを止める。必ず守られる</td></tr>
+    <tr><td data-l="上限">コード</td><td data-l="掛かる範囲">反復の回数や、積み上がったコスト</td><td data-l="達すると">アプリがループを止める。必ず守られる</td></tr>
   </tbody>
 </table>
 <div class="detail">
@@ -133,7 +133,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

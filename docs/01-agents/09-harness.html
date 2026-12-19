@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1-9　自前のループとハーネス ─ Domain 1 ─ CCDV-F 学習ノート</title>
+<title>1-9　カスタムのエージェントループとハーネス ─ 分野1 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="harness">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,48 +37,48 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 1</div>
+  <div class="toc-head">分野1</div>
   <nav class="toc-list"><a class="itm toc-link" href="../01-agents/01-workflow.html"><span class="itm-n">1-1</span><span class="itm-t">ワークフローか、エージェントか</span></a>
-<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">監督役と子 ─ 仕事を分ける形</span></a>
+<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">オーケストレーターとサブエージェント ─ 仕事を分ける形</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/03-q1.html"><span class="itm-n">1-3</span><span class="itm-t">理解度チェック ─ 組み方</span></a>
 <a class="itm toc-link" href="../01-agents/04-loop.html"><span class="itm-n">1-4</span><span class="itm-t">ループの1周 ─ ツールを使い続ける</span></a>
-<a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ 記憶・窓・子</span></a>
-<a class="itm toc-link" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けている型を当てる</span></a>
+<a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ メモリ・コンテキスト・サブエージェント</span></a>
+<a class="itm toc-link" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けているパターンを当てる</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/07-q2.html"><span class="itm-n">1-7</span><span class="itm-t">理解度チェック ─ おかしな動きの診断</span></a>
 <a class="itm toc-link" href="../01-agents/08-sdk.html"><span class="itm-n">1-8</span><span class="itm-t">Agent SDK で作る</span></a>
-<a class="itm toc-link on" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">自前のループとハーネス</span></a>
+<a class="itm toc-link on" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">カスタムのエージェントループとハーネス</span></a>
 <a class="toc-link toc-sub" href="#harness-three">3つの作り方</a>
-<a class="toc-link toc-sub" href="#harness-fix">自前のループの不具合を直す</a>
-<a class="toc-link toc-sub" href="#harness-why">自前で書く理由</a>
-<a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ 自前か、Anthropic が動かすか</span></a>
+<a class="toc-link toc-sub" href="#harness-fix">カスタムループの不具合を直す</a>
+<a class="toc-link toc-sub" href="#harness-why">自分で書く理由</a>
+<a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ セルフホストか、マネージドか</span></a>
 <a class="itm toc-link" href="../01-agents/11-hooks.html"><span class="itm-n">1-11</span><span class="itm-t">決まった処理はフックで</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/12-q3.html"><span class="itm-n">1-12</span><span class="itm-t">理解度チェック ─ エージェントの作り方</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="agents"><b>Domain 1</b><span>エージェントとワークフロー</span></p>
+<p class="crumb" data-domain="agents"><b>分野1</b><span>エージェントとワークフロー</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../01-agents/08-sdk.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../01-agents/10-deploy.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="harness">
 <header class="sec-head">
-  <h2>1-9　自前のループとハーネス</h2>
+  <h2>1-9　カスタムのエージェントループとハーネス</h2>
 </header>
 <p class="goal"><b>ゴール</b>ループを自分で書くときに要る部品と、SDK を使わない理由を説明できる。</p>
-<p class="lead">Claude を呼び、Claude が頼んだ道具を実行先へ振り分けるループを、ハーネスと呼びます。自分で書けば1周ごとの動きをすべて決められますが、<b>SDK が肩代わりしていた部品を、自分で用意する</b>ことになります。</p>
-<p class="task" data-s="agent-sdk-hooks"><span class="tn">DOMAIN 1</span><b>Agent SDK Construction and Hooks</b></p>
+<p class="lead">Claude を呼び、Claude が頼んだツールを実行先へ振り分けるループを、ハーネスと呼びます。自分で書けば1周ごとの動きをすべて決められますが、<b>SDK が肩代わりしていた部品を、自分で用意する</b>ことになります。</p>
+<p class="task" data-s="agent-sdk-hooks"><span class="tn">分野1</span><b>Agent SDK による構築とフック</b> <span class="en">Agent SDK Construction and Hooks</span></p>
 
 <table class="tbl">
   <thead><tr><th>部品</th><th>役目</th></tr></thead>
   <tbody>
-    <tr><td data-l="部品">振り分け</td><td data-l="役目">道具の名前から関数を選んで実行し、結果を返す（〈<a href="../08-tools/02-dispatch.html">実行するのはアプリ</a>〉）</td></tr>
-    <tr><td data-l="部品">関門</td><td data-l="役目">取り返しのつかない操作の前に、承認を挟む（〈<a href="../08-tools/04-fail.html">失敗の返し方と、承認の挟み方</a>〉）</td></tr>
-    <tr><td data-l="部品">失敗</td><td data-l="役目">道具の失敗を、<code>is_error</code> と説明の文で返す</td></tr>
-    <tr><td data-l="部品">止める</td><td data-l="役目">反復や費用の上限を置く（〈<a href="04-loop.html">ループの1周</a>〉）</td></tr>
-    <tr><td data-l="部品">窓</td><td data-l="役目">古い結果の刈り込みや圧縮で、窓を守る（〈<a href="../06-prompt/05-prune.html">窓を守る</a>〉）</td></tr>
-    <tr><td data-l="部品">記録</td><td data-l="役目">送ったもの・返ったもの・道具の結果を残し、後から追えるようにする</td></tr>
-    <tr><td data-l="部品">実行場所</td><td data-l="役目">道具を、隔離した環境（サンドボックス）で動かす</td></tr>
+    <tr><td data-l="部品">振り分け</td><td data-l="役目">ツールの名前から関数を選んで実行し、結果を返す（〈<a href="../08-tools/02-dispatch.html">実行するのはアプリ</a>〉）</td></tr>
+    <tr><td data-l="部品">関門</td><td data-l="役目">取り返しのつかない操作の前に、承認を挟む（〈<a href="../08-tools/04-fail.html">エラーの返し方と、承認パターン</a>〉）</td></tr>
+    <tr><td data-l="部品">失敗</td><td data-l="役目">ツールの失敗を、<code>is_error</code> と説明の文で返す</td></tr>
+    <tr><td data-l="部品">止める</td><td data-l="役目">反復やコストの上限を置く（〈<a href="04-loop.html">ループの1周</a>〉）</td></tr>
+    <tr><td data-l="部品">コンテキスト</td><td data-l="役目">古い結果の削減や圧縮で、コンテキストを守る（〈<a href="../06-prompt/05-prune.html">コンテキストを守る</a>〉）</td></tr>
+    <tr><td data-l="部品">記録</td><td data-l="役目">送ったもの・返ったもの・ツールの結果を残し、後から追えるようにする</td></tr>
+    <tr><td data-l="部品">実行場所</td><td data-l="役目">ツールを、隔離した環境（サンドボックス）で動かす</td></tr>
   </tbody>
 </table>
-<p class="point"><b>ポイント</b>ハーネスは、Claude を呼ぶループと、その周りの部品の集まり。自前で書くなら、どの部品も自分の責任になる。</p>
+<p class="point"><b>ポイント</b>ハーネスは、Claude を呼ぶループと、その周りの部品の集まり。自分で書くなら、どの部品も自分の責任になる。</p>
 
 <h3 class="sub" id="harness-three">3つの作り方</h3>
 <p class="goal"><b>ゴール</b>手書きのループ・tool runner・Agent SDK を選び分けられる。</p>
@@ -86,30 +86,30 @@
   <thead><tr><th>作り方</th><th>自分で書くもの</th><th>向くとき</th></tr></thead>
   <tbody>
     <tr><td data-l="作り方">手書き</td><td data-l="自分で書くもの">ループ全体と、すべての部品</td><td data-l="向くとき">1周ごとに、承認・記録・条件つきの実行を細かく決めたい</td></tr>
-    <tr><td data-l="作り方">tool runner</td><td data-l="自分で書くもの">道具の関数。ループと失敗の包みは SDK が持ち、回数の上限も指定できる（いまはベータ）</td><td data-l="向くとき">自分の道具を、手早くループで回したい</td></tr>
-    <tr><td data-l="作り方">Agent SDK</td><td data-l="自分で書くもの">許す道具と上限の設定</td><td data-l="向くとき">Claude Code と同じ道具とループを、そのまま使いたい</td></tr>
+    <tr><td data-l="作り方">tool runner</td><td data-l="自分で書くもの">ツールの関数。ループと失敗の包みは SDK が持ち、回数の上限も指定できる（いまはベータ）</td><td data-l="向くとき">自分のツールを、手早くループで回したい</td></tr>
+    <tr><td data-l="作り方">Agent SDK</td><td data-l="自分で書くもの">許すツールと上限の設定</td><td data-l="向くとき">Claude Code と同じツールとループを、そのまま使いたい</td></tr>
   </tbody>
 </table>
 
-<h3 class="sub" id="harness-fix">自前のループの不具合を直す</h3>
-<p class="goal"><b>ゴール</b>自前のループでよくある不具合を、動きから見つけて直せる。</p>
+<h3 class="sub" id="harness-fix">カスタムループの不具合を直す</h3>
+<p class="goal"><b>ゴール</b>カスタムループでよくある不具合を、動きから見つけて直せる。</p>
 <table class="tbl">
   <thead><tr><th>動き</th><th>コードの誤り</th><th>直し方</th></tr></thead>
   <tbody>
     <tr><td data-l="動き">早く終わる</td><td data-l="コードの誤り">応答に文章があれば、完了とみなしている</td><td data-l="直し方">文章と <code>tool_use</code> は一緒に返ることがある。<code>stop_reason</code> で決める</td></tr>
-    <tr><td data-l="動き">拒まれる</td><td data-l="コードの誤り">応答から <code>tool_use</code> を落として履歴に足した。または、頼まれた道具の一部の結果しか返していない</td><td data-l="直し方">応答は丸ごと足す。すべての <code>tool_use</code> に、対応する <code>tool_result</code> を1つのメッセージで返す</td></tr>
-    <tr><td data-l="動き">抜ける</td><td data-l="コードの誤り">必ず要る処理（記録・知らせ・確かめ）を、system で Claude に頼んでいる</td><td data-l="直し方">道具を実行する関数か、その前後のコードに置く。Claude の判断に任せない</td></tr>
+    <tr><td data-l="動き">拒まれる</td><td data-l="コードの誤り">応答から <code>tool_use</code> を落として履歴に足した。または、頼まれたツールの一部の結果しか返していない</td><td data-l="直し方">応答は丸ごと足す。すべての <code>tool_use</code> に、対応する <code>tool_result</code> を1つのメッセージで返す</td></tr>
+    <tr><td data-l="動き">抜ける</td><td data-l="コードの誤り">必ず要る処理（記録・知らせ・確かめ）を、system で Claude に頼んでいる</td><td data-l="直し方">ツールを実行する関数か、その前後のコードに置く。Claude の判断に任せない</td></tr>
   </tbody>
 </table>
 
-<h3 class="sub" id="harness-why">自前で書く理由</h3>
-<p class="goal"><b>ゴール</b>SDK を使わずに自前で書く理由を挙げられる。</p>
+<h3 class="sub" id="harness-why">自分で書く理由</h3>
+<p class="goal"><b>ゴール</b>SDK を使わずに自分で書く理由を挙げられる。</p>
 <div class="detail">
-  <p>自前で書くのは、<b>用意された部品では足りないか、合わないとき</b>です。自分の実行環境と独自の道具だけを使いたい、Claude Code の道具は要らない、1周ごとの承認・記録・再試行を細かく決めたい、今あるシステムの中にループを組み込みたい、といった場合です。</p>
-  <p>そうした理由が無いなら、用意された部品を使うほうが安全です。自前のハーネスは、すべての部品を自分で保守し続けることになります。</p>
+  <p>自分で書くのは、<b>用意された部品では足りないか、合わないとき</b>です。自分の実行環境と独自のツールだけを使いたい、Claude Code のツールは要らない、1周ごとの承認・記録・再試行を細かく決めたい、今あるシステムの中にループを組み込みたい、といった場合です。</p>
+  <p>そうした理由が無いなら、用意された部品を使うほうが安全です。カスタムハーネスは、すべての部品を自分で保守し続けることになります。</p>
   <div class="myth">
-    <span class="t">誤解</span><span>「ループを自前で書けば、そのぶん速く、安くなる」</span>
-    <span class="t o">実際は</span><span>送る中身が同じなら、費用は変わらない。<b>増えるのは、自分で保守する部品</b>のほう。</span>
+    <span class="t">誤解</span><span>「ループを自分で書けば、そのぶん速く、安くなる」</span>
+    <span class="t o">実際は</span><span>送る中身が同じなら、コストは変わらない。<b>増えるのは、自分で保守する部品</b>のほう。</span>
   </div>
 </div>
 </section>
@@ -124,7 +124,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

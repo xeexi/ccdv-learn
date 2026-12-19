@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>7-4　壊す操作はフックで止める ─ Domain 7 ─ CCDV-F 学習ノート</title>
+<title>7-4　破壊的なアクションはフックで止める ─ 分野7 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="hookstop">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item on" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item on" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,28 +37,28 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 7</div>
-  <nav class="toc-list"><a class="itm toc-link" href="../07-security/01-inject.html"><span class="itm-n">7-1</span><span class="itm-t">仕込まれた指示を効かせない</span></a>
-<a class="itm toc-link" href="../07-security/02-leak.html"><span class="itm-n">7-2</span><span class="itm-t">漏らさない ─ 個人情報と、認証・認可</span></a>
-<a class="itm toc-link" href="../07-security/03-layer.html"><span class="itm-n">7-3</span><span class="itm-t">守りを重ねる ─ ガードレールと最小権限</span></a>
-<a class="itm toc-link on" href="../07-security/04-hooks.html"><span class="itm-n">7-4</span><span class="itm-t">壊す操作はフックで止める</span></a>
-<a class="toc-link toc-sub" href="#hookstop-rules">フックと権限の規則</a>
+  <div class="toc-head">分野7</div>
+  <nav class="toc-list"><a class="itm toc-link" href="../07-security/01-inject.html"><span class="itm-n">7-1</span><span class="itm-t">プロンプトインジェクション ─ 仕込まれた指示を効かせない</span></a>
+<a class="itm toc-link" href="../07-security/02-leak.html"><span class="itm-n">7-2</span><span class="itm-t">データ漏えいを防ぐ ─ 個人情報と、認証・認可</span></a>
+<a class="itm toc-link" href="../07-security/03-layer.html"><span class="itm-n">7-3</span><span class="itm-t">ガードレールの多層化と最小権限</span></a>
+<a class="itm toc-link on" href="../07-security/04-hooks.html"><span class="itm-n">7-4</span><span class="itm-t">破壊的なアクションはフックで止める</span></a>
+<a class="toc-link toc-sub" href="#hookstop-rules">フックと権限ルール</a>
 <a class="toc-link toc-sub" href="#hookstop-trust">フック自体の危うさ</a>
-<a class="itm toc-link" href="../07-security/05-secret.html"><span class="itm-n">7-5</span><span class="itm-t">鍵と秘密の置き場所</span></a>
+<a class="itm toc-link" href="../07-security/05-secret.html"><span class="itm-n">7-5</span><span class="itm-t">API キーと認証情報の取り扱い</span></a>
 <a class="itm toc-link itm-quiz" href="../07-security/06-q.html"><span class="itm-n">7-6</span><span class="itm-t">理解度チェック ─ セキュリティ</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="security"><b>Domain 7</b><span>セキュリティと安全</span></p>
+<p class="crumb" data-domain="security"><b>分野7</b><span>セキュリティと安全性</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../07-security/03-layer.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../07-security/05-secret.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="hookstop">
 <header class="sec-head">
-  <h2>7-4　壊す操作はフックで止める</h2>
+  <h2>7-4　破壊的なアクションはフックで止める</h2>
 </header>
 <p class="goal"><b>ゴール</b>取り返しのつかない操作を、フックで確実に止める形を説明できる。</p>
 <p class="cast" data-cast="claude,hook,tool"><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-blue">フック</span><span class="c-ar">→</span><span class="c-blue">ツール</span></p>
-<p class="lead">ファイルの一括削除や、履歴を書き換える push のような取り返しのつかない操作は、頼んで避けさせるのではなく、実行の手前で止めます。<code>PreToolUse</code> のフックは道具が動く前に呼ばれ、止めると決めた呼び出しを止めます（フックの基本は〈<a href="../01-agents/11-hooks.html">決まった処理はフックで</a>〉）。</p>
-<p class="task" data-s="deterministic-guardrails"><span class="tn">DOMAIN 7</span><b>Deterministic Guardrails and Least Privilege</b></p>
+<p class="lead">ファイルの一括削除や、履歴を書き換える push のような取り返しのつかない操作は、頼んで避けさせるのではなく、実行の手前で止めます。<code>PreToolUse</code> のフックはツールが動く前に呼ばれ、止めると決めた呼び出しを止めます（フックの基本は〈<a href="../01-agents/11-hooks.html">決まった処理はフックで</a>〉）。</p>
+<p class="task" data-s="deterministic-guardrails"><span class="tn">分野7</span><b>決定論的なガードレールと最小権限</b> <span class="en">Deterministic Guardrails and Least Privilege</span></p>
 
 <div class="figbox" style="padding:16px 18px">
   <p class="codelabel">.claude/settings.json ─ Bash のたびに呼ぶ</p>
@@ -75,33 +75,33 @@
 <span class="k">esac</span>
 exit <span class="v">0</span><span class="n">4</span></pre>
   <ol class="ann">
-    <li><span class="n">1</span><span><code>matcher</code> が見るのは道具の名前。中身で絞る <code>if</code> 欄は確実ではないので、止める判断はフックの中で見る。</span></li>
+    <li><span class="n">1</span><span><code>matcher</code> が見るのはツールの名前。中身で絞る <code>if</code> 欄は確実ではないので、止める判断はフックの中で見る。</span></li>
     <li><span class="n">2</span><span>実行されようとしている引数が、標準入力に JSON で届く。</span></li>
     <li><span class="n">3</span><span>2 で終えると止まり、標準エラーの文が Claude に届く。Claude はそれを読んで、別の進め方を考える。</span></li>
-    <li><span class="n">4</span><span>0 は「許可」ではなく「意見なし」。いつもの規則とモードの判定に戻る。</span></li>
+    <li><span class="n">4</span><span>0 は「許可」ではなく「意見なし」。いつものルールとモードの判定に戻る。</span></li>
   </ol>
 </div>
-<p class="point"><b>ポイント</b>止めるのは、フックの <code>exit 2</code>（または拒否の判定）。止めるフックは <code>allow</code> の規則より強く、プロンプトの頼みごとと違って、動けば確実に効く。</p>
-<p class="note">※ <code>2</code> 以外で終わる・スクリプトが無い・時間切れのときは、止めずに素通しになります。本当に止まるかを試しておきます。</p>
+<p class="point"><b>ポイント</b>止めるのは、フックの <code>exit 2</code>（または拒否の判定）。止めるフックは <code>allow</code> のルールより強く、プロンプトの頼みごとと違って、動けば確実に効く。</p>
+<p class="note">※ <code>2</code> 以外で終わる・スクリプトが無い・タイムアウトのときは、止めずに素通しになります。本当に止まるかを試しておきます。</p>
 
-<h3 class="sub" id="hookstop-rules">フックと権限の規則</h3>
-<p class="goal"><b>ゴール</b>フックの判定と権限の規則が重なったとき、どちらが効くかを言える。</p>
+<h3 class="sub" id="hookstop-rules">フックと権限ルール</h3>
+<p class="goal"><b>ゴール</b>フックの判定と権限ルールが重なったとき、どちらが効くかを言える。</p>
 <table class="tbl">
-  <thead><tr><th>フック</th><th>規則</th><th>結果</th></tr></thead>
+  <thead><tr><th>フック</th><th>ルール</th><th>結果</th></tr></thead>
   <tbody>
-    <tr><td data-l="フック"><code>deny</code></td><td data-l="規則"><code>allow</code></td><td data-l="結果">止まる。止めるフックが、<code>allow</code> の規則に勝つ</td></tr>
-    <tr><td data-l="フック"><code>allow</code></td><td data-l="規則"><code>deny</code></td><td data-l="結果">止まる。<code>deny</code> の規則は、フックが許しても外れない</td></tr>
-    <tr><td data-l="フック">意見なし</td><td data-l="規則">─</td><td data-l="結果">いつもの規則とモードで決まる</td></tr>
+    <tr><td data-l="フック"><code>deny</code></td><td data-l="ルール"><code>allow</code></td><td data-l="結果">止まる。止めるフックが、<code>allow</code> のルールに勝つ</td></tr>
+    <tr><td data-l="フック"><code>allow</code></td><td data-l="ルール"><code>deny</code></td><td data-l="結果">止まる。<code>deny</code> のルールは、フックが許しても外れない</td></tr>
+    <tr><td data-l="フック">意見なし</td><td data-l="ルール">─</td><td data-l="結果">いつものルールとモードで決まる</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>コマンドの文字列の照合は、書き方を変えるとすり抜けられることがあります。フックは、<code>deny</code> の規則やサンドボックスと重ねて使います（〈<a href="03-layer.html">守りを重ねる</a>〉）。</p>
+  <p>コマンドの文字列の照合は、書き方を変えるとすり抜けられることがあります。フックは、<code>deny</code> のルールやサンドボックスと重ねて使います（〈<a href="03-layer.html">ガードレールの多層化と最小権限</a>〉）。</p>
 </div>
 
 <h3 class="sub" id="hookstop-trust">フック自体の危うさ</h3>
 <p class="goal"><b>ゴール</b>フックを動かすときに気をつけることを言える。</p>
 <div class="detail">
-  <p>フックは、<b>自分の権限で任意のコマンドを動かします</b>。見知らぬリポジトリの <code>.claude/settings.json</code> に書かれたフックは、対話なしの実行（<code>-p</code>）や Agent SDK では、信頼の確認なしに動きます。CI ではフックや CLAUDE.md などを読まない実行（<code>--bare</code>）を使うか、リポジトリの設定を確かめてから動かします（〈<a href="../03-claude-code/02-run.html">Claude Code の動かし方</a>〉）。</p>
+  <p>フックは、<b>自分の権限で任意のコマンドを動かします</b>。見知らぬリポジトリの <code>.claude/settings.json</code> に書かれたフックは、ヘッドレスモード（<code>-p</code>）や Agent SDK では、信頼の確認なしに動きます。CI ではフックや CLAUDE.md などを読まない実行（<code>--bare</code>）を使うか、リポジトリの設定を確かめてから動かします（〈<a href="../03-claude-code/02-run.html">Claude Code の動かし方</a>〉）。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「フックは Claude が判断して呼ぶので、Claude が言いくるめられると止まらない」</span>
     <span class="t o">実際は</span><span>フックを呼ぶのは Claude Code（アプリ）。<b>Claude がどう判断しても</b>、止めると決めた呼び出しは止まる。</span>
@@ -119,7 +119,7 @@ exit <span class="v">0</span><span class="n">4</span></pre>
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

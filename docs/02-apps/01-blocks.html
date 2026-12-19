@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2-1　メッセージと content ブロック ─ Domain 2 ─ CCDV-F 学習ノート</title>
+<title>2-1　メッセージと content ブロック ─ 分野2 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="blocks">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item on" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item on" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,29 +37,29 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 2</div>
+  <div class="toc-head">分野2</div>
   <nav class="toc-list"><a class="itm toc-link on" href="../02-apps/01-blocks.html"><span class="itm-n">2-1</span><span class="itm-t">メッセージと content ブロック</span></a>
-<a class="toc-link toc-sub" href="#blocks-vision">画像を読ませる</a>
-<a class="toc-link toc-sub" href="#blocks-thinking">thinking のブロックと、道具</a>
+<a class="toc-link toc-sub" href="#blocks-vision">ビジョン ─ 画像を読ませる</a>
+<a class="toc-link toc-sub" href="#blocks-thinking">thinking のブロックと、ツール</a>
 <a class="itm toc-link" href="../02-apps/02-data.html"><span class="itm-n">2-2</span><span class="itm-t">データの渡し方と、呼び出し口</span></a>
-<a class="itm toc-link" href="../02-apps/03-stream.html"><span class="itm-n">2-3</span><span class="itm-t">逐次で受け取る ─ streaming</span></a>
-<a class="itm toc-link" href="../02-apps/04-batch.html"><span class="itm-n">2-4</span><span class="itm-t">まとめて安く ─ Batch API</span></a>
+<a class="itm toc-link" href="../02-apps/03-stream.html"><span class="itm-n">2-3</span><span class="itm-t">ストリーミングで受け取る</span></a>
+<a class="itm toc-link" href="../02-apps/04-batch.html"><span class="itm-n">2-4</span><span class="itm-t">バッチ処理 ─ Batch API でまとめて安く</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/05-q1.html"><span class="itm-n">2-5</span><span class="itm-t">理解度チェック ─ API の仕組み</span></a>
 <a class="itm toc-link" href="../02-apps/06-errors.html"><span class="itm-n">2-6</span><span class="itm-t">エラーの種類と、立て直し方</span></a>
-<a class="itm toc-link" href="../02-apps/07-repair.html"><span class="itm-n">2-7</span><span class="itm-t">壊れた組み込みを直す</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/08-q2.html"><span class="itm-n">2-8</span><span class="itm-t">理解度チェック ─ 壊れた組み込み</span></a>
-<a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">入口ごとに、指示の読まれ方が違う</span></a>
-<a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境目</span></a>
-<a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
-<a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
-<a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
-<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
+<a class="itm toc-link" href="../02-apps/07-repair.html"><span class="itm-n">2-7</span><span class="itm-t">壊れた統合コードを直す</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/08-q2.html"><span class="itm-n">2-8</span><span class="itm-t">理解度チェック ─ 壊れた統合コード</span></a>
+<a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">サーフェスごとに、指示の読まれ方が違う</span></a>
+<a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境界</span></a>
+<a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力のスキーマを設計する</span></a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションをどこで区切り、何を残すか</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリケーション境界</span></a>
+<a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">設定を管理する ─ CLAUDE.md と settings.json</span></a>
+<a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">バージョンを固定する ─ モデル・プロンプト・プラグイン</span></a>
+<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI と統合する</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 設定と CI</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="apps"><b>Domain 2</b><span>アプリケーション開発と連携</span></p>
+<p class="crumb" data-domain="apps"><b>分野2</b><span>アプリケーションと統合</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../01-agents/12-q3.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../02-apps/02-data.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="blocks">
@@ -69,10 +69,10 @@
 <p class="goal"><b>ゴール</b>1回の往復で送るもの・返るものを、ブロックの種類で説明できる。</p>
 <p class="cast" data-cast="app,claude,app"><span class="c-blue">アプリ</span><span class="c-ar">→</span><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-blue">アプリ</span></p>
 <p class="lead">API とのやり取りは、<code>role</code> と <code>content</code> を持つメッセージの列です。<code>content</code> の中身は種類（<code>type</code>）の付いたブロックの配列で、文章も画像も、<code>tool_use</code> も <code>tool_result</code> も、同じ配列に並びます。</p>
-<p class="task" data-s="messages-api"><span class="tn">DOMAIN 2</span><b>Messages API Mechanics</b></p>
+<p class="task" data-s="messages-api"><span class="tn">分野2</span><b>Messages API の仕組み</b> <span class="en">Messages API Mechanics</span></p>
 
 <div class="figbox" style="padding:16px 18px">
-  <p class="codelabel">道具を1回使う往復の、messages の中身</p>
+  <p class="codelabel">ツールを1回使う往復の、messages の中身</p>
   <pre class="code"><span class="k">"messages"</span>: [
   { <span class="k">"role"</span>: <span class="s">"user"</span>, <span class="k">"content"</span>: [
     { <span class="k">"type"</span>: <span class="s">"image"</span>, <span class="k">"source"</span>: {…} },<span class="n">1</span>
@@ -98,16 +98,16 @@
   <tbody>
     <tr><td data-l="ブロック"><code>text</code></td><td data-l="書く側">アプリ・Claude</td><td data-l="中身">文章</td></tr>
     <tr><td data-l="ブロック"><code>image</code></td><td data-l="書く側">アプリ</td><td data-l="中身">画像（渡し方は〈<a href="02-data.html">データの渡し方と、呼び出し口</a>〉）</td></tr>
-    <tr><td data-l="ブロック"><code>document</code></td><td data-l="書く側">アプリ</td><td data-l="中身">PDF や文書。出典を示させることもできる</td></tr>
+    <tr><td data-l="ブロック"><code>document</code></td><td data-l="書く側">アプリ</td><td data-l="中身">PDF やテキストのドキュメント。出典を示させることもできる</td></tr>
     <tr><td data-l="ブロック"><code>tool_use</code></td><td data-l="書く側">Claude</td><td data-l="中身"><code>name</code>・<code>input</code>・<code>id</code></td></tr>
-    <tr><td data-l="ブロック"><code>tool_result</code></td><td data-l="書く側">アプリ</td><td data-l="中身">道具の結果。対応する id を付ける</td></tr>
+    <tr><td data-l="ブロック"><code>tool_result</code></td><td data-l="書く側">アプリ</td><td data-l="中身">ツールの結果。対応する id を付ける</td></tr>
     <tr><td data-l="ブロック"><code>thinking</code></td><td data-l="書く側">Claude</td><td data-l="中身">考えた内容（〈<a href="../05-models/03-think.html">考えさせる量を選ぶ</a>〉）</td></tr>
   </tbody>
 </table>
-<p class="note">※ ほかにも、サーバ側の道具の呼び出しと結果、検索の結果（<code>search_result</code>）などのブロックがあります。対応するモデルでは、会話の途中に <code>role</code> が <code>system</code> のメッセージも置けます（〈<a href="../06-prompt/01-place.html">指示は system に、材料は user に</a>〉）。</p>
+<p class="note">※ ほかにも、サーバーツールの呼び出しと結果、検索の結果（<code>search_result</code>）などのブロックがあります。対応するモデルでは、会話の途中に <code>role</code> が <code>system</code> のメッセージも置けます（〈<a href="../06-prompt/01-place.html">指示は system に、材料は user に</a>〉）。</p>
 <p class="point"><b>ポイント</b>送るものも返るものも、<code>type</code> の付いたブロックの列。返ってきた <code>content</code> は、手を加えずにそのまま履歴に戻す。</p>
 
-<h3 class="sub" id="blocks-vision">画像を読ませる</h3>
+<h3 class="sub" id="blocks-vision">ビジョン ─ 画像を読ませる</h3>
 <p class="goal"><b>ゴール</b>画像を渡すときの形と、苦手なことを言える。</p>
 <div class="detail">
   <p>画像は <code>image</code> ブロックで渡します。形式は JPEG・PNG・GIF・WebP で、動く GIF は最初の1枚だけが使われます。画像も大きさに応じてトークンを使い、上限より大きい画像は縮めてから読まれます。<b>細かい文字を読ませたいなら、送る前に切り抜くか、縮め方を自分で決めます</b>。</p>
@@ -123,13 +123,13 @@
   </table>
 </div>
 
-<h3 class="sub" id="blocks-thinking"><code>thinking</code> のブロックと、道具</h3>
-<p class="goal"><b>ゴール</b><code>thinking</code> のブロックを、道具の往復でどう扱うかを言える。</p>
+<h3 class="sub" id="blocks-thinking"><code>thinking</code> のブロックと、ツール</h3>
+<p class="goal"><b>ゴール</b><code>thinking</code> のブロックを、ツールの往復でどう扱うかを言える。</p>
 <div class="detail">
-  <p>考えさせる設定のとき、応答には <code>thinking</code> ブロックが入ります。道具を使う往復を続けるときは、<b>このブロックも含めて、返ってきた <code>content</code> をそのまま履歴に戻します</b>。中身を書き換えたり一部だけを消したりすると、リクエストが拒まれることがあります。新しいモデルでは、ブロックそのものに手を加えなくても、<b>それより前の履歴</b>（<code>system</code>・ツールの定義・前のメッセージ）を書き換えるとブロックが無効になり、拒まれることがあります。履歴は後ろに足すだけにします。画面に表示するのは構いません。</p>
+  <p>考えさせる設定のとき、応答には <code>thinking</code> ブロックが入ります。ツールを使う往復を続けるときは、<b>このブロックも含めて、返ってきた <code>content</code> をそのまま履歴に戻します</b>。中身を書き換えたり一部だけを消したりすると、リクエストが拒まれることがあります。新しいモデルでは、ブロックそのものに手を加えなくても、<b>それより前の履歴</b>（<code>system</code>・ツール定義・前のメッセージ）を書き換えるとブロックが無効になり、拒まれることがあります。履歴は後ろに足すだけにします。画面に表示するのは構いません。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「履歴を軽くするため、<code>thinking</code> のブロックは消して送り直せばよい」</span>
-    <span class="t o">実際は</span><span>道具の往復の途中では、<b>手を加えずに戻す</b>のが決まり。古い部分を減らしたいなら、刈り込みの機能を使う（〈<a href="../06-prompt/05-prune.html">窓を守る</a>〉）。</span>
+    <span class="t o">実際は</span><span>ツールの往復の途中では、<b>手を加えずに戻す</b>のが決まり。古い部分を減らしたいなら、削減の機能を使う（〈<a href="../06-prompt/05-prune.html">コンテキストを守る</a>〉）。</span>
   </div>
 </div>
 </section>
@@ -144,7 +144,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

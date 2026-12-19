@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2-9　入口ごとに、指示の読まれ方が違う ─ Domain 2 ─ CCDV-F 学習ノート</title>
+<title>2-9　サーフェスごとに、指示の読まれ方が違う ─ 分野2 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="surface">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item on" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item on" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,59 +37,59 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 2</div>
+  <div class="toc-head">分野2</div>
   <nav class="toc-list"><a class="itm toc-link" href="../02-apps/01-blocks.html"><span class="itm-n">2-1</span><span class="itm-t">メッセージと content ブロック</span></a>
 <a class="itm toc-link" href="../02-apps/02-data.html"><span class="itm-n">2-2</span><span class="itm-t">データの渡し方と、呼び出し口</span></a>
-<a class="itm toc-link" href="../02-apps/03-stream.html"><span class="itm-n">2-3</span><span class="itm-t">逐次で受け取る ─ streaming</span></a>
-<a class="itm toc-link" href="../02-apps/04-batch.html"><span class="itm-n">2-4</span><span class="itm-t">まとめて安く ─ Batch API</span></a>
+<a class="itm toc-link" href="../02-apps/03-stream.html"><span class="itm-n">2-3</span><span class="itm-t">ストリーミングで受け取る</span></a>
+<a class="itm toc-link" href="../02-apps/04-batch.html"><span class="itm-n">2-4</span><span class="itm-t">バッチ処理 ─ Batch API でまとめて安く</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/05-q1.html"><span class="itm-n">2-5</span><span class="itm-t">理解度チェック ─ API の仕組み</span></a>
 <a class="itm toc-link" href="../02-apps/06-errors.html"><span class="itm-n">2-6</span><span class="itm-t">エラーの種類と、立て直し方</span></a>
-<a class="itm toc-link" href="../02-apps/07-repair.html"><span class="itm-n">2-7</span><span class="itm-t">壊れた組み込みを直す</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/08-q2.html"><span class="itm-n">2-8</span><span class="itm-t">理解度チェック ─ 壊れた組み込み</span></a>
-<a class="itm toc-link on" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">入口ごとに、指示の読まれ方が違う</span></a>
+<a class="itm toc-link" href="../02-apps/07-repair.html"><span class="itm-n">2-7</span><span class="itm-t">壊れた統合コードを直す</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/08-q2.html"><span class="itm-n">2-8</span><span class="itm-t">理解度チェック ─ 壊れた統合コード</span></a>
+<a class="itm toc-link on" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">サーフェスごとに、指示の読まれ方が違う</span></a>
 <a class="toc-link toc-sub" href="#surface-cc">Claude Code と Agent SDK</a>
-<a class="toc-link toc-sub" href="#surface-move">入口を移すとき</a>
-<a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境目</span></a>
-<a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
-<a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
-<a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
-<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
+<a class="toc-link toc-sub" href="#surface-move">サーフェスを移すとき</a>
+<a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境界</span></a>
+<a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力のスキーマを設計する</span></a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションをどこで区切り、何を残すか</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリケーション境界</span></a>
+<a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">設定を管理する ─ CLAUDE.md と settings.json</span></a>
+<a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">バージョンを固定する ─ モデル・プロンプト・プラグイン</span></a>
+<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI と統合する</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 設定と CI</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="apps"><b>Domain 2</b><span>アプリケーション開発と連携</span></p>
+<p class="crumb" data-domain="apps"><b>分野2</b><span>アプリケーションと統合</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../02-apps/08-q2.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../02-apps/10-boundary.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="surface">
 <header class="sec-head">
-  <h2>2-9　入口ごとに、指示の読まれ方が違う</h2>
+  <h2>2-9　サーフェスごとに、指示の読まれ方が違う</h2>
 </header>
-<p class="goal"><b>ゴール</b>Claude Code・Desktop・claude.ai・API・SDK で、指示がどこから入るかを言える。</p>
-<p class="lead">同じ Claude でも、どの入口から使うかで、<b>こちらの指示の前に何が入っているか</b>が違います。この違いを知らないと、ある場所で効いた指示が、別の場所で効かない理由が分かりません。</p>
-<p class="task" data-s="app-boundary"><span class="tn">DOMAIN 2</span><b>Application Boundary and Surface Behavior</b></p>
+<p class="goal"><b>ゴール</b>Claude Code・デスクトップ・claude.ai・API・SDK で、指示がどこから入るかを言える。</p>
+<p class="lead">同じ Claude でも、どのサーフェスから使うかで、<b>こちらの指示の前に何が入っているか</b>が違います。この違いを知らないと、ある場所で効いた指示が、別の場所で効かない理由が分かりません。</p>
+<p class="task" data-s="app-boundary"><span class="tn">分野2</span><b>アプリケーション境界とサーフェスごとの動作</b> <span class="en">Application Boundary and Surface Behavior</span></p>
 
 <table class="tbl">
-  <thead><tr><th>入口</th><th>前から入っている指示</th><th>こちらの指示の入り方</th></tr></thead>
+  <thead><tr><th>サーフェス</th><th>前から入っている指示</th><th>こちらの指示の入り方</th></tr></thead>
   <tbody>
-    <tr><td data-l="入口">API</td><td data-l="前から入っている指示">無い（Client SDK で呼んでも同じ）。道具を渡したときだけ、道具を使うための指示が足される</td><td data-l="こちらの指示の入り方">アプリが system と messages を毎回書く。会話の履歴もアプリが送る</td></tr>
-    <tr><td data-l="入口">claude.ai</td><td data-l="前から入っている指示">Web と Desktop のアプリの会話。Anthropic が用意した system プロンプトがある（Desktop の中の Claude Code のセッションは、Claude Code の扱い）</td><td data-l="こちらの指示の入り方">アカウント全体の指示・プロジェクトの指示（そのプロジェクトの会話だけに効く）・Skills（口調や書式もこれで変える）。記憶もプロジェクトごと</td></tr>
-    <tr><td data-l="入口">Claude Code</td><td data-l="前から入っている指示">Claude Code 自身の system プロンプト（利用者には見えない）</td><td data-l="こちらの指示の入り方">CLAUDE.md が、system の後に <b>user のメッセージとして</b>入る。<code>tool_result</code> は会話に積まれる</td></tr>
-    <tr><td data-l="入口">Agent SDK</td><td data-l="前から入っている指示">最小限の system プロンプト（道具の使い方だけ）</td><td data-l="こちらの指示の入り方">自分の system を書くか、Claude Code のものを指定して追記する。既定では CLI と同じく CLAUDE.md と設定ファイルを読み、読まないようにも選べる</td></tr>
+    <tr><td data-l="サーフェス">API</td><td data-l="前から入っている指示">無い（Client SDK で呼んでも同じ）。ツールを渡したときだけ、ツールを使うための指示が足される</td><td data-l="こちらの指示の入り方">アプリが system と messages を毎回書く。会話の履歴もアプリが送る</td></tr>
+    <tr><td data-l="サーフェス">claude.ai</td><td data-l="前から入っている指示">ウェブとデスクトップのアプリの会話。Anthropic が用意した system プロンプトがある（デスクトップの中の Claude Code のセッションは、Claude Code の扱い）</td><td data-l="こちらの指示の入り方">アカウント全体の指示・プロジェクトの指示（そのプロジェクトの会話だけに効く）・Skills（口調や書式もこれで変える）。メモリもプロジェクトごと</td></tr>
+    <tr><td data-l="サーフェス">Claude Code</td><td data-l="前から入っている指示">Claude Code 自身の system プロンプト（ユーザーには見えない）</td><td data-l="こちらの指示の入り方">CLAUDE.md が、system の後に <b>user のメッセージとして</b>入る。<code>tool_result</code> は会話に積まれる</td></tr>
+    <tr><td data-l="サーフェス">Agent SDK</td><td data-l="前から入っている指示">最小限の system プロンプト（ツールの使い方だけ）</td><td data-l="こちらの指示の入り方">自分の system を書くか、Claude Code のものを指定して追記する。既定では CLI と同じく CLAUDE.md と設定ファイルを読み、読まないようにも選べる</td></tr>
   </tbody>
 </table>
-<p class="point"><b>ポイント</b>API は自分が書いたものだけで始まる。claude.ai や Claude Code は、前から入っている指示の上に、こちらの指示が載る。入口を移すときは、足りない前提を自分で書き足す。</p>
+<p class="point"><b>ポイント</b>API は自分が書いたものだけで始まる。claude.ai や Claude Code は、前から入っている指示の上に、こちらの指示が載る。サーフェスを移すときは、足りない前提を自分で書き足す。</p>
 
 <h3 class="sub" id="surface-cc">Claude Code と Agent SDK</h3>
 <p class="goal"><b>ゴール</b>Claude Code と Agent SDK で、既定の指示と読み込む設定がどう違うかを言える。</p>
 <div class="detail">
   <p>Claude Code は、自分の system プロンプトの後に、CLAUDE.md を user のメッセージとして入れます。Claude は読んで従おうとしますが、<b>曖昧な指示や、互いに矛盾する指示は守られるとは限りません</b>。必ず守らせたいことは、フックや権限の設定に置きます（〈<a href="../01-agents/11-hooks.html">決まった処理はフックで</a>〉）。</p>
-  <p>Agent SDK は、既定では道具の使い方だけを書いた最小限の system プロンプトで動き、Claude Code の安全の指示や作業環境の説明は入りません。Claude Code と同じ振る舞いが欲しいなら、Claude Code の system プロンプトを指定し、足したい決まりはその後ろに追記します。</p>
+  <p>Agent SDK は、既定ではツールの使い方だけを書いた最小限の system プロンプトで動き、Claude Code の安全の指示や作業環境の説明は入りません。Claude Code と同じ動作が欲しいなら、Claude Code の system プロンプトを指定し、足したい決まりはその後ろに追記します。</p>
 </div>
 
-<h3 class="sub" id="surface-move">入口を移すとき</h3>
-<p class="goal"><b>ゴール</b>ある入口で効いたプロンプトを、別の入口に移すときの注意を言える。</p>
+<h3 class="sub" id="surface-move">サーフェスを移すとき</h3>
+<p class="goal"><b>ゴール</b>あるサーフェスで効いたプロンプトを、別のサーフェスに移すときの注意を言える。</p>
 <div class="detail">
   <p>claude.ai で試したプロンプトを API のアプリに移すと、Anthropic の system プロンプトの支えが無くなります。役割・口調・前提を自分の system に書き足し、同じテストで確かめてから出します。逆に、claude.ai のプロジェクトの指示は、そのプロジェクトの外の会話には効きません。</p>
   <div class="myth">
@@ -109,7 +109,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

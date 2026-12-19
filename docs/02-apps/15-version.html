@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2-15　版を固定する ─ モデル・プロンプト・プラグイン ─ Domain 2 ─ CCDV-F 学習ノート</title>
+<title>2-15　バージョンを固定する ─ モデル・プロンプト・プラグイン ─ 分野2 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="version">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item on" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item on" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,66 +37,66 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 2</div>
+  <div class="toc-head">分野2</div>
   <nav class="toc-list"><a class="itm toc-link" href="../02-apps/01-blocks.html"><span class="itm-n">2-1</span><span class="itm-t">メッセージと content ブロック</span></a>
 <a class="itm toc-link" href="../02-apps/02-data.html"><span class="itm-n">2-2</span><span class="itm-t">データの渡し方と、呼び出し口</span></a>
-<a class="itm toc-link" href="../02-apps/03-stream.html"><span class="itm-n">2-3</span><span class="itm-t">逐次で受け取る ─ streaming</span></a>
-<a class="itm toc-link" href="../02-apps/04-batch.html"><span class="itm-n">2-4</span><span class="itm-t">まとめて安く ─ Batch API</span></a>
+<a class="itm toc-link" href="../02-apps/03-stream.html"><span class="itm-n">2-3</span><span class="itm-t">ストリーミングで受け取る</span></a>
+<a class="itm toc-link" href="../02-apps/04-batch.html"><span class="itm-n">2-4</span><span class="itm-t">バッチ処理 ─ Batch API でまとめて安く</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/05-q1.html"><span class="itm-n">2-5</span><span class="itm-t">理解度チェック ─ API の仕組み</span></a>
 <a class="itm toc-link" href="../02-apps/06-errors.html"><span class="itm-n">2-6</span><span class="itm-t">エラーの種類と、立て直し方</span></a>
-<a class="itm toc-link" href="../02-apps/07-repair.html"><span class="itm-n">2-7</span><span class="itm-t">壊れた組み込みを直す</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/08-q2.html"><span class="itm-n">2-8</span><span class="itm-t">理解度チェック ─ 壊れた組み込み</span></a>
-<a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">入口ごとに、指示の読まれ方が違う</span></a>
-<a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境目</span></a>
-<a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
-<a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
-<a class="itm toc-link on" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
-<a class="toc-link toc-sub" href="#version-model">モデルの ID と、引退</a>
-<a class="toc-link toc-sub" href="#version-prompt">プロンプトとプラグインの版</a>
+<a class="itm toc-link" href="../02-apps/07-repair.html"><span class="itm-n">2-7</span><span class="itm-t">壊れた統合コードを直す</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/08-q2.html"><span class="itm-n">2-8</span><span class="itm-t">理解度チェック ─ 壊れた統合コード</span></a>
+<a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">サーフェスごとに、指示の読まれ方が違う</span></a>
+<a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境界</span></a>
+<a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力のスキーマを設計する</span></a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションをどこで区切り、何を残すか</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリケーション境界</span></a>
+<a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">設定を管理する ─ CLAUDE.md と settings.json</span></a>
+<a class="itm toc-link on" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">バージョンを固定する ─ モデル・プロンプト・プラグイン</span></a>
+<a class="toc-link toc-sub" href="#version-model">モデルの ID と、廃止</a>
+<a class="toc-link toc-sub" href="#version-prompt">プロンプトとプラグインのバージョン</a>
 <a class="toc-link toc-sub" href="#version-reach">変えた設定は、どの環境に届くか</a>
-<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
+<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI と統合する</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 設定と CI</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="apps"><b>Domain 2</b><span>アプリケーション開発と連携</span></p>
+<p class="crumb" data-domain="apps"><b>分野2</b><span>アプリケーションと統合</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../02-apps/14-config.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../02-apps/16-ci.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="version">
 <header class="sec-head">
-  <h2>2-15　版を固定する ─ モデル・プロンプト・プラグイン</h2>
+  <h2>2-15　バージョンを固定する ─ モデル・プロンプト・プラグイン</h2>
 </header>
-<p class="goal"><b>ゴール</b>変更で壊れないように、モデル・プロンプト・プラグインの版を扱える。</p>
-<p class="lead">Claude のアプリは、モデル・プロンプト・プラグインのどれが変わっても、挙動が変わります。変わる部品の版を固定し、変えるときは評価で確かめてから替えます。</p>
-<p class="task" data-s="config-sdlc"><span class="tn">DOMAIN 2</span><b>Configuration and SDLC Integration</b></p>
+<p class="goal"><b>ゴール</b>変更で壊れないように、モデル・プロンプト・プラグインのバージョンを扱える。</p>
+<p class="lead">Claude のアプリは、モデル・プロンプト・プラグインのどれが変わっても、動作が変わります。変わる部品のバージョンを固定し、変えるときは評価で確かめてから替えます。</p>
+<p class="task" data-s="config-sdlc"><span class="tn">分野2</span><b>設定と SDLC への統合</b> <span class="en">Configuration and SDLC Integration</span></p>
 
 <table class="tbl">
   <thead><tr><th>部品</th><th>固定のしかた</th><th>変えるとき</th></tr></thead>
   <tbody>
     <tr><td data-l="部品">モデル</td><td data-l="固定のしかた">モデル ID を指定する。ID ごとに、中のモデルは固定されている</td><td data-l="変えるとき">新しい ID を評価で確かめてから切り替える</td></tr>
-    <tr><td data-l="部品">プロンプト</td><td data-l="固定のしかた">コードと同じリポジトリで、版として管理する</td><td data-l="変えるとき">前の版と同じテストで比べてから替える</td></tr>
-    <tr><td data-l="部品">プラグイン</td><td data-l="固定のしかた"><code>plugin.json</code> の <code>version</code>。取り込む元は git の ref や sha で固定できる</td><td data-l="変えるとき"><code>version</code> を上げて配る</td></tr>
+    <tr><td data-l="部品">プロンプト</td><td data-l="固定のしかた">コードと同じリポジトリで、バージョンとして管理する</td><td data-l="変えるとき">前のバージョンと同じテストで比べてから替える</td></tr>
+    <tr><td data-l="部品">プラグイン</td><td data-l="固定のしかた"><code>plugin.json</code> の <code>version</code>。取り込む元は git の ref や sha で固定できる</td><td data-l="変えるとき"><code>version</code> を上げて配布する</td></tr>
   </tbody>
 </table>
-<p class="point"><b>ポイント</b>変わる部品は版を固定し、替えるときは前の版と同じテストで比べる。固定しないと、何が挙動を変えたのかをたどれない。</p>
+<p class="point"><b>ポイント</b>変わる部品はバージョンを固定し、替えるときは前のバージョンと同じテストで比べる。固定しないと、何が動作を変えたのかをたどれない。</p>
 
-<h3 class="sub" id="version-model">モデルの ID と、引退</h3>
-<p class="goal"><b>ゴール</b>モデル ID と別名の違いと、引退への備えを言える。</p>
+<h3 class="sub" id="version-model">モデルの ID と、廃止</h3>
+<p class="goal"><b>ゴール</b>モデル ID とエイリアスの違いと、廃止への備えを言える。</p>
 <div class="detail">
-  <p>Claude のモデル ID は、それぞれ固定された版を指します。同じ ID なら、中のモデル（重み）は変わりません。ただし周りの提供の仕組みの更新で、挙動がわずかに変わることはあります。古い世代には、最新の日付つきの版を指す短い別名もあります。Claude Code の <code>opus</code> や <code>sonnet</code> のような別名は、時とともに指す先が変わるので、固定したいなら ID を書くか、対応する環境変数で指定します。</p>
-  <p>モデルは、提供中 → 更新の止まった旧版（Legacy）→ 非推奨（引退の日と代わりのモデルが示される）→ 引退、と進みます。公開済みのモデルの引退は、少なくとも60日前に知らされます。<b>引退したモデルへのリクエストは失敗します</b>。</p>
+  <p>Claude のモデル ID は、それぞれ固定されたバージョンを指します。同じ ID なら、中のモデル（重み）は変わりません。ただし周りの提供の仕組みの更新で、動作がわずかに変わることはあります。古い世代には、最新の日付つきのバージョンを指す短いエイリアスもあります。Claude Code の <code>opus</code> や <code>sonnet</code> のようなエイリアスは、時とともに指す先が変わるので、固定したいなら ID を書くか、対応する環境変数で指定します。</p>
+  <p>モデルは、提供中 → 更新の止まった旧バージョン（Legacy）→ 非推奨（廃止日と代わりのモデルが示される）→ 廃止、と進みます。公開済みのモデルの廃止は、少なくとも60日前に知らされます。<b>廃止されたモデルへのリクエストは失敗します</b>。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「モデル ID を固定しておけば、いつまでも同じモデルを使い続けられる」</span>
-    <span class="t o">実際は</span><span>固定しても、引退すれば呼べなくなる。非推奨の知らせを追い、乗り換えを評価で確かめる（〈<a href="../05-models/07-choose.html">モデルを選ぶ・乗り換える</a>〉）。</span>
+    <span class="t o">実際は</span><span>固定しても、廃止されれば呼べなくなる。非推奨の知らせを追い、乗り換えを評価で確かめる（〈<a href="../05-models/07-choose.html">モデルを選ぶ・乗り換える</a>〉）。</span>
   </div>
 </div>
 
-<h3 class="sub" id="version-prompt">プロンプトとプラグインの版</h3>
+<h3 class="sub" id="version-prompt">プロンプトとプラグインのバージョン</h3>
 <p class="goal"><b>ゴール</b>プロンプトとプラグインを、壊さずに更新する方法を言える。</p>
 <div class="detail">
-  <p>プロンプトは、コードと同じリポジトリで管理し、変えるたびに<b>前の版と同じテストで比べ</b>ます（〈<a href="../06-prompt/03-refine.html">評価で見つかった差を、プロンプトの直しで閉じる</a>〉）。どの版のプロンプトを、どのモデルに送ったかを記録しておくと、挙動が変わったときに原因をたどれます。Managed Agents では、モデル・system・道具の組（agent）そのものに版が付きます。</p>
-  <p>プラグインは、<code>plugin.json</code> の <code>version</code> を上げて配ります。<b>version を書いたまま変えずに中身だけ更新しても、利用者は手元に残った古い写しを使い続けます</b>（version を書かなければ、コミットごとの SHA が版になり、コミットのたびに更新が届きます）。ほかのプラグインに頼るなら、依存（<code>dependencies</code>）として、試した版の範囲（<code>^2.0</code> など）を書きます。</p>
+  <p>プロンプトは、コードと同じリポジトリで管理し、変えるたびに<b>前のバージョンと同じテストで比べ</b>ます（〈<a href="../06-prompt/03-refine.html">評価で見つかったギャップを、プロンプトの改訂で埋める</a>〉）。どのバージョンのプロンプトを、どのモデルに送ったかを記録しておくと、動作が変わったときに原因をたどれます。Managed Agents では、モデル・system・ツールの組（agent）そのものにバージョンが付きます。</p>
+  <p>プラグインは、<code>plugin.json</code> の <code>version</code> を上げて配布します。<b>version を書いたまま変えずに中身だけ更新しても、ユーザーは手元に残った古い写しを使い続けます</b>（version を書かなければ、コミットごとの SHA がバージョンになり、コミットのたびに更新が届きます）。ほかのプラグインに頼るなら、依存（<code>dependencies</code>）として、試したバージョンの範囲（<code>^2.0</code> など）を書きます。</p>
 </div>
 
 <h3 class="sub" id="version-reach">変えた設定は、どの環境に届くか</h3>
@@ -105,14 +105,14 @@
   <thead><tr><th>変えたもの</th><th>手元の Claude Code</th><th>CI の <code>claude -p</code></th><th>本番のアプリ</th></tr></thead>
   <tbody>
     <tr><td data-l="変えたもの">CLAUDE.md</td><td data-l="手元の Claude Code">取り込んだ人の、次の会話から効く</td><td data-l="CI の claude -p">効く。<code>--bare</code> を付けていれば、読まれない</td><td data-l="本番のアプリ">API のアプリには届かない。Agent SDK は、既定では読む</td></tr>
-    <tr><td data-l="変えたもの">共有の設定</td><td data-l="手元の Claude Code"><code>.claude/settings.json</code>。取り込んだ全員に効く</td><td data-l="CI の claude -p">権限の規則が効く。フックは、<code>--bare</code> なら動かない</td><td data-l="本番のアプリ">同上</td></tr>
+    <tr><td data-l="変えたもの">共有の設定</td><td data-l="手元の Claude Code"><code>.claude/settings.json</code>。取り込んだ全員に効く</td><td data-l="CI の claude -p">権限ルールが効く。フックは、<code>--bare</code> なら動かない</td><td data-l="本番のアプリ">同上</td></tr>
     <tr><td data-l="変えたもの">個人の設定</td><td data-l="手元の Claude Code"><code>~/.claude</code> や <code>settings.local.json</code>。自分だけに効く</td><td data-l="CI の claude -p">届かない</td><td data-l="本番のアプリ">届かない</td></tr>
-    <tr><td data-l="変えたもの">別名の先</td><td data-l="手元の Claude Code"><code>opus</code> などの別名で使う全員が、新しい版に替わる</td><td data-l="CI の claude -p">別名で指定していれば、同じように替わる</td><td data-l="本番のアプリ">モデル ID で呼んでいれば、変わらない</td></tr>
+    <tr><td data-l="変えたもの">エイリアスの先</td><td data-l="手元の Claude Code"><code>opus</code> などのエイリアスで使う全員が、新しいバージョンに替わる</td><td data-l="CI の claude -p">エイリアスで指定していれば、同じように替わる</td><td data-l="本番のアプリ">モデル ID で呼んでいれば、変わらない</td></tr>
   </tbody>
 </table>
 <p class="note">※ 「手元では動くのに CI では動かない」ときは、自分だけに効く設定に頼っていないかを、まず疑います。Agent SDK のアプリで手元の設定に左右されたくないなら、<code>settingSources</code> を空にして、要る決まりを自分の system に書きます。</p>
 <div class="detail">
-  <p>本番のプロンプトやモデルを替えるときは、評価を通したうえで、<b>一部の利用者から広げ、前の版にすぐ戻せる</b>ようにしておきます。評価の点数が同じでも、応答を読む下流の処理が、書きぶりの違いで崩れることがあります。</p>
+  <p>本番のプロンプトやモデルを替えるときは、評価を通したうえで、<b>一部のユーザーから広げ、前のバージョンにすぐ戻せる</b>ようにしておきます。評価の点数が同じでも、応答を読む下流の処理が、書きぶりの違いで崩れることがあります。</p>
 </div>
 </section>
 <!-- ▲ 本文 -->
@@ -126,7 +126,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

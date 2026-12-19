@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>6-9　資料に基づいて答えさせる ─ 全部渡すか、探して渡すか ─ Domain 6 ─ CCDV-F 学習ノート</title>
+<title>6-9　グラウンディング ─ 全部渡すか、探して渡すか ─ 分野6 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="ground">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item on" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item on" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,55 +37,55 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 6</div>
+  <div class="toc-head">分野6</div>
   <nav class="toc-list"><a class="itm toc-link" href="../06-prompt/01-place.html"><span class="itm-n">6-1</span><span class="itm-t">指示は system に、材料は user に</span></a>
 <a class="itm toc-link" href="../06-prompt/02-clear.html"><span class="itm-n">6-2</span><span class="itm-t">はっきり頼む ─ 基準・制約・例</span></a>
-<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">評価で見つかった差を、プロンプトの直しで閉じる</span></a>
+<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">評価で見つかったギャップを、プロンプトの改訂で埋める</span></a>
 <a class="itm toc-link itm-quiz" href="../06-prompt/04-q1.html"><span class="itm-n">6-4</span><span class="itm-t">理解度チェック ─ プロンプト</span></a>
-<a class="itm toc-link" href="../06-prompt/05-prune.html"><span class="itm-n">6-5</span><span class="itm-t">窓を守る ─ 刈り込みと圧縮</span></a>
-<a class="itm toc-link" href="../06-prompt/06-isolate.html"><span class="itm-n">6-6</span><span class="itm-t">文脈を分ける ─ 子と段階処理</span></a>
-<a class="itm toc-link" href="../06-prompt/07-fresh.html"><span class="itm-n">6-7</span><span class="itm-t">膨らみか、ずれか ─ 手を選び、始め直す</span></a>
-<a class="itm toc-link" href="../06-prompt/08-struct.html"><span class="itm-n">6-8</span><span class="itm-t">出力を形で受け取り、確かめる</span></a>
-<a class="itm toc-link on" href="../06-prompt/09-ground.html"><span class="itm-n">6-9</span><span class="itm-t">資料に基づいて答えさせる ─ 全部渡すか、探して渡すか</span></a>
+<a class="itm toc-link" href="../06-prompt/05-prune.html"><span class="itm-n">6-5</span><span class="itm-t">コンテキストを守る ─ ツール出力の削減と圧縮</span></a>
+<a class="itm toc-link" href="../06-prompt/06-isolate.html"><span class="itm-n">6-6</span><span class="itm-t">コンテキストを分ける ─ サブエージェントと段階処理</span></a>
+<a class="itm toc-link" href="../06-prompt/07-fresh.html"><span class="itm-n">6-7</span><span class="itm-t">肥大化か、ドリフトか ─ 手を選び、始め直す</span></a>
+<a class="itm toc-link" href="../06-prompt/08-struct.html"><span class="itm-n">6-8</span><span class="itm-t">構造化出力で受け取り、確かめる</span></a>
+<a class="itm toc-link on" href="../06-prompt/09-ground.html"><span class="itm-n">6-9</span><span class="itm-t">グラウンディング ─ 全部渡すか、探して渡すか</span></a>
 <a class="toc-link toc-sub" href="#ground-judge">条件から選ぶ</a>
-<a class="itm toc-link" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">出典を付けさせ、無いときは「見つからない」と返させる</span></a>
-<a class="itm toc-link itm-quiz" href="../06-prompt/11-q2.html"><span class="itm-n">6-11</span><span class="itm-t">理解度チェック ─ 文脈と出力</span></a></nav>
+<a class="itm toc-link" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">出典を引用させ、無いときは「not found」と返させる</span></a>
+<a class="itm toc-link itm-quiz" href="../06-prompt/11-q2.html"><span class="itm-n">6-11</span><span class="itm-t">理解度チェック ─ コンテキストと出力</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="prompt"><b>Domain 6</b><span>プロンプトとコンテキストの設計</span></p>
+<p class="crumb" data-domain="prompt"><b>分野6</b><span>プロンプトとコンテキストのエンジニアリング</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../06-prompt/08-struct.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../06-prompt/10-cite.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="ground">
 <header class="sec-head">
-  <h2>6-9　資料に基づいて答えさせる ─ 全部渡すか、探して渡すか</h2>
+  <h2>6-9　グラウンディング ─ 全部渡すか、探して渡すか</h2>
 </header>
-<p class="goal"><b>ゴール</b>資料の量・費用・新しさから、全部渡すか、関係する箇所だけを探して渡すかを選べる。</p>
+<p class="goal"><b>ゴール</b>ドキュメントの量・コスト・鮮度から、全部渡すか、関連する箇所だけを探して渡すかを選べる。</p>
 <p class="cast" data-cast="app,claude"><span class="c-blue">アプリ</span><span class="c-ar">→</span><span class="c-amber">Claude</span></p>
-<p class="lead">社内の規程や製品の資料について正しく答えさせるには、<b>答えの根拠になる資料を、その場で渡します</b>。渡し方は2つあり、どちらを選ぶかは資料の量で変わります。</p>
-<p class="task" data-s="grounding"><span class="tn">DOMAIN 6</span><b>Grounding and Source Citation</b></p>
+<p class="lead">社内の規程や製品のドキュメントに基づいて答えさせるには、<b>根拠になるドキュメントを、その場で渡します</b>（グラウンディング）。渡し方は2つあり、どちらを選ぶかはドキュメントの量で変わります。</p>
+<p class="task" data-s="grounding"><span class="tn">分野6</span><b>グラウンディングと出典の引用</b> <span class="en">Grounding and Source Citation</span></p>
 
 <div class="figbox"><figure class="fig run">
   <p class="fig-t">2つの渡し方</p>
   <div class="fig-row" style="--cols:2">
     <div class="fig-card s1"><b class="fig-h">全部渡す</b>
-      <span class="fig-note">資料を丸ごとプロンプトの先頭に置く</span>
+      <span class="fig-note">ドキュメントを丸ごとプロンプトの先頭に置く</span>
       <span class="fig-note">毎回同じなら、キャッシュで安く読める</span></div>
     <div class="fig-card s2"><b class="fig-h">探して渡す（RAG）</b>
-      <span class="fig-note">先に資料を小さく分け、探せるようにしておく</span>
-      <span class="fig-note">質問ごとに、関係する箇所だけを渡す</span></div>
+      <span class="fig-note">先にドキュメントを小さく分け、探せるようにしておく</span>
+      <span class="fig-note">質問ごとに、関連する箇所だけを渡す</span></div>
   </div>
   <p class="fig-f">全部渡せるうちは、<b>全部渡すほうが単純で、探し漏れも起きない</b>。</p>
 </figure></div>
 <table class="tbl">
   <thead><tr><th>比べる点</th><th>全部渡す</th><th>探して渡す</th></tr></thead>
   <tbody>
-    <tr><td data-l="比べる点">資料の量</td><td data-l="全部渡す">窓に余裕を持って収まる（製品の手引きが数冊など）</td><td data-l="探して渡す">窓に収まらない、またはこれからも増え続ける</td></tr>
-    <tr><td data-l="比べる点">費用</td><td data-l="全部渡す">資料が変わらず質問が続けば、キャッシュの読み出しで済む</td><td data-l="探して渡す">1回の入力は小さい。探す仕組みを作って保つ手間がかかる</td></tr>
-    <tr><td data-l="比べる点">新しさ</td><td data-l="全部渡す">資料が変わるたびに、キャッシュを書き直す</td><td data-l="探して渡す">変わった資料だけを入れ替えれば、次の質問から効く</td></tr>
-    <tr><td data-l="比べる点">失敗の型</td><td data-l="全部渡す">量が多いと、必要な箇所を拾いにくくなる</td><td data-l="探して渡す">探し漏れ。渡らなかった箇所は、答えに使えない</td></tr>
+    <tr><td data-l="比べる点">ドキュメントの量</td><td data-l="全部渡す">コンテキストウィンドウに余裕を持って収まる（製品の手引きが数冊など）</td><td data-l="探して渡す">コンテキストウィンドウに収まらない、またはこれからも増え続ける</td></tr>
+    <tr><td data-l="比べる点">コスト</td><td data-l="全部渡す">ドキュメントが変わらず質問が続けば、キャッシュの読み取りで済む</td><td data-l="探して渡す">1回の入力は小さい。探す仕組みを作って保つ手間がかかる</td></tr>
+    <tr><td data-l="比べる点">鮮度</td><td data-l="全部渡す">ドキュメントが変わるたびに、キャッシュを書き直す</td><td data-l="探して渡す">変わったドキュメントだけを入れ替えれば、次の質問から効く</td></tr>
+    <tr><td data-l="比べる点">起きる失敗</td><td data-l="全部渡す">量が多いと、必要な箇所を拾いにくくなる</td><td data-l="探して渡す">探し漏れ。渡らなかった箇所は、答えに使えない</td></tr>
   </tbody>
 </table>
-<p class="point"><b>ポイント</b>窓に余裕を持って収まり、あまり変わらないなら全部渡す。収まらない、よく変わる、ごく一部しか使わないなら、探して渡す。</p>
+<p class="point"><b>ポイント</b>コンテキストウィンドウに余裕を持って収まり、あまり変わらないなら全部渡す。収まらない、よく変わる、ごく一部しか使わないなら、探して渡す。</p>
 
 <h3 class="sub" id="ground-judge">条件から選ぶ</h3>
 <p class="goal"><b>ゴール</b>設問に書かれた条件を手がかりに、渡し方を1つに絞れる。</p>
@@ -94,14 +94,14 @@
   <tbody>
     <tr><td data-l="場面">就業規則</td><td data-l="選ぶ渡し方">全部渡して、キャッシュする</td><td data-l="決め手">1冊で収まり、年に数回しか変わらず、質問が続けて来る</td></tr>
     <tr><td data-l="場面">過去の事例</td><td data-l="選ぶ渡し方">探して渡す</td><td data-l="決め手">何十万件もあり、1つの質問に要るのは数件だけ</td></tr>
-    <tr><td data-l="場面">在庫と価格</td><td data-l="選ぶ渡し方">ツールで、その場の値を取る</td><td data-l="決め手">分単位で変わるので、前もって渡した資料は古くなる</td></tr>
+    <tr><td data-l="場面">在庫と価格</td><td data-l="選ぶ渡し方">ツールで、その場の値を取る</td><td data-l="決め手">分単位で変わるので、前もって渡したドキュメントは古くなる</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>探して渡す形でよくある失敗は、<b>切り出した箇所だけでは何の話か分からない</b>ことです。「売上は3%伸びた」だけを渡しても、どの会社のいつの話か決まりません。箇所ごとに、資料の名前と前後の説明を添えて渡します。</p>
+  <p>探して渡す形でよくある失敗は、<b>切り出した箇所だけでは何の話か分からない</b>ことです。「売上は3%伸びた」だけを渡しても、どの会社のいつの話か決まりません。箇所ごとに、ドキュメントの名前と前後の説明を添えて渡します。</p>
   <div class="myth">
-    <span class="t">誤解</span><span>「資料について答えさせるなら、必ず検索の仕組みを作る」</span>
-    <span class="t o">実際は</span><span>窓に収まる量なら、<b>丸ごと渡してキャッシュするほうが単純</b>。検索は、収まらないときや、よく変わるときの手。</span>
+    <span class="t">誤解</span><span>「ドキュメントについて答えさせるなら、必ず検索の仕組みを作る」</span>
+    <span class="t o">実際は</span><span>コンテキストウィンドウに収まる量なら、<b>丸ごと渡してキャッシュするほうが単純</b>。検索は、収まらないときや、よく変わるときの手。</span>
   </div>
 </div>
 </section>
@@ -116,7 +116,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

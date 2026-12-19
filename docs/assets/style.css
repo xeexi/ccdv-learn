@@ -664,6 +664,7 @@ html[data-theme="light"] .ann .n{ color:#fff }
   margin:0 0 14px; font-size:var(--fs-sm); line-height:1.7; color:var(--muted);
 }
 .task b{ color:var(--ink-2); font-weight:600 }
+.task .en{ font-size:var(--fs-xs) }            /* 公式の英語名。日本語名より弱く出す */
 .task .tn{
   display:inline-block; font-family:var(--mono); font-size:var(--fs-xs); font-weight:700;
   color:var(--accent); border:1px solid var(--line); border-radius:5px;
@@ -905,7 +906,9 @@ html[data-theme="light"] .opt:hover:not(.done) .ol{ color:#fff }
   font-size:var(--fs-xs); letter-spacing:.12em; font-weight:700; color:var(--accent);
   white-space:nowrap; border-bottom:1px solid var(--line);
 }
-.tbl thead th:first-child{ width:9em }
+/* 1列目の幅。公式の日本語の用語（サブエージェント・コスト要因 など）が1行に入る広さ。
+   9em では47か所が折れ、12.5em で9か所まで減った。表の高さの合計は PC で同じか、わずかに低い（実測）。 */
+.tbl thead th:first-child{ width:12.5em }
 .tbl tbody tr + tr th,.tbl tbody tr + tr td{ border-top:1px solid var(--line-soft) }
 .tbl tbody th{
   font-size:var(--fs-xs); letter-spacing:.1em; font-weight:700; color:var(--accent);
@@ -1004,7 +1007,7 @@ html[data-theme="light"] .opt:hover:not(.done) .ol{ color:#fff }
 /* 上部ナビを畳む幅。ナビはドメインの数で必要な幅が決まるので、目次（1080px）とは別に持つ。
    app.js の NAV_FOLD と同じ値にする（check が突き合わせる）。
    項目名つきの9項目は 942px 要り、並べられるのは画面幅 1252px 以上（measure で実測）。
-   番号だけ（D5 …）に縮める中間の状態は作らない ── 番号だけでは行き先が読めず、高さも 38px で 44px に届かない。 */
+   番号だけ（分野5 …）に縮める中間の状態は作らない ── 番号だけでは行き先が読めず、高さも 38px で 44px に届かない。 */
 @media (max-width:1279px){
   .brand-sub{ display:none }                 /* ブランドを1行に詰めて幅を空ける */
 
@@ -1029,7 +1032,7 @@ html[data-theme="light"] .opt:hover:not(.done) .ol{ color:#fff }
   .shell{ grid-template-columns:1fr; gap:0 }
   .toc{ position:static; max-height:none; padding:10px 0 0 }
 
-  /* パンくずは出さない ── すぐ上の .nav-cur が同じ「Domain 1 …」を出しており、
+  /* パンくずは出さない ── すぐ上の .nav-cur が同じ「分野1 …」を出しており、
      節見出しに届くまでに画面の38%を使っていた（§7 #35）。 */
   .crumb{ display:none }
 

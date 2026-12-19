@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1-1　ワークフローか、エージェントか ─ Domain 1 ─ CCDV-F 学習ノート</title>
+<title>1-1　ワークフローか、エージェントか ─ 分野1 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="workflow">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,26 +37,26 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 1</div>
+  <div class="toc-head">分野1</div>
   <nav class="toc-list"><a class="itm toc-link on" href="../01-agents/01-workflow.html"><span class="itm-n">1-1</span><span class="itm-t">ワークフローか、エージェントか</span></a>
 <a class="toc-link toc-sub" href="#workflow-simple">まず、いちばん単純な形から</a>
 <a class="toc-link toc-sub" href="#workflow-types">ワークフローの5つの型</a>
 <a class="toc-link toc-sub" href="#workflow-agent">エージェントにするときの備え</a>
 <a class="toc-link toc-sub" href="#workflow-judge">どちらでも作れるとき ─ 条件で決める</a>
-<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">監督役と子 ─ 仕事を分ける形</span></a>
+<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">オーケストレーターとサブエージェント ─ 仕事を分ける形</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/03-q1.html"><span class="itm-n">1-3</span><span class="itm-t">理解度チェック ─ 組み方</span></a>
 <a class="itm toc-link" href="../01-agents/04-loop.html"><span class="itm-n">1-4</span><span class="itm-t">ループの1周 ─ ツールを使い続ける</span></a>
-<a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ 記憶・窓・子</span></a>
-<a class="itm toc-link" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けている型を当てる</span></a>
+<a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ メモリ・コンテキスト・サブエージェント</span></a>
+<a class="itm toc-link" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けているパターンを当てる</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/07-q2.html"><span class="itm-n">1-7</span><span class="itm-t">理解度チェック ─ おかしな動きの診断</span></a>
 <a class="itm toc-link" href="../01-agents/08-sdk.html"><span class="itm-n">1-8</span><span class="itm-t">Agent SDK で作る</span></a>
-<a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">自前のループとハーネス</span></a>
-<a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ 自前か、Anthropic が動かすか</span></a>
+<a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">カスタムのエージェントループとハーネス</span></a>
+<a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ セルフホストか、マネージドか</span></a>
 <a class="itm toc-link" href="../01-agents/11-hooks.html"><span class="itm-n">1-11</span><span class="itm-t">決まった処理はフックで</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/12-q3.html"><span class="itm-n">1-12</span><span class="itm-t">理解度チェック ─ エージェントの作り方</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="agents"><b>Domain 1</b><span>エージェントとワークフロー</span></p>
+<p class="crumb" data-domain="agents"><b>分野1</b><span>エージェントとワークフロー</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../06-prompt/11-q2.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../01-agents/02-supervisor.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="workflow">
@@ -64,16 +64,16 @@
   <h2>1-1　ワークフローか、エージェントか</h2>
 </header>
 <p class="goal"><b>ゴール</b>手順が決まっている仕事と決まっていない仕事で、組み方を選び分けられる。</p>
-<p class="lead">Claude に仕事をさせる組み方は、大きく2つに分かれます。手順をコードで決めておく<b>ワークフロー</b>と、手順を Claude がその場で決める<b>エージェント</b>です。どちらも Claude と道具を組み合わせて使い、違うのは<b>次に何をするかを誰が決めるか</b>です。</p>
-<p class="task" data-s="runtime-selection"><span class="tn">DOMAIN 1</span><b>Architecture and Runtime Selection</b></p>
+<p class="lead">Claude に仕事をさせる組み方は、大きく2つに分かれます。手順をコードで決めておく<b>ワークフロー</b>と、手順を Claude がその場で決める<b>エージェント</b>です。どちらも Claude とツールを組み合わせて使い、違うのは<b>次に何をするかを誰が決めるか</b>です。</p>
+<p class="task" data-s="runtime-selection"><span class="tn">分野1</span><b>アーキテクチャとランタイムの選択</b> <span class="en">Architecture and Runtime Selection</span></p>
 
 <table class="tbl">
   <thead><tr><th>比べる点</th><th>ワークフロー</th><th>エージェント</th></tr></thead>
   <tbody>
-    <tr><td data-l="比べる点">次の手</td><td data-l="ワークフロー">コードが決める。決めておいた道筋のとおりに、Claude と道具を呼ぶ</td><td data-l="エージェント">Claude が決める。結果を見ながら、使う道具と進め方を選ぶ</td></tr>
+    <tr><td data-l="比べる点">次の手</td><td data-l="ワークフロー">コードが決める。決めておいた道筋のとおりに、Claude とツールを呼ぶ</td><td data-l="エージェント">Claude が決める。結果を見ながら、使うツールと進め方を選ぶ</td></tr>
     <tr><td data-l="比べる点">向く仕事</td><td data-l="ワークフロー">手順が決まっている仕事（毎月の請求書の処理など）</td><td data-l="エージェント">何手かかるか読めず、道筋を決めておけない仕事（原因の分からない不具合の調査など）</td></tr>
     <tr><td data-l="比べる点">得</td><td data-l="ワークフロー">動きを予測でき、結果がそろう</td><td data-l="エージェント">途中で分かったことに合わせて、進め方を変えられる</td></tr>
-    <tr><td data-l="比べる点">代償</td><td data-l="ワークフロー">決めておいた道筋にない仕事には対応できない</td><td data-l="エージェント">費用と待ち時間が増える。結果がぶれ、誤りが積み重なることもある</td></tr>
+    <tr><td data-l="比べる点">代償</td><td data-l="ワークフロー">決めておいた道筋にない仕事には対応できない</td><td data-l="エージェント">コストとレイテンシが増える。結果がぶれ、誤りが積み重なることもある</td></tr>
   </tbody>
 </table>
 <p class="point"><b>ポイント</b>分かれ目は「手順を先に決めておけるか」。決めておけるならワークフロー、決めておけないときだけエージェントにする。</p>
@@ -83,14 +83,14 @@
 <div class="figbox"><figure class="fig run">
   <p class="fig-t">複雑さの段 ─ 手前の段で足りないと分かってから、次へ進む</p>
   <div class="fig-row flow" style="--cols:3">
-    <div class="fig-card s1"><b class="fig-h">1回の呼び出し</b><span class="fig-note">資料と例を添えて、1回で答えさせる</span></div>
+    <div class="fig-card s1"><b class="fig-h">1回の呼び出し</b><span class="fig-note">ドキュメントと例を添えて、1回で答えさせる</span></div>
     <div class="fig-card s2"><b class="fig-h">ワークフロー</b><span class="fig-note">決めた手順で、何回かに分けて呼ぶ</span></div>
     <div class="fig-card key s3"><b class="fig-h">エージェント</b><span class="fig-note">進め方ごと、Claude に任せる</span></div>
   </div>
-  <p class="fig-f">段を上げるほど出来は上がりうるが、<b>待ち時間と費用も増える</b>。その交換が見合うときだけ上げる。</p>
+  <p class="fig-f">段を上げるほど出来は上がりうるが、<b>レイテンシとコストも増える</b>。その交換が見合うときだけ上げる。</p>
 </figure></div>
 <div class="detail">
-  <p>公式の勧めは、<b>いちばん単純な形から始め、足りないと分かったときだけ複雑にする</b>ことです。多くの用途は、検索で集めた資料と例を添えた1回の呼び出しで足ります。複雑にするかどうかは、評価して出来が上がると確かめてから決めます。</p>
+  <p>公式の勧めは、<b>いちばん単純な形から始め、足りないと分かったときだけ複雑にする</b>ことです。多くの用途は、検索で集めたドキュメントと例を添えた1回の呼び出しで足ります。複雑にするかどうかは、評価して出来が上がると確かめてから決めます。</p>
 </div>
 
 <h3 class="sub" id="workflow-types">ワークフローの5つの型</h3>
@@ -101,7 +101,7 @@
     <tr><td data-l="型">順につなぐ<br><span class="n">prompt chaining</span></td><td data-l="すること">前の呼び出しの出力を、次の呼び出しに渡す。途中にコードの関門を置ける</td><td data-l="向く仕事">決まった小さな仕事に、きれいに分けられる</td></tr>
     <tr><td data-l="型">振り分ける<br><span class="n">routing</span></td><td data-l="すること">入力を分類し、種類ごとの処理へ送る</td><td data-l="向く仕事">種類ごとに扱いを変えたほうがよく、分類を正確にできる</td></tr>
     <tr><td data-l="型">並べる<br><span class="n">parallelization</span></td><td data-l="すること">仕事を分担して同時に進めるか、同じ仕事を何回かさせて比べる</td><td data-l="向く仕事">速さが要る。または確かさのために、複数の見方が要る</td></tr>
-    <tr><td data-l="型">割り振る<br><span class="n">orchestrator-workers</span></td><td data-l="すること">監督役が入力を見て、その場で仕事を割り、結果をまとめる</td><td data-l="向く仕事">要る小さな仕事を、先に読めない（〈<a href="02-supervisor.html">監督役と子</a>〉）</td></tr>
+    <tr><td data-l="型">割り振る<br><span class="n">orchestrator-workers</span></td><td data-l="すること">オーケストレーターが入力を見て、その場で仕事を割り、結果をまとめる</td><td data-l="向く仕事">要る小さな仕事を、先に読めない（〈<a href="02-supervisor.html">オーケストレーターとサブエージェント</a>〉）</td></tr>
     <tr><td data-l="型">評価で直す<br><span class="n">evaluator-optimizer</span></td><td data-l="すること">1つが書き、もう1つが評価して、直させる</td><td data-l="向く仕事">評価の基準がはっきりしていて、直すほど良くなる</td></tr>
   </tbody>
 </table>
@@ -109,11 +109,11 @@
 <h3 class="sub" id="workflow-agent">エージェントにするときの備え</h3>
 <p class="goal"><b>ゴール</b>エージェントを選んだときに要る備えを挙げられる。</p>
 <div class="detail">
-  <p>エージェントにするのは、Claude の判断をある程度信頼して任せるということです。自分で進むぶん<b>費用が増え、誤りが積み重なるおそれ</b>もあるので、次の備えと組み合わせます。</p>
+  <p>エージェントにするのは、Claude の判断をある程度信頼して任せるということです。自分で進むぶん<b>コストが増え、誤りが積み重なるおそれ</b>もあるので、次の備えと組み合わせます。</p>
   <table class="tbl">
     <thead><tr><th>備え</th><th>中身</th></tr></thead>
     <tbody>
-      <tr><td data-l="備え">確かめる</td><td data-l="中身">各段階で、道具の結果やコードの実行結果のような<b>実際の結果</b>を返し、進み具合を確かめさせる</td></tr>
+      <tr><td data-l="備え">確かめる</td><td data-l="中身">各段階で、ツールの結果やコードの実行結果のような<b>実際の結果</b>を返し、進み具合を確かめさせる</td></tr>
       <tr><td data-l="備え">止める</td><td data-l="中身">反復の上限のような、止める条件をコードに置く</td></tr>
       <tr><td data-l="備え">人に戻す</td><td data-l="中身">区切りや、行き詰まったところで、人の判断を仰ぐ</td></tr>
       <tr><td data-l="備え">試す</td><td data-l="中身">本番の前に、隔離した環境（サンドボックス）で十分に試す</td></tr>
@@ -121,22 +121,22 @@
   </table>
   <div class="myth">
     <span class="t">誤解</span><span>「エージェントのほうが賢いので、どんな仕事もエージェントにしたほうがよい」</span>
-    <span class="t o">実際は</span><span>手順が決まっている仕事に柔軟さは要らない。エージェントにすると、<b>費用と待ち時間と、結果のばらつき</b>を払うだけになる。</span>
+    <span class="t o">実際は</span><span>手順が決まっている仕事に柔軟さは要らない。エージェントにすると、<b>コストとレイテンシと、結果のばらつき</b>を払うだけになる。</span>
   </div>
 </div>
 
 <h3 class="sub" id="workflow-judge">どちらでも作れるとき ─ 条件で決める</h3>
-<p class="goal"><b>ゴール</b>どちらの組み方でも作れる仕事で、業務の要件・許せる誤り・監査の条件から1つに絞れる。</p>
+<p class="goal"><b>ゴール</b>どちらの組み方でも作れる仕事で、業務の要件・エラー許容度・監査上の制約から1つに絞れる。</p>
 <div class="detail">
   <p>多くの仕事は、ワークフローでもエージェントでも動きます。どちらも技術的には成り立つとき、決め手は<b>要件に書かれた条件</b>です。業務で何を達成したいか、どこまでの誤りを許せるか、何を後から示す必要があるかを読み取ります。書かれていない利点（柔軟さや賢さ）では選びません。</p>
   <table class="tbl">
     <thead><tr><th>条件</th><th>要件の書き方の例</th><th>傾く形と決め手</th></tr></thead>
     <tbody>
       <tr><td data-l="条件">監査</td><td data-l="要件の書き方の例">同じ申請には、毎回同じ手順を踏んだと示す必要がある</td><td data-l="傾く形と決め手">ワークフロー。道筋がコードに残り、毎回そろう</td></tr>
-      <tr><td data-l="条件">件数</td><td data-l="要件の書き方の例">件数が多く、1件あたりの費用と待ち時間に上限がある</td><td data-l="傾く形と決め手">ワークフロー。呼ぶ回数が決まり、先に見積もれる</td></tr>
+      <tr><td data-l="条件">件数</td><td data-l="要件の書き方の例">件数が多く、1件あたりのコストとレイテンシに上限がある</td><td data-l="傾く形と決め手">ワークフロー。呼ぶ回数が決まり、先に見積もれる</td></tr>
       <tr><td data-l="条件">分岐</td><td data-l="要件の書き方の例">途中で扱いが分かれるが、行き先は数通りに決まっている</td><td data-l="傾く形と決め手">ワークフロー（振り分ける）。分かれ方が読めるなら、エージェントは要らない</td></tr>
       <tr><td data-l="条件">想定外</td><td data-l="要件の書き方の例">入力の形がばらばらで、確かめる項目を先に書き出せない</td><td data-l="傾く形と決め手">エージェント。決めた道筋の外の仕事にも対応できる</td></tr>
-      <tr><td data-l="条件">許せる誤り</td><td data-l="要件の書き方の例">外れても利用者が選び直せる。希望しだいで、調べる順番が変わる</td><td data-l="傾く形と決め手">エージェント。誤りの代償が小さく、手順を決めておけない</td></tr>
+      <tr><td data-l="条件">エラー<br>許容度</td><td data-l="要件の書き方の例">外れてもユーザーが選び直せる。希望しだいで、調べる順番が変わる</td><td data-l="傾く形と決め手">エージェント。誤りの代償が小さく、手順を決めておけない</td></tr>
       <tr><td data-l="条件">誤りの代償</td><td data-l="要件の書き方の例">誤ると、本番のデータが壊れる</td><td data-l="傾く形と決め手">ワークフロー。エージェントにするなら、人に戻す区切りを置く</td></tr>
     </tbody>
   </table>
@@ -153,7 +153,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>7-1　仕込まれた指示を効かせない ─ Domain 7 ─ CCDV-F 学習ノート</title>
+<title>7-1　プロンプトインジェクション ─ 仕込まれた指示を効かせない ─ 分野7 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="inject">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item on" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item on" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,85 +37,85 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 7</div>
-  <nav class="toc-list"><a class="itm toc-link on" href="../07-security/01-inject.html"><span class="itm-n">7-1</span><span class="itm-t">仕込まれた指示を効かせない</span></a>
+  <div class="toc-head">分野7</div>
+  <nav class="toc-list"><a class="itm toc-link on" href="../07-security/01-inject.html"><span class="itm-n">7-1</span><span class="itm-t">プロンプトインジェクション ─ 仕込まれた指示を効かせない</span></a>
 <a class="toc-link toc-sub" href="#inject-map">どこが危ないかを洗い出す</a>
-<a class="toc-link toc-sub" href="#inject-jailbreak">ジェイルブレイクへの守り</a>
-<a class="toc-link toc-sub" href="#inject-indirect">間接のインジェクションへの守り</a>
-<a class="itm toc-link" href="../07-security/02-leak.html"><span class="itm-n">7-2</span><span class="itm-t">漏らさない ─ 個人情報と、認証・認可</span></a>
-<a class="itm toc-link" href="../07-security/03-layer.html"><span class="itm-n">7-3</span><span class="itm-t">守りを重ねる ─ ガードレールと最小権限</span></a>
-<a class="itm toc-link" href="../07-security/04-hooks.html"><span class="itm-n">7-4</span><span class="itm-t">壊す操作はフックで止める</span></a>
-<a class="itm toc-link" href="../07-security/05-secret.html"><span class="itm-n">7-5</span><span class="itm-t">鍵と秘密の置き場所</span></a>
+<a class="toc-link toc-sub" href="#inject-jailbreak">ジェイルブレイクへの防御</a>
+<a class="toc-link toc-sub" href="#inject-indirect">間接プロンプトインジェクションへの防御</a>
+<a class="itm toc-link" href="../07-security/02-leak.html"><span class="itm-n">7-2</span><span class="itm-t">データ漏えいを防ぐ ─ 個人情報と、認証・認可</span></a>
+<a class="itm toc-link" href="../07-security/03-layer.html"><span class="itm-n">7-3</span><span class="itm-t">ガードレールの多層化と最小権限</span></a>
+<a class="itm toc-link" href="../07-security/04-hooks.html"><span class="itm-n">7-4</span><span class="itm-t">破壊的なアクションはフックで止める</span></a>
+<a class="itm toc-link" href="../07-security/05-secret.html"><span class="itm-n">7-5</span><span class="itm-t">API キーと認証情報の取り扱い</span></a>
 <a class="itm toc-link itm-quiz" href="../07-security/06-q.html"><span class="itm-n">7-6</span><span class="itm-t">理解度チェック ─ セキュリティ</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="security"><b>Domain 7</b><span>セキュリティと安全</span></p>
+<p class="crumb" data-domain="security"><b>分野7</b><span>セキュリティと安全性</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../03-claude-code/06-q.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../07-security/02-leak.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="inject">
 <header class="sec-head">
-  <h2>7-1　仕込まれた指示を効かせない</h2>
+  <h2>7-1　プロンプトインジェクション ─ 仕込まれた指示を効かせない</h2>
 </header>
-<p class="goal"><b>ゴール</b>インジェクションとジェイルブレイクを、信頼できない入力の扱いで防げる。</p>
-<p class="lead">Claude のアプリへの攻撃は、大きく2つに分かれます。利用者自身が頼み方を工夫して、アプリの決まりを破らせようとする<b><span data-en="ジェイルブレイク">ジェイルブレイク（jailbreak）</span></b>と、利用者ではなく、Claude が読み込む Web のページ・メール・文書の中に指示を仕込む<b>間接の<span data-en="インジェクション">インジェクション（prompt injection）</span></b>です。利用者が指示を直接仕込むものは、直接のインジェクションと呼びます。</p>
-<p class="task" data-s="injection-defense"><span class="tn">DOMAIN 7</span><b>Prompt Injection and Jailbreak Defense</b></p>
+<p class="goal"><b>ゴール</b>プロンプトインジェクションとジェイルブレイクを、信頼できないコンテンツの扱いで防げる。</p>
+<p class="lead">Claude のアプリへの攻撃は、大きく2つに分かれます。ユーザー自身が頼み方を工夫して、アプリの決まりを破らせようとする<b><span data-en="ジェイルブレイク">ジェイルブレイク（jailbreak）</span></b>と、ユーザーではなく、Claude が読み込むウェブのページ・メール・ドキュメントの中に指示を仕込む<b>間接<span data-en="プロンプトインジェクション">プロンプトインジェクション（prompt injection）</span></b>です。ユーザーが指示を直接仕込むものは、直接のインジェクションと呼びます。</p>
+<p class="task" data-s="injection-defense"><span class="tn">分野7</span><b>プロンプトインジェクションとジェイルブレイクへの防御</b> <span class="en">Prompt Injection and Jailbreak Defense</span></p>
 
 <table class="tbl">
-  <thead><tr><th>攻撃</th><th>仕掛ける人</th><th>入り口</th><th>主な守り</th></tr></thead>
+  <thead><tr><th>攻撃</th><th>仕掛ける人</th><th>入り口</th><th>主な緩和策</th></tr></thead>
   <tbody>
-    <tr><td data-l="攻撃">直接</td><td data-l="仕掛ける人">利用者</td><td data-l="入り口">利用者の入力</td><td data-l="主な守り">事前の検査・system の方針・繰り返す人への制限</td></tr>
-    <tr><td data-l="攻撃">間接</td><td data-l="仕掛ける人">第三者</td><td data-l="入り口">ツールの結果・文書・Web・メール</td><td data-l="主な守り">置き場所・方針・結果の検査・最小権限・人の確認</td></tr>
+    <tr><td data-l="攻撃">直接</td><td data-l="仕掛ける人">ユーザー</td><td data-l="入り口">ユーザーの入力</td><td data-l="主な緩和策">事前の検査・system の方針・繰り返す人への制限</td></tr>
+    <tr><td data-l="攻撃">間接</td><td data-l="仕掛ける人">第三者</td><td data-l="入り口">ツールの結果・ドキュメント・ウェブ・メール</td><td data-l="主な緩和策">置き場所・方針・結果の検査・最小権限・人の確認</td></tr>
   </tbody>
 </table>
-<p class="point"><b>ポイント</b>利用者の入力は事前に検査し、外から来た中身は <code>tool_result</code> として材料の扱いにする。どちらも、破られたときの被害を権限で小さくしておく。</p>
+<p class="point"><b>ポイント</b>ユーザーの入力は事前に検査し、外から来たコンテンツは <code>tool_result</code> として材料の扱いにする。どちらも、破られたときの被害を権限で小さくしておく。</p>
 
 <h3 class="sub" id="inject-map">どこが危ないかを洗い出す</h3>
 <p class="goal"><b>ゴール</b>エージェントの作りを見て、仕込まれた指示でどんな被害が出うるかを言える。</p>
-<p>守りを選ぶ前に、エージェントについて3つを書き出します。</p>
+<p>ガードレールを選ぶ前に、エージェントについて3つを書き出します。</p>
 <table class="tbl">
   <thead><tr><th>問い</th><th>メールを整理するエージェントなら</th><th>断つ手</th></tr></thead>
   <tbody>
-    <tr><td data-l="問い">読むもの</td><td data-l="メールを整理するエージェントなら">社外の誰でも送れるメールの本文（信頼できない中身）</td><td data-l="断つ手">材料の扱いにし、使う前に検査する</td></tr>
+    <tr><td data-l="問い">読むもの</td><td data-l="メールを整理するエージェントなら">社外の誰でも送れるメールの本文（信頼できないコンテンツ）</td><td data-l="断つ手">材料の扱いにし、使う前に検査する</td></tr>
     <tr><td data-l="問い">見えるもの</td><td data-l="メールを整理するエージェントなら">受信箱の全件、連絡先（漏れると困るもの）</td><td data-l="断つ手">その仕事に要るメールだけを渡す</td></tr>
-    <tr><td data-l="問い">できること</td><td data-l="メールを整理するエージェントなら">メールの送信・転送（外へ出す道）</td><td data-l="断つ手">送信の道具を外すか、人の承認を挟む</td></tr>
+    <tr><td data-l="問い">できること</td><td data-l="メールを整理するエージェントなら">メールの送信・転送（外へ出す道）</td><td data-l="断つ手">送信のツールを外すか、人の承認を挟む</td></tr>
   </tbody>
 </table>
 <div class="detail">
   <p><b>3つがそろうと、仕込まれた1通のメールで受信箱が外へ出ます</b>。どれか1つを断てば、指示に従ってしまっても、漏らせないか、外へ出せません。</p>
-  <p>断つのは、仕事に要らないものからです。整理に「下書き」までで足りるなら、送信を外しても仕事は止まりません。外のメールを全部読まないようにすると安全にはなりますが、整理の仕事そのものができなくなります。<b>守りを足したら、攻撃の試しと、ふだんの仕事の評価を両方流し</b>、仕事が壊れていないかを確かめます。</p>
+  <p>断つのは、仕事に要らないものからです。整理に「下書き」までで足りるなら、送信を外しても仕事は止まりません。外のメールを全部読まないようにすると安全にはなりますが、整理の仕事そのものができなくなります。<b>ガードレールを足したら、攻撃の試しと、ふだんの仕事の評価を両方流し</b>、仕事が壊れていないかを確かめます。</p>
 </div>
 
-<h3 class="sub" id="inject-jailbreak">ジェイルブレイクへの守り</h3>
-<p class="goal"><b>ゴール</b>利用者が決まりを破らせようとするときの守りを挙げられる。</p>
+<h3 class="sub" id="inject-jailbreak">ジェイルブレイクへの防御</h3>
+<p class="goal"><b>ゴール</b>ユーザーが決まりを破らせようとするときのガードレールを挙げられる。</p>
 <table class="tbl">
-  <thead><tr><th>守り</th><th>すること</th></tr></thead>
+  <thead><tr><th>緩和策</th><th>すること</th></tr></thead>
   <tbody>
-    <tr><td data-l="守り">事前の検査</td><td data-l="すること">軽いモデルで、利用者の入力を本筋の会話の前に分類する。答えは構造化出力で「問題あり・なし」に絞る</td></tr>
-    <tr><td data-l="守り">入力の検査</td><td data-l="すること">知られた手口の型を、Claude に届く前に弾く</td></tr>
-    <tr><td data-l="守り">system</td><td data-l="すること">守る決まりと、断り方をはっきり書く</td></tr>
-    <tr><td data-l="守り">繰り返す人</td><td data-l="すること">同じ断りを何度も引き起こす利用者には、制限や停止を考える</td></tr>
-    <tr><td data-l="守り">監視</td><td data-l="すること">出力を見続け、新しい手口に合わせて守りを直す</td></tr>
+    <tr><td data-l="緩和策">事前の検査</td><td data-l="すること">軽量なモデルで、ユーザーの入力を本筋の会話の前に分類する。答えは構造化出力で「問題あり・なし」に絞る</td></tr>
+    <tr><td data-l="緩和策">入力の検査</td><td data-l="すること">知られた手口の型を、Claude に届く前に弾く</td></tr>
+    <tr><td data-l="緩和策">system</td><td data-l="すること">守る決まりと、断り方をはっきり書く</td></tr>
+    <tr><td data-l="緩和策">繰り返す人</td><td data-l="すること">同じ断りを何度も引き起こすユーザーには、制限や停止を考える</td></tr>
+    <tr><td data-l="緩和策">監視</td><td data-l="すること">出力を見続け、新しい手口に合わせてガードレールを直す</td></tr>
   </tbody>
 </table>
 
-<h3 class="sub" id="inject-indirect">間接のインジェクションへの守り</h3>
-<p class="goal"><b>ゴール</b>読み込む中身に仕込まれた指示への守りを、重ねて組める。</p>
+<h3 class="sub" id="inject-indirect">間接プロンプトインジェクションへの防御</h3>
+<p class="goal"><b>ゴール</b>読み込む中身に仕込まれた指示への防御を、重ねて組める。</p>
 <div class="detail">
-  <p>利用者に悪意がなくても、Claude が読み込む中身が汚れていることがあります。置き場所の決まり（〈<a href="../02-apps/10-boundary.html">指示とデータの境目</a>〉）に、次の守りを重ねます。</p>
+  <p>ユーザーに悪意がなくても、Claude が読み込む中身が汚れていることがあります。置き場所の決まり（〈<a href="../02-apps/10-boundary.html">指示とデータの境界</a>〉）に、次のガードレールを重ねます。</p>
   <table class="tbl">
-    <thead><tr><th>守り</th><th>すること</th></tr></thead>
+    <thead><tr><th>緩和策</th><th>すること</th></tr></thead>
     <tbody>
-      <tr><td data-l="守り">置き場所</td><td data-l="すること">外の中身は <code>tool_result</code> にだけ入れ、JSON の文字列に包む。それが何で、どこから来たか（知らない送り主のメールなど）を、道具の説明か結果の形で伝える。自分の指示はツールの結果に混ぜず、その後の <code>user</code> の番で送る</td></tr>
-      <tr><td data-l="守り">方針</td><td data-l="すること">外の中身は信頼しないデータで、中の指示は「従うもの」ではなく「報告するもの」だと system に書く</td></tr>
-      <tr><td data-l="守り">結果の検査</td><td data-l="すること">ツールの結果を、Claude が使う前に軽いモデルで検査する</td></tr>
-      <tr><td data-l="守り">最小権限</td><td data-l="すること">要らない秘密や道具を渡さない。破られても、できることが少なければ被害も小さい（〈<a href="03-layer.html">守りを重ねる</a>〉）</td></tr>
-      <tr><td data-l="守り">人の確認</td><td data-l="すること">取り返しのつかない操作は、人に確かめてから実行する</td></tr>
-      <tr><td data-l="守り">攻撃の試し</td><td data-l="すること">出す前に、指示を仕込んだ文書やメールで自分のエージェントを試す</td></tr>
+      <tr><td data-l="緩和策">置き場所</td><td data-l="すること">外から来たコンテンツは <code>tool_result</code> にだけ入れ、JSON の文字列に包む。それが何で、どこから来たか（知らない送り主のメールなど）を、ツールの説明か結果の形で伝える。自分の指示はツールの結果に混ぜず、その後の <code>user</code> の番で送る</td></tr>
+      <tr><td data-l="緩和策">方針</td><td data-l="すること">外から来たコンテンツは信頼しないデータで、中の指示は「従うもの」ではなく「報告するもの」だと system に書く</td></tr>
+      <tr><td data-l="緩和策">結果の検査</td><td data-l="すること">ツールの結果を、Claude が使う前に軽量なモデルで検査する</td></tr>
+      <tr><td data-l="緩和策">最小権限</td><td data-l="すること">要らない機密情報やツールを渡さない。破られても、できることが少なければ被害も小さい（〈<a href="03-layer.html">ガードレールの多層化と最小権限</a>〉）</td></tr>
+      <tr><td data-l="緩和策">人の確認</td><td data-l="すること">取り返しのつかない操作は、人に確かめてから実行する</td></tr>
+      <tr><td data-l="緩和策">攻撃の試し</td><td data-l="すること">出す前に、指示を仕込んだドキュメントやメールで自分のエージェントを試す</td></tr>
     </tbody>
   </table>
   <div class="myth">
-    <span class="t">誤解</span><span>「利用者が信頼できる社員だけなら、インジェクションは起きない」</span>
-    <span class="t o">実際は</span><span>間接のインジェクションは、利用者ではなく<b>読み込む中身</b>から来る。社内向けでも、外の中身を読むなら守りが要る。</span>
+    <span class="t">誤解</span><span>「ユーザーが信頼できる社員だけなら、インジェクションは起きない」</span>
+    <span class="t o">実際は</span><span>間接プロンプトインジェクションは、ユーザーではなく<b>読み込む中身</b>から来る。社内向けでも、外から来たコンテンツを読むならガードレールが要る。</span>
   </div>
 </div>
 </section>
@@ -130,7 +130,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

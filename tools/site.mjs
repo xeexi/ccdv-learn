@@ -18,18 +18,18 @@
  *  D2 を後ろに回したのは、アプリの設計（プラグイン・入出力の形）と構成管理（CLAUDE.md）が
  *  ツール・エージェント・Claude Code を前提にしているため。
  *  key が blueprint.mjs の DOMAINS にあるものが「配点のあるドメイン」。
- *  num は配点のないもの（まとめ）にだけ書く ── ドメインの番号は blueprint から出す。
- *  h1 はドメインの見出し、nav は上部ナビの短い名前、sub は一覧に添える1行。 */
+ *  num と h1（見出し）は配点のないもの（まとめ）にだけ書く ── 分野の番号と公式の日本語名は blueprint から出す。
+ *  nav は上部ナビの短い名前、sub は一覧に添える1行。 */
 export const DIRS = [
-  { dir: '05-models',      key: 'models',   h1: 'モデルの選択と最適化',          nav: 'モデル',       sub: '生成の仕組み・API への接続・モデル選択・費用' },
-  { dir: '08-tools',       key: 'tools',    h1: 'ツールと MCP',                  nav: 'ツールと MCP', sub: 'ツールの設計・MCP サーバ・手段の使い分け' },
-  { dir: '06-prompt',      key: 'prompt',   h1: 'プロンプトとコンテキストの設計', nav: 'プロンプト',   sub: '指示の直し方・文脈・出力の形・資料に基づく答え' },
-  { dir: '01-agents',      key: 'agents',   h1: 'エージェントとワークフロー',    nav: 'エージェント', sub: '組み方・おかしな動きの診断・作り方' },
-  { dir: '02-apps',        key: 'apps',     h1: 'アプリケーション開発と連携',    nav: 'アプリと連携', sub: 'API の仕組み・壊れた組み込みの直し方・境目・構成管理' },
-  { dir: '03-claude-code', key: 'code',     h1: 'Claude Code',                   nav: 'Claude Code',  sub: '動かし方と、拡張の選び方・配り方' },
-  { dir: '07-security',    key: 'security', h1: 'セキュリティと安全',            nav: 'セキュリティ', sub: '入力・権限・秘密の守り方' },
-  { dir: '04-debug',       key: 'debug',    h1: '評価・テスト・デバッグ',        nav: '評価と診断',   sub: '評価の設計・失敗の型の診断' },
-  { dir: '09-summary',     key: 'summary',  h1: '全体をもう一度',                nav: 'まとめ',       sub: '配点・例題・模擬試験', num: 'まとめ' },
+  { dir: '05-models',      key: 'models',   nav: 'モデル',       sub: '生成の仕組み・API への接続・モデル選択・コスト' },
+  { dir: '08-tools',       key: 'tools',    nav: 'ツールと MCP', sub: 'ツールの設計・MCP サーバー・提供手段の使い分け' },
+  { dir: '06-prompt',      key: 'prompt',   nav: 'プロンプト',   sub: 'プロンプトの改訂・コンテキスト管理・出力の形・引用' },
+  { dir: '01-agents',      key: 'agents',   nav: 'エージェント', sub: '組み方・おかしな動きの診断・作り方' },
+  { dir: '02-apps',        key: 'apps',     nav: 'アプリと統合', sub: 'API の仕組み・壊れた統合コードの直し方・境界・構成管理' },
+  { dir: '03-claude-code', key: 'code',     nav: 'Claude Code',  sub: '動かし方と、拡張の選び方・配布のしかた' },
+  { dir: '07-security',    key: 'security', nav: 'セキュリティ', sub: '入力・権限・キーの守り方' },
+  { dir: '04-debug',       key: 'debug',    nav: '評価と診断',   sub: '評価の設計・障害モードの診断' },
+  { dir: '09-summary',     key: 'summary',  nav: 'まとめ',       sub: '配点・例題・模擬試験', num: 'まとめ', h1: '全体をもう一度' },
 ];
 
 /** 設問の組み立て。

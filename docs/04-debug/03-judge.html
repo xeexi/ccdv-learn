@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>4-3　LLM に採点させる ─ 人の採点に合わせてから使う ─ Domain 4 ─ CCDV-F 学習ノート</title>
+<title>4-3　LLM-as-judge ─ キャリブレーションしてから使う ─ 分野4 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="judge">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item on" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item on" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,48 +37,48 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 4</div>
+  <div class="toc-head">分野4</div>
   <nav class="toc-list"><a class="itm toc-link" href="../04-debug/01-evalgoal.html"><span class="itm-n">4-1</span><span class="itm-t">何を測るかを決める ─ 目標・例・指標</span></a>
-<a class="itm toc-link" href="../04-debug/02-golden.html"><span class="itm-n">4-2</span><span class="itm-t">正解つきの例をそろえ、採点の方式を選ぶ</span></a>
-<a class="itm toc-link on" href="../04-debug/03-judge.html"><span class="itm-n">4-3</span><span class="itm-t">LLM に採点させる ─ 人の採点に合わせてから使う</span></a>
+<a class="itm toc-link" href="../04-debug/02-golden.html"><span class="itm-n">4-2</span><span class="itm-t">ゴールデンセットをそろえ、採点の方式を選ぶ</span></a>
+<a class="itm toc-link on" href="../04-debug/03-judge.html"><span class="itm-n">4-3</span><span class="itm-t">LLM-as-judge ─ キャリブレーションしてから使う</span></a>
 <a class="toc-link toc-sub" href="#judge-prompt">判定がそろう頼み方</a>
 <a class="toc-link toc-sub" href="#judge-gap">食い違いの読み方</a>
-<a class="itm toc-link" href="../04-debug/04-regress.html"><span class="itm-n">4-4</span><span class="itm-t">壊れていないかを、変えるたびに確かめる</span></a>
+<a class="itm toc-link" href="../04-debug/04-regress.html"><span class="itm-n">4-4</span><span class="itm-t">回帰テスト ─ 壊れていないかを、変えるたびに確かめる</span></a>
 <a class="itm toc-link itm-quiz" href="../04-debug/05-q1.html"><span class="itm-n">4-5</span><span class="itm-t">理解度チェック ─ 評価の設計</span></a>
-<a class="itm toc-link" href="../04-debug/06-modes.html"><span class="itm-n">4-6</span><span class="itm-t">失敗の型を見分ける</span></a>
+<a class="itm toc-link" href="../04-debug/06-modes.html"><span class="itm-n">4-6</span><span class="itm-t">障害モードを見分ける</span></a>
 <a class="itm toc-link" href="../04-debug/07-trace.html"><span class="itm-n">4-7</span><span class="itm-t">どこで壊れたかを切り分ける</span></a>
-<a class="itm toc-link itm-quiz" href="../04-debug/08-q2.html"><span class="itm-n">4-8</span><span class="itm-t">理解度チェック ─ 失敗の診断</span></a></nav>
+<a class="itm toc-link itm-quiz" href="../04-debug/08-q2.html"><span class="itm-n">4-8</span><span class="itm-t">理解度チェック ─ 障害の診断</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="debug"><b>Domain 4</b><span>評価・テスト・デバッグ</span></p>
+<p class="crumb" data-domain="debug"><b>分野4</b><span>評価、テスト、デバッグ</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../04-debug/02-golden.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../04-debug/04-regress.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="judge">
 <header class="sec-head">
-  <h2>4-3　LLM に採点させる ─ 人の採点に合わせてから使う</h2>
+  <h2>4-3　LLM-as-judge ─ キャリブレーションしてから使う</h2>
 </header>
 <p class="goal"><b>ゴール</b>LLM-as-judge を、人の採点と合うことを確かめてから使う手順を説明できる。</p>
-<p class="cast" data-cast="claude,judge,human"><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-amber">採点役の Claude</span><span class="c-ar">→</span><span class="c-neutral">人</span></p>
-<p class="lead">口調や分かりやすさのように、文字の一致では採点できない出力があります。そこで、基準を渡した別の呼び出しに採点させるのが <b>LLM-as-judge</b> です。採点役も間違えるので、<b>人の採点と合うことを確かめて（<span data-en="較正">較正（calibrated）</span>）から</b>広げます。</p>
-<p class="task" data-s="eval-design"><span class="tn">DOMAIN 4</span><b>Evaluation Design</b></p>
+<p class="cast" data-cast="claude,judge,human"><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-amber">評価器の Claude</span><span class="c-ar">→</span><span class="c-neutral">人</span></p>
+<p class="lead">口調や分かりやすさのように、文字の一致では採点できない出力があります。そこで、基準を渡した別の呼び出しに採点させるのが <b>LLM-as-judge</b> です。評価器も間違えるので、<b>人間がラベル付けしたデータと判定が合うことを確かめてから</b>広げます。この作業が<span data-en="キャリブレーション">キャリブレーション（calibrated）</span>です。</p>
+<p class="task" data-s="eval-design"><span class="tn">分野4</span><b>評価の設計</b> <span class="en">Evaluation Design</span></p>
 
 <div class="figbox"><figure class="fig run">
-  <p class="fig-t">採点役を人に合わせる手順</p>
+  <p class="fig-t">評価器を人に合わせる手順</p>
   <ol class="fig-steps">
-    <li class="s1"><span class="fig-who">人</span><span class="fig-do">同じ例を人が採点し、手本の判定を作る</span></li>
-    <li class="s2"><span class="fig-who">採点役</span><span class="fig-do">その例を、基準を渡した LLM に採点させる</span></li>
+    <li class="s1"><span class="fig-who">人</span><span class="fig-do">同じ例を人が採点し、ラベル付けしたデータを作る</span></li>
+    <li class="s2"><span class="fig-who">評価器</span><span class="fig-do">その例を、基準を渡した LLM に採点させる</span></li>
     <li class="s3"><span class="fig-who">比べる</span><span class="fig-do">2つの判定が食い違った例を、1件ずつ読む</span></li>
     <li class="s4"><span class="fig-who">直す</span><span class="fig-do">基準の書き方を直し、食い違いが減るまで繰り返す</span></li>
     <li class="s5"><span class="fig-who">広げる</span><span class="fig-do">合うようになったら全件に使い、ときどき人が抜き取る</span></li>
   </ol>
-  <p class="fig-f">較正は1回で終わらない。<b>採点役のモデルや基準を変えたら、もう一度人と比べる</b>。</p>
+  <p class="fig-f">キャリブレーションは1回で終わらない。<b>評価器のモデルや基準を変えたら、もう一度人と比べる</b>。</p>
 </figure></div>
-<p class="point"><b>ポイント</b>採点役の点は、人の採点と合うと分かって初めて使える。合わせる前の点で、良くなった・悪くなったと言わない。</p>
+<p class="point"><b>ポイント</b>評価器の点は、人の採点と合うと分かって初めて使える。合わせる前の点で、良くなった・悪くなったと言わない。</p>
 
 <h3 class="sub" id="judge-prompt">判定がそろう頼み方</h3>
-<p class="goal"><b>ゴール</b>採点役のプロンプトを、判定が揺れにくい形で書ける。</p>
+<p class="goal"><b>ゴール</b>評価器のプロンプトを、判定が揺れにくい形で書ける。</p>
 <div class="figbox" style="padding:16px 18px">
-  <p class="codelabel">採点役に渡すプロンプトの例</p>
+  <p class="codelabel">評価器に渡すプロンプトの例</p>
   <pre class="code"><span class="k">&lt;rubric&gt;</span><span class="n">1</span>
 返金の可否が規程と合っていれば correct。
 合っていなければ incorrect。
@@ -88,29 +88,29 @@
 <span class="k">&lt;answer&gt;</span>{採点する答え}<span class="k">&lt;/answer&gt;</span>
 判定だけを <span class="k">&lt;result&gt;</span> タグで返す。<span class="n">3</span></pre>
   <ol class="ann">
-    <li><span class="n">1</span><span>「良い答えか」ではなく、<b>何がそろえば合格か</b>を書く。口調も見たいなら、観点ごとに別の採点役に分ける。</span></li>
-    <li><span class="n">2</span><span>材料が足りないときの逃げ道を置く。無いと、採点役も当てずっぽうで答える。</span></li>
+    <li><span class="n">1</span><span>「良い答えか」ではなく、<b>何がそろえば合格か</b>を書く。口調も見たいなら、観点ごとに別の評価器に分ける。</span></li>
+    <li><span class="n">2</span><span>材料が足りないときの逃げ道を置く。無いと、評価器も当てずっぽうで答える。</span></li>
     <li><span class="n">3</span><span>決まった語か、1〜5のような段階で返させ、コードで数える。自由な感想は集計できない。</span></li>
   </ol>
 </div>
 <div class="detail">
-  <p>採点役には、判定の前に考えさせる設定（thinking）を使うと、込み入った判定が良くなります。また、<b>答えを作ったモデルとは別のモデル</b>に採点させるのが、一般に良い作り方です。</p>
+  <p>評価器には、判定の前に考えさせる設定（thinking）を使うと、込み入った判定が良くなります。また、<b>答えを作ったモデルとは別のモデル</b>に採点させるのが、一般に良い作り方です。</p>
 </div>
 
 <h3 class="sub" id="judge-gap">食い違いの読み方</h3>
-<p class="goal"><b>ゴール</b>人と採点役が食い違ったとき、どこを直すかを選べる。</p>
+<p class="goal"><b>ゴール</b>人と評価器が食い違ったとき、どこを直すかを選べる。</p>
 <table class="tbl">
   <thead><tr><th>食い違い</th><th>起きていること</th><th>直すもの</th></tr></thead>
   <tbody>
-    <tr><td data-l="食い違い">人どうし</td><td data-l="起きていること">人の判定も割れる。何を合格とするかが決まっていない</td><td data-l="直すもの">採点役より先に、基準と例</td></tr>
+    <tr><td data-l="食い違い">人どうし</td><td data-l="起きていること">人の判定も割れる。何を合格とするかが決まっていない</td><td data-l="直すもの">評価器より先に、基準と例</td></tr>
     <tr><td data-l="食い違い">甘い採点</td><td data-l="起きていること">人が不合格にした答えを、合格にしている</td><td data-l="直すもの">不合格の条件を書き、実際の例を添える</td></tr>
     <tr><td data-l="食い違い">観点</td><td data-l="起きていること">混ざっている。丁寧な文章だと、中身の誤りを見逃す</td><td data-l="直すもの">正しさと口調を、別の採点に分ける</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>全体の一致率だけで安心しないようにします。合格の例が多いと、<b>不合格を全部見逃しても一致率は高く出ます</b>。人が不合格にした例だけを取り出して、採点役も不合格にできたかを見ます。</p>
+  <p>全体の一致率だけで安心しないようにします。合格の例が多いと、<b>不合格を全部見逃しても一致率は高く出ます</b>。人が不合格にした例だけを取り出して、評価器も不合格にできたかを見ます。</p>
   <div class="myth">
-    <span class="t">誤解</span><span>「採点役に賢いモデルを使えば、人の採点と比べなくてよい」</span>
+    <span class="t">誤解</span><span>「評価器に賢いモデルを使えば、人の採点と比べなくてよい」</span>
     <span class="t o">実際は</span><span>賢さと、<b>こちらの基準と合うか</b>は別のこと。どのモデルを使っても、人の採点と比べて確かめる。</span>
   </div>
 </div>
@@ -126,7 +126,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

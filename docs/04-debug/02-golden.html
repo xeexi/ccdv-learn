@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>4-2　正解つきの例をそろえ、採点の方式を選ぶ ─ Domain 4 ─ CCDV-F 学習ノート</title>
+<title>4-2　ゴールデンセットをそろえ、採点の方式を選ぶ ─ 分野4 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="golden">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item on" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item on" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,40 +37,40 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 4</div>
+  <div class="toc-head">分野4</div>
   <nav class="toc-list"><a class="itm toc-link" href="../04-debug/01-evalgoal.html"><span class="itm-n">4-1</span><span class="itm-t">何を測るかを決める ─ 目標・例・指標</span></a>
-<a class="itm toc-link on" href="../04-debug/02-golden.html"><span class="itm-n">4-2</span><span class="itm-t">正解つきの例をそろえ、採点の方式を選ぶ</span></a>
+<a class="itm toc-link on" href="../04-debug/02-golden.html"><span class="itm-n">4-2</span><span class="itm-t">ゴールデンセットをそろえ、採点の方式を選ぶ</span></a>
 <a class="toc-link toc-sub" href="#golden-grade">採点の3つの方式</a>
-<a class="itm toc-link" href="../04-debug/03-judge.html"><span class="itm-n">4-3</span><span class="itm-t">LLM に採点させる ─ 人の採点に合わせてから使う</span></a>
-<a class="itm toc-link" href="../04-debug/04-regress.html"><span class="itm-n">4-4</span><span class="itm-t">壊れていないかを、変えるたびに確かめる</span></a>
+<a class="itm toc-link" href="../04-debug/03-judge.html"><span class="itm-n">4-3</span><span class="itm-t">LLM-as-judge ─ キャリブレーションしてから使う</span></a>
+<a class="itm toc-link" href="../04-debug/04-regress.html"><span class="itm-n">4-4</span><span class="itm-t">回帰テスト ─ 壊れていないかを、変えるたびに確かめる</span></a>
 <a class="itm toc-link itm-quiz" href="../04-debug/05-q1.html"><span class="itm-n">4-5</span><span class="itm-t">理解度チェック ─ 評価の設計</span></a>
-<a class="itm toc-link" href="../04-debug/06-modes.html"><span class="itm-n">4-6</span><span class="itm-t">失敗の型を見分ける</span></a>
+<a class="itm toc-link" href="../04-debug/06-modes.html"><span class="itm-n">4-6</span><span class="itm-t">障害モードを見分ける</span></a>
 <a class="itm toc-link" href="../04-debug/07-trace.html"><span class="itm-n">4-7</span><span class="itm-t">どこで壊れたかを切り分ける</span></a>
-<a class="itm toc-link itm-quiz" href="../04-debug/08-q2.html"><span class="itm-n">4-8</span><span class="itm-t">理解度チェック ─ 失敗の診断</span></a></nav>
+<a class="itm toc-link itm-quiz" href="../04-debug/08-q2.html"><span class="itm-n">4-8</span><span class="itm-t">理解度チェック ─ 障害の診断</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="debug"><b>Domain 4</b><span>評価・テスト・デバッグ</span></p>
+<p class="crumb" data-domain="debug"><b>分野4</b><span>評価、テスト、デバッグ</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../04-debug/01-evalgoal.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../04-debug/03-judge.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="golden">
 <header class="sec-head">
-  <h2>4-2　正解つきの例をそろえ、採点の方式を選ぶ</h2>
+  <h2>4-2　ゴールデンセットをそろえ、採点の方式を選ぶ</h2>
 </header>
-<p class="goal"><b>ゴール</b>golden set に入れる例を選び、採点の方式を使い分けられる。</p>
-<p class="lead">評価には、入力と、その入力に期待する正しい結果の組が要ります。この組を集め、何かを変えるたびに同じもので試すのが <b>golden set</b> です。数を集めることより、<b>実際に起きることを映しているか</b>が大事です。</p>
-<p class="task" data-s="eval-design"><span class="tn">DOMAIN 4</span><b>Evaluation Design</b></p>
+<p class="goal"><b>ゴール</b>ゴールデンセットに入れる例を選び、採点の方式を使い分けられる。</p>
+<p class="lead">評価には、入力と、その入力に期待する正しい結果の組が要ります。この組を集め、何かを変えるたびに同じもので試すのが<b>ゴールデンセット</b>です。数を集めることより、<b>実際に起きることを映しているか</b>が大事です。</p>
+<p class="task" data-s="eval-design"><span class="tn">分野4</span><b>評価の設計</b> <span class="en">Evaluation Design</span></p>
 
 <table class="tbl">
   <thead><tr><th>そろえ方</th><th>すること</th><th>しないと起きること</th></tr></thead>
   <tbody>
-    <tr><td data-l="そろえ方">実例から</td><td data-l="すること">手で確かめてきたことや、本番で実際に起きた失敗から作る。20〜50件で始められる</td><td data-l="しないと起きること">点は高いのに、利用者の不満が減らない</td></tr>
+    <tr><td data-l="そろえ方">実例から</td><td data-l="すること">手で確かめてきたことや、本番で実際に起きた失敗から作る。20〜50件で始められる</td><td data-l="しないと起きること">点は高いのに、ユーザーの不満が減らない</td></tr>
     <tr><td data-l="そろえ方">端の場合</td><td data-l="すること">関係のない入力・長すぎる入力・誤字や書き漏れのある入力も入れる</td><td data-l="しないと起きること">ふだんと違う入力で、初めて壊れる</td></tr>
     <tr><td data-l="そろえ方">両側</td><td data-l="すること">するべき場面と、<b>してはいけない場面</b>の両方を入れる</td><td data-l="しないと起きること">「検索するべき場面」だけで直すと、何でも検索するようになる</td></tr>
     <tr><td data-l="そろえ方">判定の一致</td><td data-l="すること">詳しい人が2人で見て、別々に同じ判定になる例にする</td><td data-l="しないと起きること">例のあいまいさが、点の揺れになって出る</td></tr>
     <tr><td data-l="そろえ方">取り置き</td><td data-l="すること">直すときに見る例と、最後の確かめにだけ使う例を分ける</td><td data-l="しないと起きること">見ていた例にだけ合う直しになっても、気づけない</td></tr>
   </tbody>
 </table>
-<p class="point"><b>ポイント</b>golden set は、実際の失敗から小さく始めて育てる。本番で新しい失敗が見つかったら、直す前に例に足す。</p>
+<p class="point"><b>ポイント</b>ゴールデンセットは、実際の失敗から小さく始めて育てる。本番で新しい失敗が見つかったら、直す前に例に足す。</p>
 
 <h3 class="sub" id="golden-grade">採点の3つの方式</h3>
 <p class="goal"><b>ゴール</b>採点の方式を、確かさ・速さ・向く仕事で選べる。</p>
@@ -79,11 +79,11 @@
   <tbody>
     <tr><td data-l="方式">コード</td><td data-l="強いところ">いちばん速く、確か。何度でも同じ判定になる</td><td data-l="弱いところ">決めた形と違う正しい答えを、誤りにしてしまう</td><td data-l="向く仕事">一致、含むべき語、形、テストの合否、最後の状態</td></tr>
     <tr><td data-l="方式">LLM</td><td data-l="強いところ">書き方の違いを許して、中身で判定できる</td><td data-l="弱いところ">判定が揺れる。人の採点と合うかを、先に確かめる必要がある</td><td data-l="向く仕事">分かりやすさ、口調、根拠があるか</td></tr>
-    <tr><td data-l="方式">人</td><td data-l="強いところ">質がいちばん高く、ほかの方式の手本になる</td><td data-l="弱いところ">遅く、高い</td><td data-l="向く仕事">LLM の採点を合わせるための手本と、抜き取りの確認</td></tr>
+    <tr><td data-l="方式">人</td><td data-l="強いところ">質がいちばん高く、ほかの方式を合わせる基準になる</td><td data-l="弱いところ">遅く、高い</td><td data-l="向く仕事">LLM をキャリブレーションするためのラベル付けと、抜き取りの確認</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>選ぶ順は、<b>コードで判定できるものはコードで、できないものだけ LLM で、人は手本と抜き取りに</b>です。多めの例を自動で採点するほうが、少ない例を人が丁寧に採点するより役に立ちます。</p>
+  <p>選ぶ順は、<b>コードで判定できるものはコードで、できないものだけ LLM で、人はラベル付けと抜き取りに</b>です。多めの例を自動で採点するほうが、少ない例を人が丁寧に採点するより役に立ちます。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「例を何百件もそろえてからでないと、評価は始められない」</span>
     <span class="t o">実際は</span><span>作り始めは1回の変更の影響が大きいので、<b>少ない例でも差が見える</b>。遅らせるほど、動いているものから基準を逆に拾い出すことになる。</span>
@@ -101,7 +101,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

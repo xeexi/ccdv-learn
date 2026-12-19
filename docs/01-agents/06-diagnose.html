@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1-6　おかしな動きから、欠けている型を当てる ─ Domain 1 ─ CCDV-F 学習ノート</title>
+<title>1-6　おかしな動きから、欠けているパターンを当てる ─ 分野1 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="diagnose">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,61 +37,61 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 1</div>
+  <div class="toc-head">分野1</div>
   <nav class="toc-list"><a class="itm toc-link" href="../01-agents/01-workflow.html"><span class="itm-n">1-1</span><span class="itm-t">ワークフローか、エージェントか</span></a>
-<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">監督役と子 ─ 仕事を分ける形</span></a>
+<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">オーケストレーターとサブエージェント ─ 仕事を分ける形</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/03-q1.html"><span class="itm-n">1-3</span><span class="itm-t">理解度チェック ─ 組み方</span></a>
 <a class="itm toc-link" href="../01-agents/04-loop.html"><span class="itm-n">1-4</span><span class="itm-t">ループの1周 ─ ツールを使い続ける</span></a>
-<a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ 記憶・窓・子</span></a>
-<a class="itm toc-link on" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けている型を当てる</span></a>
-<a class="toc-link toc-sub" href="#diagnose-trace">記録のどこを見るか</a>
-<a class="toc-link toc-sub" href="#diagnose-same">同じ「忘れる」でも、型が違う</a>
-<a class="toc-link toc-sub" href="#diagnose-mis">型を使いすぎる誤り</a>
+<a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ メモリ・コンテキスト・サブエージェント</span></a>
+<a class="itm toc-link on" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けているパターンを当てる</span></a>
+<a class="toc-link toc-sub" href="#diagnose-trace">トレースのどこを見るか</a>
+<a class="toc-link toc-sub" href="#diagnose-same">同じ「忘れる」でも、パターンが違う</a>
+<a class="toc-link toc-sub" href="#diagnose-mis">パターンを使いすぎる誤り</a>
 <a class="itm toc-link itm-quiz" href="../01-agents/07-q2.html"><span class="itm-n">1-7</span><span class="itm-t">理解度チェック ─ おかしな動きの診断</span></a>
 <a class="itm toc-link" href="../01-agents/08-sdk.html"><span class="itm-n">1-8</span><span class="itm-t">Agent SDK で作る</span></a>
-<a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">自前のループとハーネス</span></a>
-<a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ 自前か、Anthropic が動かすか</span></a>
+<a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">カスタムのエージェントループとハーネス</span></a>
+<a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ セルフホストか、マネージドか</span></a>
 <a class="itm toc-link" href="../01-agents/11-hooks.html"><span class="itm-n">1-11</span><span class="itm-t">決まった処理はフックで</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/12-q3.html"><span class="itm-n">1-12</span><span class="itm-t">理解度チェック ─ エージェントの作り方</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="agents"><b>Domain 1</b><span>エージェントとワークフロー</span></p>
+<p class="crumb" data-domain="agents"><b>分野1</b><span>エージェントとワークフロー</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../01-agents/05-memory.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../01-agents/07-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="diagnose">
 <header class="sec-head">
-  <h2>1-6　おかしな動きから、欠けている型を当てる</h2>
+  <h2>1-6　おかしな動きから、欠けているパターンを当てる</h2>
 </header>
-<p class="goal"><b>ゴール</b>動きの記録を読んで、欠けている型か、使い方を誤った型を言い当て、直す手を選べる。</p>
-<p class="lead">エージェントがおかしな動きをしても、指示を書き足したり、モデルを替えたりするだけでは直らないことがよくあります。原因が、<b>終わり方・子の使い方・記憶・窓の管理といった組み方の型</b>のほうにあるからです。</p>
-<p class="task" data-s="agent-diagnosis"><span class="tn">DOMAIN 1</span><b>Agent Pattern Diagnosis</b></p>
+<p class="goal"><b>ゴール</b>トレースを読んで、欠けているパターンか、誤って適用しているパターンを言い当て、直す手を選べる。</p>
+<p class="lead">エージェントがおかしな動きをしても、指示を書き足したり、モデルを替えたりするだけでは直らないことがよくあります。原因が、<b>ループの終了・サブエージェントの使い方・メモリ・コンテキストウィンドウの管理といった設計パターン</b>のほうにあるからです。</p>
+<p class="task" data-s="agent-diagnosis"><span class="tn">分野1</span><b>エージェントパターンの診断</b> <span class="en">Agent Pattern Diagnosis</span></p>
 
 <table class="tbl">
-  <thead><tr><th>型</th><th>欠けているときの動き</th><th>直す手</th></tr></thead>
+  <thead><tr><th>パターン</th><th>欠けているときの動き</th><th>直す手</th></tr></thead>
   <tbody>
-    <tr><td data-l="型">終わり方</td><td data-l="欠けているときの動き">同じ道具を同じ引数で呼び続ける。まだ道具を頼んでいるのに終わる</td><td data-l="直す手"><code>stop_reason</code> で続けるかを決め、反復の上限を保険に置く（〈<a href="04-loop.html">ループの1周</a>〉）</td></tr>
-    <tr><td data-l="型">子の隔離</td><td data-l="欠けているときの動き">調べ物の中身で、監督役の窓が埋まる。子が前提を知らずに、見当違いの仕事をする</td><td data-l="直す手">調べ物は子の窓で済ませ、要点だけを返させる。渡す文に、前提を書く</td></tr>
-    <tr><td data-l="型">記憶</td><td data-l="欠けているときの動き">会話が替わるたびに、同じ調べ物や同じ失敗を繰り返す</td><td data-l="直す手">分かったことを窓の外に書き、始めに読ませる（〈<a href="05-memory.html">長く動かす</a>〉）</td></tr>
-    <tr><td data-l="型">窓の管理</td><td data-l="欠けているときの動き">1つの会話の後半になるほど、最初に決めた条件を破る</td><td data-l="直す手">古い道具の結果を刈り込み、要る所で圧縮する（〈<a href="../06-prompt/05-prune.html">窓を守る</a>〉）</td></tr>
+    <tr><td data-l="パターン">ループの終了</td><td data-l="欠けているときの動き">同じツールを同じ引数で呼び続ける。まだツールを頼んでいるのに終わる</td><td data-l="直す手"><code>stop_reason</code> で続けるかを決め、反復の上限を保険に置く（〈<a href="04-loop.html">ループの1周</a>〉）</td></tr>
+    <tr><td data-l="パターン">サブエージェントの分離</td><td data-l="欠けているときの動き">調べ物の中身で、オーケストレーターのコンテキストウィンドウが埋まる。サブエージェントが前提を知らずに、見当違いの仕事をする</td><td data-l="直す手">調べ物はサブエージェントのコンテキストで済ませ、要点だけを返させる。渡す文に、前提を書く</td></tr>
+    <tr><td data-l="パターン">メモリ</td><td data-l="欠けているときの動き">会話が替わるたびに、同じ調べ物や同じ失敗を繰り返す</td><td data-l="直す手">分かったことをコンテキストの外に書き、始めに読ませる（〈<a href="05-memory.html">長く動かす</a>〉）</td></tr>
+    <tr><td data-l="パターン">コンテキストウィンドウの管理</td><td data-l="欠けているときの動き">1つの会話の後半になるほど、最初に決めた条件を破る</td><td data-l="直す手">古いツールの結果を削減し、要る所で圧縮する（〈<a href="../06-prompt/05-prune.html">コンテキストを守る</a>〉）</td></tr>
   </tbody>
 </table>
-<p class="point"><b>ポイント</b>症状の名前ではなく、<b>いつ・どこで起きたか</b>で型を当てる。会話の後半なら窓、会話をまたいだ所なら記憶、子に渡した所なら隔離。</p>
+<p class="point"><b>ポイント</b>症状の名前ではなく、<b>いつ・どこで起きたか</b>でパターンを当てる。会話の後半ならコンテキスト、会話をまたいだ所ならメモリ、サブエージェントに渡した所なら分離。</p>
 
-<h3 class="sub" id="diagnose-trace">記録のどこを見るか</h3>
-<p class="goal"><b>ゴール</b>動きの記録（トレース）の、どこを見れば型が分かるかを言える。</p>
+<h3 class="sub" id="diagnose-trace">トレースのどこを見るか</h3>
+<p class="goal"><b>ゴール</b>トレース（動きの記録）の、どこを見ればパターンが分かるかを言える。</p>
 <table class="tbl">
   <thead><tr><th>見る所</th><th>分かること</th></tr></thead>
   <tbody>
-    <tr><td data-l="見る所">止まり方</td><td data-l="分かること"><code>end_turn</code> で終わったか、上限で止められたか。いつも上限で止まるなら、終わり方の型が欠けている</td></tr>
+    <tr><td data-l="見る所">止まり方</td><td data-l="分かること"><code>end_turn</code> で終わったか、上限で止められたか。いつも上限で止まるなら、ループの終了のパターンが欠けている</td></tr>
     <tr><td data-l="見る所">引数</td><td data-l="分かること">同じ引数の呼び出しが並ぶなら、結果が次の判断に役立っていない。失敗を空の結果で返していないかを疑う</td></tr>
-    <tr><td data-l="見る所">入力の量</td><td data-l="分かること">1周ごとに急に増える所が、窓を埋めている犯人。何の結果が入ったかを見る</td></tr>
-    <tr><td data-l="見る所">子への文</td><td data-l="分かること">子に要る前提（対象・決まったこと・返す形）が、渡した文の中にあるか</td></tr>
+    <tr><td data-l="見る所">入力の量</td><td data-l="分かること">1周ごとに急に増える所が、コンテキストを埋めている犯人。何の結果が入ったかを見る</td></tr>
+    <tr><td data-l="見る所">サブエージェントへの文</td><td data-l="分かること">サブエージェントに要る前提（対象・決まったこと・返す形）が、渡した文の中にあるか</td></tr>
     <tr><td data-l="見る所">会話の頭</td><td data-l="分かること">前の会話で決めたことが入っているか。無ければ、Claude は知らない</td></tr>
   </tbody>
 </table>
 <div class="figbox" style="padding:16px 18px">
-  <p class="codelabel">読んでみる ─ 上限の 40 周で止まった記録</p>
-  <pre class="code">周  結果  入力トークン  道具（引数）
+  <p class="codelabel">読んでみる ─ 上限の 40 周で止まったトレース</p>
+  <pre class="code">周  結果  入力トークン  ツール（引数）
  7  []    9,100        search(<span class="s">"返金 規程"</span>)<span class="n">1</span>
  8  []    9,200        search(<span class="s">"返金 規程"</span>)
  9  []    9,300        search(<span class="s">"返金の規程"</span>)<span class="n">2</span>
@@ -99,32 +99,32 @@
 40  max_turns で停止<span class="n">3</span></pre>
   <ol class="ann">
     <li><span class="n">1</span><span>結果が空。「0件だった」のか「検索に失敗した」のかが、Claude には分からない。</span></li>
-    <li><span class="n">2</span><span>言い換えて試し続けている。入力の量はほとんど増えていないので、窓の問題ではない。</span></li>
-    <li><span class="n">3</span><span>上限は働いたが、原因は残っている。直すのは道具の返し方で、失敗なら <code>is_error</code> と理由、0件なら「0件」と返す。</span></li>
+    <li><span class="n">2</span><span>言い換えて試し続けている。入力の量はほとんど増えていないので、コンテキストの問題ではない。</span></li>
+    <li><span class="n">3</span><span>上限は働いたが、原因は残っている。直すのはツールの返し方で、失敗なら <code>is_error</code> と理由、0件なら「0件」と返す。</span></li>
   </ol>
 </div>
 
-<h3 class="sub" id="diagnose-same">同じ「忘れる」でも、型が違う</h3>
+<h3 class="sub" id="diagnose-same">同じ「忘れる」でも、パターンが違う</h3>
 <p class="goal"><b>ゴール</b>よく似た症状を、起きた所で見分けて、別々の手を選べる。</p>
 <p>「金額は税込みで書く、という決まりを忘れる」という同じ症状でも、起きた所で直し方が変わります。</p>
 <table class="tbl">
   <thead><tr><th>起きた所</th><th>原因</th><th>直す手</th></tr></thead>
   <tbody>
-    <tr><td data-l="起きた所">会話の後半</td><td data-l="原因">古い結果に埋もれ、決まりへの注意が薄れた</td><td data-l="直す手">要らない結果を刈り込む。決まりは system に置く</td></tr>
-    <tr><td data-l="起きた所">圧縮の直後</td><td data-l="原因">要約から、決まりが落ちた</td><td data-l="直す手">圧縮で残すものを指示する。消えて困る決まりは、system か記憶に置く</td></tr>
-    <tr><td data-l="起きた所">翌日の会話</td><td data-l="原因">前の会話の中身は、残っていない</td><td data-l="直す手">記憶に書き、始めに読ませる</td></tr>
-    <tr><td data-l="起きた所">子の仕事</td><td data-l="原因">子は、親の会話を知らない</td><td data-l="直す手">子に渡す文か、子の定義に書く</td></tr>
+    <tr><td data-l="起きた所">会話の後半</td><td data-l="原因">古い結果に埋もれ、決まりへの注意が薄れた</td><td data-l="直す手">要らない結果を削減する。決まりは system に置く</td></tr>
+    <tr><td data-l="起きた所">圧縮の直後</td><td data-l="原因">要約から、決まりが落ちた</td><td data-l="直す手">圧縮で残すものを指示する。消えて困る決まりは、system かメモリに置く</td></tr>
+    <tr><td data-l="起きた所">翌日の会話</td><td data-l="原因">前の会話の中身は、残っていない</td><td data-l="直す手">メモリに書き、始めに読ませる</td></tr>
+    <tr><td data-l="起きた所">サブエージェントの仕事</td><td data-l="原因">サブエージェントは、親の会話を知らない</td><td data-l="直す手">サブエージェントに渡す文か、サブエージェント定義に書く</td></tr>
   </tbody>
 </table>
 
-<h3 class="sub" id="diagnose-mis">型を使いすぎる誤り</h3>
-<p class="goal"><b>ゴール</b>要らない型を足したせいの不具合を見分け、外す判断ができる。</p>
+<h3 class="sub" id="diagnose-mis">パターンを使いすぎる誤り</h3>
+<p class="goal"><b>ゴール</b>要らないパターンを足したせいの不具合を見分け、外す判断ができる。</p>
 <table class="tbl">
-  <thead><tr><th>型</th><th>誤った使い方</th><th>起きること</th><th>直す手</th></tr></thead>
+  <thead><tr><th>パターン</th><th>誤った使い方</th><th>起きること</th><th>直す手</th></tr></thead>
   <tbody>
-    <tr><td data-l="型">子</td><td data-l="誤った使い方">小さな仕事を子に分ける</td><td data-l="起きること">1行の調べ物に子が何体も起き、費用と待ち時間が跳ねる</td><td data-l="直す手">親が自分で済ませる。子を使う条件と、数の上限を決める</td></tr>
-    <tr><td data-l="型">子</td><td data-l="誤った使い方">互いに依存する仕事を分ける</td><td data-l="起きること">子ごとに決め方が食い違い、つなぐと合わない</td><td data-l="直す手">1体に戻して、同じ文脈で進める</td></tr>
-    <tr><td data-l="型">記憶</td><td data-l="誤った使い方">何でも記憶に書く</td><td data-l="起きること">古くなったメモに従って、いまは無い手順を試す</td><td data-l="直す手">変わることは書かない。古いメモは消し、今の状態を確かめてから動かす</td></tr>
+    <tr><td data-l="パターン">サブエージェント</td><td data-l="誤った使い方">小さな仕事をサブエージェントに分ける</td><td data-l="起きること">1行の調べ物にサブエージェントが何体も起き、コストとレイテンシが跳ねる</td><td data-l="直す手">親が自分で済ませる。サブエージェントを使う条件と、数の上限を決める</td></tr>
+    <tr><td data-l="パターン">サブエージェント</td><td data-l="誤った使い方">互いに依存する仕事を分ける</td><td data-l="起きること">サブエージェントごとに決め方が食い違い、つなぐと合わない</td><td data-l="直す手">1体に戻して、同じコンテキストで進める</td></tr>
+    <tr><td data-l="パターン">メモリ</td><td data-l="誤った使い方">何でもメモリに書く</td><td data-l="起きること">古くなったメモに従って、いまは無い手順を試す</td><td data-l="直す手">変わることは書かない。古いメモは消し、今の状態を確かめてから動かす</td></tr>
   </tbody>
 </table>
 <div class="detail">
@@ -145,7 +145,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

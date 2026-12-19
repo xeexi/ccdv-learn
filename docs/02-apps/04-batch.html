@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2-4　まとめて安く ─ Batch API ─ Domain 2 ─ CCDV-F 学習ノート</title>
+<title>2-4　バッチ処理 ─ Batch API でまとめて安く ─ 分野2 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="batch">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item on" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item on" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,47 +37,47 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 2</div>
+  <div class="toc-head">分野2</div>
   <nav class="toc-list"><a class="itm toc-link" href="../02-apps/01-blocks.html"><span class="itm-n">2-1</span><span class="itm-t">メッセージと content ブロック</span></a>
 <a class="itm toc-link" href="../02-apps/02-data.html"><span class="itm-n">2-2</span><span class="itm-t">データの渡し方と、呼び出し口</span></a>
-<a class="itm toc-link" href="../02-apps/03-stream.html"><span class="itm-n">2-3</span><span class="itm-t">逐次で受け取る ─ streaming</span></a>
-<a class="itm toc-link on" href="../02-apps/04-batch.html"><span class="itm-n">2-4</span><span class="itm-t">まとめて安く ─ Batch API</span></a>
+<a class="itm toc-link" href="../02-apps/03-stream.html"><span class="itm-n">2-3</span><span class="itm-t">ストリーミングで受け取る</span></a>
+<a class="itm toc-link on" href="../02-apps/04-batch.html"><span class="itm-n">2-4</span><span class="itm-t">バッチ処理 ─ Batch API でまとめて安く</span></a>
 <a class="toc-link toc-sub" href="#batch-id">custom_id で突き合わせる</a>
 <a class="toc-link toc-sub" href="#batch-plan">締め切りと、試し流し</a>
 <a class="itm toc-link itm-quiz" href="../02-apps/05-q1.html"><span class="itm-n">2-5</span><span class="itm-t">理解度チェック ─ API の仕組み</span></a>
 <a class="itm toc-link" href="../02-apps/06-errors.html"><span class="itm-n">2-6</span><span class="itm-t">エラーの種類と、立て直し方</span></a>
-<a class="itm toc-link" href="../02-apps/07-repair.html"><span class="itm-n">2-7</span><span class="itm-t">壊れた組み込みを直す</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/08-q2.html"><span class="itm-n">2-8</span><span class="itm-t">理解度チェック ─ 壊れた組み込み</span></a>
-<a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">入口ごとに、指示の読まれ方が違う</span></a>
-<a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境目</span></a>
-<a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
-<a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
-<a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
-<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
+<a class="itm toc-link" href="../02-apps/07-repair.html"><span class="itm-n">2-7</span><span class="itm-t">壊れた統合コードを直す</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/08-q2.html"><span class="itm-n">2-8</span><span class="itm-t">理解度チェック ─ 壊れた統合コード</span></a>
+<a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">サーフェスごとに、指示の読まれ方が違う</span></a>
+<a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境界</span></a>
+<a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力のスキーマを設計する</span></a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションをどこで区切り、何を残すか</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリケーション境界</span></a>
+<a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">設定を管理する ─ CLAUDE.md と settings.json</span></a>
+<a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">バージョンを固定する ─ モデル・プロンプト・プラグイン</span></a>
+<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI と統合する</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 設定と CI</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="apps"><b>Domain 2</b><span>アプリケーション開発と連携</span></p>
+<p class="crumb" data-domain="apps"><b>分野2</b><span>アプリケーションと統合</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../02-apps/03-stream.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../02-apps/05-q1.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="batch">
 <header class="sec-head">
-  <h2>2-4　まとめて安く ─ Batch API</h2>
+  <h2>2-4　バッチ処理 ─ Batch API でまとめて安く</h2>
 </header>
 <p class="goal"><b>ゴール</b>待てる大量処理は Batch、すぐ要る処理は通常の呼び出し、と選び分けられる。</p>
 <p class="cast" data-cast="app,claude,app"><span class="c-blue">アプリ</span><span class="c-ar">→</span><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-blue">アプリ</span></p>
 <p class="lead">すぐに答えが要らない大量の処理は、Message Batches API にまとめて送れます。<b>料金は通常の半額</b>で、結果は後から取りに行きます。</p>
-<p class="task" data-s="messages-api"><span class="tn">DOMAIN 2</span><b>Messages API Mechanics</b></p>
+<p class="task" data-s="messages-api"><span class="tn">分野2</span><b>Messages API の仕組み</b> <span class="en">Messages API Mechanics</span></p>
 
 <table class="tbl">
   <thead><tr><th>比べる点</th><th>通常の呼び出し</th><th>Batch</th></tr></thead>
   <tbody>
-    <tr><td data-l="比べる点">届く時間</td><td data-l="通常の呼び出し">すぐ。逐次なら最初の文字から</td><td data-l="Batch">多くは1時間以内、長くて24時間</td></tr>
+    <tr><td data-l="比べる点">届く時間</td><td data-l="通常の呼び出し">すぐ。ストリーミングなら最初の文字から</td><td data-l="Batch">多くは1時間以内、長くて24時間</td></tr>
     <tr><td data-l="比べる点">料金</td><td data-l="通常の呼び出し">通常</td><td data-l="Batch">半額</td></tr>
-    <tr><td data-l="比べる点">向く仕事</td><td data-l="通常の呼び出し">利用者が画面で待っている</td><td data-l="Batch">評価の一括実行、ためた文書の分類や抽出</td></tr>
-    <tr><td data-l="比べる点">制約</td><td data-l="通常の呼び出し">─</td><td data-l="Batch">逐次では受け取れない。fast mode も使えない。サーバ側の道具は1件の中で回るが、自前の道具を実行して続きを回すことはできない</td></tr>
+    <tr><td data-l="比べる点">向く仕事</td><td data-l="通常の呼び出し">ユーザーが画面で待っている</td><td data-l="Batch">評価の一括実行、ためたドキュメントの分類や抽出</td></tr>
+    <tr><td data-l="比べる点">制約</td><td data-l="通常の呼び出し">─</td><td data-l="Batch">ストリーミングでは受け取れない。fast mode も使えない。サーバーツールは1件の中で回るが、カスタムツールを実行して続きを回すことはできない</td></tr>
   </tbody>
 </table>
 <p class="point"><b>ポイント</b>選ぶ基準は「すぐ答えが要るか」。件数の多さではない。要らないなら、半額で回せる。</p>
@@ -92,14 +92,14 @@
     <span class="k">"messages"</span>: [ … ] } }<span class="n">2</span></pre>
   <ol class="ann">
     <li><span class="n">1</span><span>1件ごとに付ける自分の ID。結果は送った順に返るとは限らないので、この ID で突き合わせる。</span></li>
-    <li><span class="n">2</span><span>中身は、通常の Messages API のリクエストと同じ。道具・画像・キャッシュも使える。</span></li>
+    <li><span class="n">2</span><span>中身は、通常の Messages API のリクエストと同じ。ツール・画像・キャッシュも使える。</span></li>
   </ol>
 </div>
 <table class="tbl">
   <thead><tr><th>1件の結果</th><th>意味</th><th>次の手</th></tr></thead>
   <tbody>
     <tr><td data-l="1件の結果"><code>succeeded</code></td><td data-l="意味">成功した</td><td data-l="次の手">結果を使う</td></tr>
-    <tr><td data-l="1件の結果"><code>errored</code></td><td data-l="意味">失敗した</td><td data-l="次の手">入力の誤りなら直して、サーバ側の失敗ならそのまま送り直す</td></tr>
+    <tr><td data-l="1件の結果"><code>errored</code></td><td data-l="意味">失敗した</td><td data-l="次の手">入力の誤りなら直して、サーバー側の失敗ならそのまま送り直す</td></tr>
     <tr><td data-l="1件の結果"><code>canceled</code></td><td data-l="意味">取り消した</td><td data-l="次の手">要るなら送り直す</td></tr>
     <tr><td data-l="1件の結果"><code>expired</code></td><td data-l="意味">期限内に終わらなかった</td><td data-l="次の手">送り直す</td></tr>
   </tbody>
@@ -112,7 +112,7 @@
   <p>全件を流す前に、少ない件数で試し、プロンプトを直してから本番を流します。<b>やり直しは、結果が返るまで待つ分だけ高くつきます</b>。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「件数が多い処理は、Batch にすべき」</span>
-    <span class="t o">実際は</span><span>基準は件数ではなく、<b>すぐ答えが要るか</b>。利用者が待っているなら、件数にかかわらず通常の呼び出しを使う。</span>
+    <span class="t o">実際は</span><span>基準は件数ではなく、<b>すぐ答えが要るか</b>。ユーザーが待っているなら、件数にかかわらず通常の呼び出しを使う。</span>
   </div>
 </div>
 </section>
@@ -127,7 +127,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

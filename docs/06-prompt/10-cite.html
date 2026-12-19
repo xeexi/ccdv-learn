@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>6-10　出典を付けさせ、無いときは「見つからない」と返させる ─ Domain 6 ─ CCDV-F 学習ノート</title>
+<title>6-10　出典を引用させ、無いときは「not found」と返させる ─ 分野6 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="cite">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item on" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item on" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,33 +37,33 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 6</div>
+  <div class="toc-head">分野6</div>
   <nav class="toc-list"><a class="itm toc-link" href="../06-prompt/01-place.html"><span class="itm-n">6-1</span><span class="itm-t">指示は system に、材料は user に</span></a>
 <a class="itm toc-link" href="../06-prompt/02-clear.html"><span class="itm-n">6-2</span><span class="itm-t">はっきり頼む ─ 基準・制約・例</span></a>
-<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">評価で見つかった差を、プロンプトの直しで閉じる</span></a>
+<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">評価で見つかったギャップを、プロンプトの改訂で埋める</span></a>
 <a class="itm toc-link itm-quiz" href="../06-prompt/04-q1.html"><span class="itm-n">6-4</span><span class="itm-t">理解度チェック ─ プロンプト</span></a>
-<a class="itm toc-link" href="../06-prompt/05-prune.html"><span class="itm-n">6-5</span><span class="itm-t">窓を守る ─ 刈り込みと圧縮</span></a>
-<a class="itm toc-link" href="../06-prompt/06-isolate.html"><span class="itm-n">6-6</span><span class="itm-t">文脈を分ける ─ 子と段階処理</span></a>
-<a class="itm toc-link" href="../06-prompt/07-fresh.html"><span class="itm-n">6-7</span><span class="itm-t">膨らみか、ずれか ─ 手を選び、始め直す</span></a>
-<a class="itm toc-link" href="../06-prompt/08-struct.html"><span class="itm-n">6-8</span><span class="itm-t">出力を形で受け取り、確かめる</span></a>
-<a class="itm toc-link" href="../06-prompt/09-ground.html"><span class="itm-n">6-9</span><span class="itm-t">資料に基づいて答えさせる ─ 全部渡すか、探して渡すか</span></a>
-<a class="itm toc-link on" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">出典を付けさせ、無いときは「見つからない」と返させる</span></a>
+<a class="itm toc-link" href="../06-prompt/05-prune.html"><span class="itm-n">6-5</span><span class="itm-t">コンテキストを守る ─ ツール出力の削減と圧縮</span></a>
+<a class="itm toc-link" href="../06-prompt/06-isolate.html"><span class="itm-n">6-6</span><span class="itm-t">コンテキストを分ける ─ サブエージェントと段階処理</span></a>
+<a class="itm toc-link" href="../06-prompt/07-fresh.html"><span class="itm-n">6-7</span><span class="itm-t">肥大化か、ドリフトか ─ 手を選び、始め直す</span></a>
+<a class="itm toc-link" href="../06-prompt/08-struct.html"><span class="itm-n">6-8</span><span class="itm-t">構造化出力で受け取り、確かめる</span></a>
+<a class="itm toc-link" href="../06-prompt/09-ground.html"><span class="itm-n">6-9</span><span class="itm-t">グラウンディング ─ 全部渡すか、探して渡すか</span></a>
+<a class="itm toc-link on" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">出典を引用させ、無いときは「not found」と返させる</span></a>
 <a class="toc-link toc-sub" href="#cite-how">出典の付け方を選ぶ</a>
-<a class="toc-link toc-sub" href="#cite-none">「見つからない」を正しい答えにする</a>
-<a class="itm toc-link itm-quiz" href="../06-prompt/11-q2.html"><span class="itm-n">6-11</span><span class="itm-t">理解度チェック ─ 文脈と出力</span></a></nav>
+<a class="toc-link toc-sub" href="#cite-none">「not found」を正しい答えにする</a>
+<a class="itm toc-link itm-quiz" href="../06-prompt/11-q2.html"><span class="itm-n">6-11</span><span class="itm-t">理解度チェック ─ コンテキストと出力</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="prompt"><b>Domain 6</b><span>プロンプトとコンテキストの設計</span></p>
+<p class="crumb" data-domain="prompt"><b>分野6</b><span>プロンプトとコンテキストのエンジニアリング</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../06-prompt/09-ground.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../06-prompt/11-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="cite">
 <header class="sec-head">
-  <h2>6-10　出典を付けさせ、無いときは「見つからない」と返させる</h2>
+  <h2>6-10　出典を引用させ、無いときは「not found」と返させる</h2>
 </header>
-<p class="goal"><b>ゴール</b>答えに出典を付けさせ、資料に無いことを無いと言わせるリクエストを組める。</p>
+<p class="goal"><b>ゴール</b>答えに出典を付けさせ、ドキュメントに無いことを無いと言わせるリクエストを組める。</p>
 <p class="cast" data-cast="claude,app"><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-blue">アプリ</span></p>
-<p class="lead">資料を渡しても、答えがその資料に基づいているとは限りません。<b>どの箇所を根拠にしたかを示させ、根拠が無ければ答えさせない</b>ことで、初めて確かめられる答えになります。</p>
-<p class="task" data-s="grounding"><span class="tn">DOMAIN 6</span><b>Grounding and Source Citation</b></p>
+<p class="lead">ドキュメントを渡しても、答えがそのドキュメントに基づいているとは限りません。<b>どの箇所を根拠にしたかを示させ、根拠が無ければ「見つからない」（not found）と返させる</b>ことで、初めて確かめられる答えになります。</p>
+<p class="task" data-s="grounding"><span class="tn">分野6</span><b>グラウンディングと出典の引用</b> <span class="en">Grounding and Source Citation</span></p>
 
 <div class="figbox" style="padding:16px 18px">
   <p class="codelabel">Citations を使う ─ <code>user</code> メッセージの <code>content</code></p>
@@ -75,41 +75,41 @@
       <span class="k">"data"</span>: <span class="s">"（規程の本文）"</span> },
     <span class="k">"citations"</span>: { <span class="k">"enabled"</span>: <span class="v">true</span> } },<span class="n">1</span>
   { <span class="k">"type"</span>: <span class="s">"text"</span>,
-    <span class="k">"text"</span>: <span class="s">"渡した資料だけを根拠に答える。
-      書かれていなければ「資料に見つからない」と返す。
+    <span class="k">"text"</span>: <span class="s">"渡したドキュメントだけを根拠に答える。
+      書かれていなければ「ドキュメントに見つからない」と返す。
       質問：開封後の返金はできますか"</span> }<span class="n">2</span>
 ]</pre>
   <ol class="ann">
-    <li><span class="n">1</span><span>出典を付ける指定。1つのリクエストの中の資料は、<b>全部そろえて有効にする</b>。</span></li>
-    <li><span class="n">2</span><span>根拠を資料に限ること、<b>無いときの返し方</b>、質問を、資料の後ろに置く。</span></li>
+    <li><span class="n">1</span><span>出典を付ける指定。1つのリクエストの中のドキュメントは、<b>全部そろえて有効にする</b>。</span></li>
+    <li><span class="n">2</span><span>根拠をドキュメントに限ること、<b>無いときの返し方</b>、質問を、ドキュメントの後ろに置く。</span></li>
   </ol>
 </div>
-<p class="point"><b>ポイント</b>資料を渡す・根拠を資料に限る・出典を付けさせる・無いときの返し方を決める、の4つをそろえる。</p>
+<p class="point"><b>ポイント</b>ドキュメントを渡す・根拠をドキュメントに限る・出典を付けさせる・無いときの返し方を決める、の4つをそろえる。</p>
 
 <h3 class="sub" id="cite-how">出典の付け方を選ぶ</h3>
-<p class="goal"><b>ゴール</b>資料の渡し方に合う、出典の付け方を選べる。</p>
+<p class="goal"><b>ゴール</b>ドキュメントの渡し方に合う、出典の付け方を選べる。</p>
 <table class="tbl">
   <thead><tr><th>付け方</th><th>向くとき</th><th>気をつけること</th></tr></thead>
   <tbody>
-    <tr><td data-l="付け方"><code>document</code></td><td data-l="向くとき">資料を丸ごと渡し、根拠の文を指させたい</td><td data-l="気をつけること">引用できるのは文字だけ。画像だけの PDF は引用されない</td></tr>
+    <tr><td data-l="付け方"><code>document</code></td><td data-l="向くとき">ドキュメントを丸ごと渡し、根拠の文を指させたい</td><td data-l="気をつけること">引用できるのは文字だけ。画像だけの PDF は引用されない</td></tr>
     <tr><td data-l="付け方"><code>search_result</code></td><td data-l="向くとき">探して渡した箇所に、出どころと題名を付けたい</td><td data-l="気をつけること">塊の単位で引用される。細かく示したければ、塊を小さく分ける</td></tr>
-    <tr><td data-l="付け方">プロンプト</td><td data-l="向くとき">先に根拠の文を抜き出させてから、答えさせたい</td><td data-l="気をつけること">抜き出した文が本当に資料にあるかは、アプリで照合する</td></tr>
+    <tr><td data-l="付け方">プロンプト</td><td data-l="向くとき">先に根拠の文を抜き出させてから、答えさせたい</td><td data-l="気をつけること">抜き出した文が本当にドキュメントにあるかは、アプリで照合する</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>Citations が返す引用文は、渡した資料から取り出されるので、<b>実在しない文が引用されることはありません</b>。引用文は出力トークンにも数えられません。</p>
+  <p>Citations が返す引用文は、渡したドキュメントから取り出されるので、<b>実在しない文が引用されることはありません</b>。引用文は出力トークンにも数えられません。</p>
   <p>組み合わせに注意があります。Citations と <code>output_config.format</code> は一緒に使えず、<code>400</code> のエラーになります。「JSON だけで答えて」と頼むだけでも、出典が付きにくくなります。</p>
 </div>
 
-<h3 class="sub" id="cite-none">「見つからない」を正しい答えにする</h3>
-<p class="goal"><b>ゴール</b>資料に答えが無いときに、作り話をさせない仕組みを組める。</p>
+<h3 class="sub" id="cite-none">「not found」を正しい答えにする</h3>
+<p class="goal"><b>ゴール</b>ドキュメントに答えが無いときに、ハルシネーションをさせない仕組みを組める。</p>
 <table class="tbl">
   <thead><tr><th>場所</th><th>すること</th></tr></thead>
   <tbody>
-    <tr><td data-l="場所">指示</td><td data-l="すること">資料に無ければ「見つからない」と返してよい、と書く。書かないと、もっともらしい答えで埋めようとする</td></tr>
+    <tr><td data-l="場所">指示</td><td data-l="すること">ドキュメントに無ければ「見つからない」と返してよい、と書く。書かないと、もっともらしい答えで埋めようとする</td></tr>
     <tr><td data-l="場所">検索の結果</td><td data-l="すること">0件のときは、空のまま返さず「該当なし」と文で返す</td></tr>
     <tr><td data-l="場所">アプリ</td><td data-l="すること">出典の無い答えは、そのまま出さずに止めるか、人に回す</td></tr>
-    <tr><td data-l="場所">評価</td><td data-l="すること">資料に答えが無い質問を例に入れ、「見つからない」と返せたかを数える</td></tr>
+    <tr><td data-l="場所">評価</td><td data-l="すること">ドキュメントに答えが無い質問を例に入れ、「見つからない」と返せたかを数える</td></tr>
   </tbody>
 </table>
 <div class="detail">
@@ -131,7 +131,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

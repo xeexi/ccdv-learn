@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2-7　壊れた組み込みを直す ─ Domain 2 ─ CCDV-F 学習ノート</title>
+<title>2-7　壊れた統合コードを直す ─ 分野2 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="repair">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item on" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item on" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,54 +37,54 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 2</div>
+  <div class="toc-head">分野2</div>
   <nav class="toc-list"><a class="itm toc-link" href="../02-apps/01-blocks.html"><span class="itm-n">2-1</span><span class="itm-t">メッセージと content ブロック</span></a>
 <a class="itm toc-link" href="../02-apps/02-data.html"><span class="itm-n">2-2</span><span class="itm-t">データの渡し方と、呼び出し口</span></a>
-<a class="itm toc-link" href="../02-apps/03-stream.html"><span class="itm-n">2-3</span><span class="itm-t">逐次で受け取る ─ streaming</span></a>
-<a class="itm toc-link" href="../02-apps/04-batch.html"><span class="itm-n">2-4</span><span class="itm-t">まとめて安く ─ Batch API</span></a>
+<a class="itm toc-link" href="../02-apps/03-stream.html"><span class="itm-n">2-3</span><span class="itm-t">ストリーミングで受け取る</span></a>
+<a class="itm toc-link" href="../02-apps/04-batch.html"><span class="itm-n">2-4</span><span class="itm-t">バッチ処理 ─ Batch API でまとめて安く</span></a>
 <a class="itm toc-link itm-quiz" href="../02-apps/05-q1.html"><span class="itm-n">2-5</span><span class="itm-t">理解度チェック ─ API の仕組み</span></a>
 <a class="itm toc-link" href="../02-apps/06-errors.html"><span class="itm-n">2-6</span><span class="itm-t">エラーの種類と、立て直し方</span></a>
-<a class="itm toc-link on" href="../02-apps/07-repair.html"><span class="itm-n">2-7</span><span class="itm-t">壊れた組み込みを直す</span></a>
+<a class="itm toc-link on" href="../02-apps/07-repair.html"><span class="itm-n">2-7</span><span class="itm-t">壊れた統合コードを直す</span></a>
 <a class="toc-link toc-sub" href="#repair-end">終わりを取り違えたコードを直す</a>
 <a class="toc-link toc-sub" href="#repair-retry">エラーの種類で、次の手を分ける</a>
 <a class="toc-link toc-sub" href="#repair-files">Files API で読ませたファイルが使えない</a>
 <a class="toc-link toc-sub" href="#repair-judge">どの直し方も効きそうに見えるとき</a>
-<a class="itm toc-link itm-quiz" href="../02-apps/08-q2.html"><span class="itm-n">2-8</span><span class="itm-t">理解度チェック ─ 壊れた組み込み</span></a>
-<a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">入口ごとに、指示の読まれ方が違う</span></a>
-<a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境目</span></a>
-<a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力の形を設計する</span></a>
-<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">会話をどこで区切り、何を残すか</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリの境目</span></a>
-<a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">構成を管理する ─ CLAUDE.md と settings.json</span></a>
-<a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">版を固定する ─ モデル・プロンプト・プラグイン</span></a>
-<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI に組み込む</span></a>
-<a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 構成と CI</span></a></nav>
+<a class="itm toc-link itm-quiz" href="../02-apps/08-q2.html"><span class="itm-n">2-8</span><span class="itm-t">理解度チェック ─ 壊れた統合コード</span></a>
+<a class="itm toc-link" href="../02-apps/09-surface.html"><span class="itm-n">2-9</span><span class="itm-t">サーフェスごとに、指示の読まれ方が違う</span></a>
+<a class="itm toc-link" href="../02-apps/10-boundary.html"><span class="itm-n">2-10</span><span class="itm-t">指示とデータの境界</span></a>
+<a class="itm toc-link" href="../02-apps/11-schema.html"><span class="itm-n">2-11</span><span class="itm-t">入出力のスキーマを設計する</span></a>
+<a class="itm toc-link" href="../02-apps/12-session.html"><span class="itm-n">2-12</span><span class="itm-t">セッションをどこで区切り、何を残すか</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/13-q3.html"><span class="itm-n">2-13</span><span class="itm-t">理解度チェック ─ アプリケーション境界</span></a>
+<a class="itm toc-link" href="../02-apps/14-config.html"><span class="itm-n">2-14</span><span class="itm-t">設定を管理する ─ CLAUDE.md と settings.json</span></a>
+<a class="itm toc-link" href="../02-apps/15-version.html"><span class="itm-n">2-15</span><span class="itm-t">バージョンを固定する ─ モデル・プロンプト・プラグイン</span></a>
+<a class="itm toc-link" href="../02-apps/16-ci.html"><span class="itm-n">2-16</span><span class="itm-t">CI と統合する</span></a>
+<a class="itm toc-link itm-quiz" href="../02-apps/17-q4.html"><span class="itm-n">2-17</span><span class="itm-t">理解度チェック ─ 設定と CI</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="apps"><b>Domain 2</b><span>アプリケーション開発と連携</span></p>
+<p class="crumb" data-domain="apps"><b>分野2</b><span>アプリケーションと統合</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../02-apps/06-errors.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../02-apps/08-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="repair">
 <header class="sec-head">
-  <h2>2-7　壊れた組み込みを直す</h2>
+  <h2>2-7　壊れた統合コードを直す</h2>
 </header>
 <p class="goal"><b>ゴール</b>壊れたコードとエラーの出力から誤りを見つけ、その原因に効く直し方を選べる。</p>
 <p class="cast" data-cast="claude,app"><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-blue">アプリ</span></p>
-<p class="lead">アプリが Claude をうまく使えないとき、原因はモデルではなく、<b>つなぎ目のコードの誤り</b>であることがよくあります。誤りはほぼ3つの型に分かれ、症状とエラーの種類から見分けられます。</p>
-<p class="task" data-s="integration-resilience"><span class="tn">DOMAIN 2</span><b>Integration Resilience</b></p>
+<p class="lead">アプリが Claude をうまく使えないとき、原因はモデルではなく、<b>統合コードの誤り</b>であることがよくあります。誤りはほぼ3つのパターンに分かれ、症状とエラーの種類から見分けられます。</p>
+<p class="task" data-s="integration-resilience"><span class="tn">分野2</span><b>統合のレジリエンス</b> <span class="en">Integration Resilience</span></p>
 
 <table class="tbl">
-  <thead><tr><th>型</th><th>症状</th><th>誤り</th><th>直し方</th></tr></thead>
+  <thead><tr><th>パターン</th><th>症状</th><th>誤り</th><th>直し方</th></tr></thead>
   <tbody>
-    <tr><td data-l="型">終わり</td><td data-l="症状">長い答えが文の途中で切れるのに、エラーは出ない</td><td data-l="誤り">ブロックの終わりを応答の終わりとみなし、<code>stop_reason</code> を見ていない</td><td data-l="直し方"><code>message_stop</code> を終わりとし、<code>stop_reason</code> で切れたかを見る</td></tr>
-    <tr><td data-l="型">再試行</td><td data-l="症状">同じエラーが何度も続き、待ち時間だけが延びる</td><td data-l="誤り">エラーの種類を見ずに、全部を同じように送り直している</td><td data-l="直し方">種類で分け、一時的なものだけを送り直す</td></tr>
-    <tr><td data-l="型">ファイル</td><td data-l="症状">上げたはずのファイルを使うと <code>400</code> や <code>404</code> になる</td><td data-l="誤り">種類に合わないブロックで指しているか、ID が使えない</td><td data-l="直し方">種類に合うブロックで指し、期限と workspace を確かめる</td></tr>
+    <tr><td data-l="パターン">終わり</td><td data-l="症状">長い答えが文の途中で切れるのに、エラーは出ない</td><td data-l="誤り">ブロックの終わりを応答の終わりとみなし、<code>stop_reason</code> を見ていない</td><td data-l="直し方"><code>message_stop</code> を終わりとし、<code>stop_reason</code> で切れたかを見る</td></tr>
+    <tr><td data-l="パターン">再試行</td><td data-l="症状">同じエラーが何度も続き、レイテンシだけが延びる</td><td data-l="誤り">エラーの種類を見ずに、全部を同じように送り直している</td><td data-l="直し方">種類で分け、一時的なものだけを送り直す</td></tr>
+    <tr><td data-l="パターン">ファイル</td><td data-l="症状">上げたはずのファイルを使うと <code>400</code> や <code>404</code> になる</td><td data-l="誤り">種類に合わないブロックで指しているか、ID が使えない</td><td data-l="直し方">種類に合うブロックで指し、期限と workspace を確かめる</td></tr>
   </tbody>
 </table>
 <p class="point"><b>ポイント</b>先にエラーの種類と <code>stop_reason</code> を読む。送り直すのは一時的な失敗だけ。毎回同じように起きる失敗は、コードを直す。</p>
 
 <h3 class="sub" id="repair-end">終わりを取り違えたコードを直す</h3>
-<p class="goal"><b>ゴール</b>逐次で受け取るコードのどこが誤りかを指摘し、直した形を書ける。</p>
+<p class="goal"><b>ゴール</b>ストリーミングで受け取るコードのどこが誤りかを指摘し、直した形を書ける。</p>
 <div class="figbox" style="padding:16px 18px">
   <p class="codelabel">壊れている（Python）</p>
   <pre class="code"><span class="k">for</span> event <span class="k">in</span> stream:
@@ -103,28 +103,28 @@
     <span class="k">elif</span> event.type == <span class="s">"message_stop"</span>:
         page.done(cut=(stop == <span class="s">"max_tokens"</span>))<span class="n">4</span></pre>
   <ol class="ann">
-    <li><span class="n">1</span><span>差分には、道具の引数（<code>input_json_delta</code>）や考えた内容（<code>thinking_delta</code>）もある。種類を見ずに <code>text</code> を読むと落ちる。</span></li>
+    <li><span class="n">1</span><span>差分には、ツールの引数（<code>input_json_delta</code>）や考えた内容（<code>thinking_delta</code>）もある。種類を見ずに <code>text</code> を読むと落ちる。</span></li>
     <li><span class="n">2</span><span><code>content_block_stop</code> は、ブロック1つの終わり。応答の終わりではない。</span></li>
-    <li><span class="n">3</span><span>止まった理由が届くのは <code>message_delta</code> だけ。<code>message_start</code> の時点では、まだ <code>null</code>。</span></li>
+    <li><span class="n">3</span><span>停止理由が届くのは <code>message_delta</code> だけ。<code>message_start</code> の時点では、まだ <code>null</code>。</span></li>
     <li><span class="n">4</span><span><code>message_stop</code> が応答の終わり。<code>max_tokens</code> なら、切れたことを画面に示すか、続きを頼む。</span></li>
   </ol>
 </div>
 <div class="detail">
-  <p><code>message_stop</code> が来ないまま流れが終わったら、正常な終わりではありません。途中で <code>error</code> イベントが届いたか、接続が切れています。HTTP の状態はすでに <code>200</code> で返っているので、<b>状態コードだけを見る処理では気づけず、SDK も自動では送り直しません</b>。受け取った分を残し、続きを頼みます（〈<a href="03-stream.html">逐次で受け取る</a>〉）。</p>
+  <p><code>message_stop</code> が来ないまま流れが終わったら、正常な終わりではありません。途中で <code>error</code> イベントが届いたか、接続が切れています。HTTP の状態はすでに <code>200</code> で返っているので、<b>状態コードだけを見る処理では気づけず、SDK も自動では送り直しません</b>。受け取った分を残し、続きを頼みます（〈<a href="03-stream.html">ストリーミングで受け取る</a>〉）。</p>
 </div>
 
 <h3 class="sub" id="repair-retry">エラーの種類で、次の手を分ける</h3>
-<p class="goal"><b>ゴール</b>利用上限・混雑・形の誤り・時間切れを見分け、送り直す・別に回す・直すを選べる。</p>
+<p class="goal"><b>ゴール</b>レート制限・過負荷・形の誤り・タイムアウトを見分け、送り直す・別に回す・直すを選べる。</p>
 <table class="tbl">
   <thead><tr><th>種類</th><th>見分け方</th><th>送り直すか</th><th>続くときの手</th></tr></thead>
   <tbody>
-    <tr><td data-l="種類">利用上限</td><td data-l="見分け方"><code>429</code>・<code>rate_limit_error</code>。自分の組織の送りすぎ</td><td data-l="送り直すか"><code>retry-after</code> の秒数を待ってから</td><td data-l="続くときの手">同時に送る数を絞る。待てる仕事は Batch へ移す</td></tr>
-    <tr><td data-l="種類">混雑</td><td data-l="見分け方"><code>529</code>・<code>overloaded_error</code>。API 全体が混んでいる</td><td data-l="送り直すか">間を延ばしながら、回数を決めて</td><td data-l="続くときの手">別のモデルに回す（フォールバック）。自分の送る数を絞っても、原因は消えない</td></tr>
+    <tr><td data-l="種類">レート制限</td><td data-l="見分け方"><code>429</code>・<code>rate_limit_error</code>。自分の組織の送りすぎ</td><td data-l="送り直すか"><code>retry-after</code> の秒数を待ってから</td><td data-l="続くときの手">同時に送る数を絞る。待てる仕事は Batch へ移す</td></tr>
+    <tr><td data-l="種類">過負荷</td><td data-l="見分け方"><code>529</code>・<code>overloaded_error</code>。API 全体が混んでいる</td><td data-l="送り直すか">間を延ばしながら、回数を決めて</td><td data-l="続くときの手">別のモデルに回す（フォールバック）。自分の送る数を絞っても、原因は消えない</td></tr>
     <tr><td data-l="種類">形の誤り</td><td data-l="見分け方"><code>400</code>・<code>invalid_request_error</code></td><td data-l="送り直すか">送り直さない</td><td data-l="続くときの手"><code>message</code> が指す項目を直す。別のモデルに回しても、同じ形なら通らない</td></tr>
-    <tr><td data-l="種類">時間切れ</td><td data-l="見分け方"><code>504</code>・<code>timeout_error</code>、または手元の待ち時間の上限</td><td data-l="送り直すか">一度はよい。出力が長いせいなら、同じ所でまた切れる</td><td data-l="続くときの手">逐次で受けるか、Batch に回す</td></tr>
+    <tr><td data-l="種類">タイムアウト</td><td data-l="見分け方"><code>504</code>・<code>timeout_error</code>、または手元のタイムアウト</td><td data-l="送り直すか">一度はよい。出力が長いせいなら、同じ所でまた切れる</td><td data-l="続くときの手">ストリーミングで受けるか、Batch に回す</td></tr>
   </tbody>
 </table>
-<p class="note">※ 自分で決めた支出の上限に達したときは <code>400</code>、プランごとの月の支出の上限に達したときは <code>429</code> が返ります。どちらも、待つ間隔を延ばしても通りません。使う量を急に増やしたときも、利用上限より少ない量で <code>429</code> になることがあります。</p>
+<p class="note">※ 自分で決めた支出の上限に達したときは <code>400</code>、プランごとの月の支出の上限に達したときは <code>429</code> が返ります。どちらも、待つ間隔を延ばしても通りません。使う量を急に増やしたときも、レート制限より少ない量で <code>429</code> になることがあります。</p>
 <div class="detail">
   <p>断られた応答（<code>refusal</code>）は、エラーではなく <code>200</code> で返ります。<b>再試行の処理には引っかからない</b>ので、<code>stop_reason</code> を見て、別のモデルに回す道を別に用意します（〈<a href="06-errors.html">エラーの種類と、立て直し方</a>〉）。同じモデルに送り直しても、たいていまた断られます。</p>
   <div class="myth">
@@ -138,15 +138,15 @@
 <table class="tbl">
   <thead><tr><th>形式</th><th>正しい渡し方</th><th>よくある誤り</th></tr></thead>
   <tbody>
-    <tr><td data-l="形式">PDF・文章</td><td data-l="正しい渡し方"><code>document</code> のブロックで <code>file_id</code> を指す</td><td data-l="よくある誤り">窓に入らない大きさのまま渡して <code>400</code> になる</td></tr>
+    <tr><td data-l="形式">PDF・文章</td><td data-l="正しい渡し方"><code>document</code> のブロックで <code>file_id</code> を指す</td><td data-l="よくある誤り">コンテキストに入らない大きさのまま渡して <code>400</code> になる</td></tr>
     <tr><td data-l="形式">画像</td><td data-l="正しい渡し方"><code>image</code> のブロックで <code>file_id</code> を指す</td><td data-l="よくある誤り">PDF と同じ処理に流し、<code>document</code> で指して <code>400</code> になる</td></tr>
-    <tr><td data-l="形式">表データ</td><td data-l="正しい渡し方">分析させるなら <code>container_upload</code> で、コードを動かす道具に渡す</td><td data-l="よくある誤り">中身を全部読ませようとして、窓を使い切る</td></tr>
+    <tr><td data-l="形式">表データ</td><td data-l="正しい渡し方">分析させるなら <code>container_upload</code> で、コードを動かすツールに渡す</td><td data-l="よくある誤り">中身を全部読ませようとして、コンテキストウィンドウを使い切る</td></tr>
     <tr><td data-l="形式">Word・Excel</td><td data-l="正しい渡し方">文章に変えて本文に入れる。図を含む Word は、PDF に変える</td><td data-l="よくある誤り"><code>.docx</code> のまま <code>document</code> で指す</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>形式が正しいのに <code>404</code> が返るなら、その鍵から見えない <code>file_id</code> です。ファイルは上げた鍵の <b>workspace</b> に属するので、開発用の鍵で上げたものを本番用の鍵では指せません。期限を付けて上げたファイルは、期限を過ぎると使えません。</p>
-  <p>逆に、同じ workspace の鍵なら、誰が上げたファイルでも読めてしまいます。<b><code>file_id</code> を利用者から受け取ってはいけません</b>。どの利用者のファイルかは、アプリの側で対応を持ちます。</p>
+  <p>形式が正しいのに <code>404</code> が返るなら、そのキーから見えない <code>file_id</code> です。ファイルは上げたキーの <b>workspace</b> に属するので、開発用のキーで上げたものを本番用のキーでは指せません。期限を付けて上げたファイルは、期限を過ぎると使えません。</p>
+  <p>逆に、同じ workspace のキーなら、誰が上げたファイルでも読めてしまいます。<b><code>file_id</code> をユーザーから受け取ってはいけません</b>。どのユーザーのファイルかは、アプリの側で対応を持ちます。</p>
 </div>
 
 <h3 class="sub" id="repair-judge">どの直し方も効きそうに見えるとき</h3>
@@ -155,9 +155,9 @@
 <table class="tbl">
   <thead><tr><th>直し方</th><th>原因に効くか</th></tr></thead>
   <tbody>
-    <tr><td data-l="直し方">印を見る</td><td data-l="原因に効くか"><b>効く</b>。終わりの印と <code>stop_reason</code> で切れたことが分かり、続きを頼める</td></tr>
+    <tr><td data-l="直し方">印を見る</td><td data-l="原因に効くか"><b>効く</b>。終わりのイベントと <code>stop_reason</code> で切れたことが分かり、続きを頼める</td></tr>
     <tr><td data-l="直し方">上限</td><td data-l="原因に効くか">上げれば切れる回数は減るが、切れたときに気づけないまま</td></tr>
-    <tr><td data-l="直し方">一括受信</td><td data-l="原因に効くか">逐次をやめても、最初の文字が遅くなるだけ。<code>stop_reason</code> を見なければ、同じように見逃す</td></tr>
+    <tr><td data-l="直し方">一括受信</td><td data-l="原因に効くか">ストリーミングをやめても、最初の文字が遅くなるだけ。<code>stop_reason</code> を見なければ、同じように見逃す</td></tr>
     <tr><td data-l="直し方">送り直し</td><td data-l="原因に効くか">上限で切れるのは一時的な失敗ではない。送り直しても、また切れる</td></tr>
   </tbody>
 </table>
@@ -173,7 +173,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

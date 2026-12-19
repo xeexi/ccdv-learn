@@ -15,7 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import { GUIDE, EXAM, DOMAINS as BP_DOM, SKILLS, GLUE, COVER, PREPARE, TRAPS, SAMPLES, QUALIFIERS,
-  GLOSSARY, QUOTES, TERMS as EN_TERMS, CAST, domainItems, skillQuiz, pct } from './blueprint.mjs';
+  GLOSSARY, QUOTES, TERMS as EN_TERMS, CAST, domainItems, skillQuiz, pct, spaced } from './blueprint.mjs';
 import { DIRS, QUIZ as QCONF } from './site.mjs';
 
 /* 成果物（HTML と assets）は docs/ の下。tools/ と CLAUDE.md はリポジトリ直下 */
@@ -227,7 +227,7 @@ head('[7] ゴール');
 }
 
 /* --- 8. スキルの札（.task）------------------------------------------
-   札は「DOMAIN n ＋ スキルの原文の名前」。**スキルに番号は無い**ので作らない。
+   札は「分野n ＋ スキルの公式の日本語名 ＋ 公式の英語名」。**スキルに番号は無い**ので作らない。
    属性まで含めて拾う（`<p class="task">` だけを見て0件のまま ✓ が出た・§7 #96）。 */
 head('[8] スキルの札');
 {
@@ -237,14 +237,14 @@ head('[8] スキルの札');
       n++;
       const want = ((m[1].match(/data-s="([^"]+)"/) || [])[1] || '').trim().split(/\s+/).filter(Boolean);
       if (!want.length) { bad(`${s.f}: .task に data-s が無い`); continue; }
-      const got = [...m[2].matchAll(/<span class="tn">([^<]*)<\/span><b>([^<]*)<\/b>/g)].map(x => [x[1], x[2]]);
+      const got = [...m[2].matchAll(/<span class="tn">([^<]*)<\/span><b>([^<]*)<\/b> <span class="en">([^<]*)<\/span>/g)].map(x => x.slice(1));
       tags += got.length;
-      const exp = want.map(k => SKILLS[k] ? [`DOMAIN ${BP_DOM[SKILLS[k].d].n}`, SKILLS[k].name.replace(/&/g, '&amp;')] : ['?', k]);
+      const exp = want.map(k => SKILLS[k] ? [`分野${BP_DOM[SKILLS[k].d].n}`, spaced(SKILLS[k].ja), SKILLS[k].name.replace(/&/g, '&amp;')] : ['?', k]);
       if (JSON.stringify(got) !== JSON.stringify(exp)) bad(`${s.f} #${s.id}: 札（${got.map(x => x.join(' ')).join(' / ') || 'なし'}）が data-s="${want.join(' ')}" と合わない`);
     }
   });
   [...FILES, 'index.html'].forEach(f => { if (read(f).includes('ブループリント対応なし')) bad(`${f}: 「ブループリント対応なし」が残っている`); });
-  done(n0, n, `.task ${n} 件・札 ${tags} 枚すべて「DOMAIN n ＋ 原文の名前」で、data-s と一致`);
+  done(n0, n, `.task ${n} 件・札 ${tags} 枚すべて「分野n ＋ 公式の日本語名 ＋ 英語名」で、data-s と一致`);
 }
 
 /* --- 9. スキルとトピックの網羅（COVER）----------------------------------
@@ -518,7 +518,7 @@ head('[17] 正解だけが長くないか');
   done(n0, n, `${n}問すべて、正解は誤答の最長の1.5倍以内（最長が正解だったのは ${top}問 = ${n ? Math.round(top / n * 100) : 0}%・上限 40%）`);
 }
 
-/* 原文の英語の集まり ─ 札（data-en）と対訳表（GLOSSARY）の英語は、ここにあるものだけ（§7 #82） */
+/* 原文の語の集まり ─ 札（data-en）と対訳表（GLOSSARY）の英語と日本語は、ここにあるものだけ（§7 #82） */
 const CORPUS = [
   ...Object.values(BP_DOM).map(d => d.en),
   ...Object.values(SKILLS).flatMap(s => [s.name, s.desc]),
@@ -526,14 +526,18 @@ const CORPUS = [
   ...QUALIFIERS.map(q => q.en.replace(/<[^>]+>/g, '')),
   ...QUOTES,
 ].join(' ').toLowerCase();
+const CORPUS_JA = [...Object.values(BP_DOM).map(d => d.ja), ...Object.values(SKILLS).flatMap(s => [s.ja, s.descJa])].join(' ');
 
 /* --- 18. 原語の札（data-en）------------------------------------------
-   ① 英語は原文からしか取らない ② 札は1語につき1回だけ（定義している節に）
+   ① 日本語も英語も原文からしか取らない ② 札は1語につき1回だけ（定義している節に）
    ③ TERMS にあるのに札が無い語を残さない */
 head('[18] 原語の札（data-en）');
 {
   const n0 = ng;
-  Object.entries(EN_TERMS).forEach(([ja, en]) => { if (!CORPUS.includes(en.toLowerCase())) bad(`原語の札「${ja}」の英語 "${en}" が公式の原文にない`); });
+  Object.entries(EN_TERMS).forEach(([ja, en]) => {
+    if (!CORPUS.includes(en.toLowerCase())) bad(`原語の札「${ja}」の英語 "${en}" が公式の原文にない`);
+    if (!CORPUS_JA.includes(ja)) bad(`原語の札「${ja}」が公式の日本語版にない`);
+  });
   const used = {};
   FILES.forEach(f => [...bodyOf(f).matchAll(/<span data-en="([^"]+)"/g)].forEach(m => {
     if (!EN_TERMS[m[1]]) bad(`${f}: 未知の用語 data-en="${m[1]}"（blueprint.mjs の TERMS にない）`);
@@ -542,7 +546,7 @@ head('[18] 原語の札（data-en）');
   Object.entries(used).forEach(([ja, c]) => { if (c > 1) bad(`原語の札「${ja}」が ${c} 回ある（定義している節に1回だけ）`); });
   Object.keys(EN_TERMS).forEach(ja => { if (!used[ja]) bad(`原語の札「${ja}」が本文のどこにも無い`); });
   // 札が1語も無いのは書きはじめなら正常なので、見た本文の数で数える
-  done(n0, FILES.length, `本文 ${FILES.length} ファイル・札 ${Object.keys(EN_TERMS).length} 語すべて、英語は原文由来で1語1回`);
+  done(n0, FILES.length, `本文 ${FILES.length} ファイル・札 ${Object.keys(EN_TERMS).length} 語すべて、日本語も英語も原文由来で1語1回`);
 }
 
 /* --- 19. 登場人物の枠（data-cast）------------------------------------
@@ -618,17 +622,17 @@ head('[22] キー操作の集約・畳む幅');
   done(n0, kd + mqs.length, `keydown は ${kd} か所、畳む幅 ${mqs.map(m => m[2]).join(' / ')} は CSS と一致`);
 }
 
-/* --- 23. 対訳表の英語が、公式の原文から来ているか ----------------------
-   私が英語を作ってはいけない（本番で出ない語を覚えることになる）。日本語は名詞句にそろえる。 */
-head('[23] 対訳表（英語の出どころ・品詞）');
+/* --- 23. 対訳表の英語と日本語が、公式の原文から来ているか --------------
+   教材が訳を作ってはいけない（本番で出ない語を覚えることになる）。教材の言い添えは note に書く。 */
+head('[23] 対訳表（英語と日本語の出どころ）');
 {
   const n0 = ng;
   GLOSSARY.forEach(g => {
     if (!CORPUS.includes(g.en.toLowerCase())) bad(`対訳「${g.ja}」の英語 "${g.en}" が公式の原文にない`);
-    if (/[うくぐすずつぬふぶむる]$/.test(g.ja.replace(/（[^）]*）$/, ''))) bad(`対訳「${g.ja}」が動詞で終わっている（英語が名詞句なので日本語も名詞句に）`);
+    if (!CORPUS_JA.includes(g.ja)) bad(`対訳「${g.en}」の日本語「${g.ja}」が公式の日本語版にない`);
     if (!BP_DOM[g.d]) bad(`対訳「${g.ja}」が知らないドメイン「${g.d}」を指している`);
   });
-  if (SCOPE_DIRS.has(summaryDir)) done(n0, GLOSSARY.length, `対訳 ${GLOSSARY.length} 組すべて、英語は原文にあり、日本語も名詞句`);
+  if (SCOPE_DIRS.has(summaryDir)) done(n0, GLOSSARY.length, `対訳 ${GLOSSARY.length} 組すべて、英語も日本語も原文にある`);
   else if (ng === n0) console.log(`  ✓ 対訳 ${GLOSSARY.length} 組（まとめは --dirs の外なので、0組でも落とさない）`);
 }
 
@@ -853,6 +857,57 @@ head('[33] 操作できる図の対応');
   [...used].filter(w => !reg.includes(w)).forEach(w => bad(`data-widget="${w}" の実装が app.js の WIDGETS に無い`));
   reg.filter(w => !used.has(w)).forEach(w => bad(`app.js の WIDGETS「${w}」を使う節が無い`));
   done(n0, FILES.length, `本文 ${FILES.length} ファイル・操作できる図 ${used.size} 個すべて、実装と対応`);
+}
+
+/* --- 34. 用語が、公式の日本語版とそろっているか -------------------------
+   日本語で受けると、設問は日本語版の用語で出る。教材の言い方で覚えると、本番で同じものだと気づけない。
+   一度そろえても、書き足すたびに元の言い方が戻るので、やめた語を並べて落とす。
+   別の意味で使ってよい所は OK_TERMS に書く。 */
+head('[34] やめた用語の復活');
+{
+  const n0 = ng; let n = 0;
+  const OLD_TERMS = [
+    [/道具/, 'ツール'], [/利用者/, 'ユーザー'], [/監督役/, 'オーケストレーター'], [/採点役/, '評価器'],
+    [/費用/, 'コスト'], [/待ち時間/, 'レイテンシ・タイムアウト'], [/文脈/, 'コンテキスト'], [/窓/, 'コンテキストウィンドウ'],
+    [/膨らみ|膨らむ/, '肥大化'], [/刈り込/, '削減'], [/較正/, 'キャリブレーション'], [/作り話/, 'ハルシネーション'],
+    [/失敗の型/, '障害モード'], [/決定的/, '決定論的'], [/止まった理由/, '停止理由'], [/繋ぎ込み|つなぎ込み/, '統合レイヤー・統合コード'],
+    [/対話なし/, 'ヘッドレスモード'], [/挙動/, '動作'], [/境目/, '境界'], [/混雑/, '過負荷'], [/利用上限/, 'レート制限'],
+    [/引退/, '廃止'], [/見張/, '監視'], [/鍵/, 'キー'], [/信頼できない中身/, '信頼できないコンテンツ'],
+    [/golden set/, 'ゴールデンセット'], [/の版|前の版|新しい版|版を/, 'バージョン'], [/ドメイン|Domain \d|DOMAIN|[（・]D\d/, '分野'],
+    [/サーバ(?!ー)|ヘッダ(?!ー)|ブラウザ(?!ー)|フォルダ(?!ー)|トークナイザ(?!ー)|パーサ(?!ー)|エディタ(?!ー)/, '語尾を伸ばす'],
+  ];
+  const OK_TERMS = /ドメインソケット/g;
+  const look = (where, html) => {
+    n++;
+    // 原文の英語（.n の引用・対訳表の <code>）は対象外。英語の引用符の中も外す
+    const s = textOf(html.replace(/<code>[\s\S]*?<\/code>/g, ' ').replace(/&ldquo;[\s\S]*?&rdquo;/g, ' ')).replace(OK_TERMS, ' ');
+    OLD_TERMS.forEach(([re, now]) => { const m = s.match(new RegExp(`.{0,14}(?:${re.source}).{0,14}`)); if (m) bad(`${where}: 「${m[0].trim()}」── 公式の用語は「${now}」`); });
+  };
+  FILES.forEach(f => look(f, bodyOf(f)));
+  look('index.html', (read('index.html').match(/▼ 本文[^\n]*-->([\s\S]*?)<!-- ▲ 本文/) || [])[1] || '');
+  Object.entries(QUIZ).forEach(([k, v]) => v.forEach((x, i) => look(`設問キー ${k} Q${i + 1}`, [x.q, ...x.o, x.e].join(' ｜ '))));
+  done(n0, n, `本文と設問 ${n} 件に、やめた用語 ${OLD_TERMS.length} 種は無い`);
+}
+
+/* --- 35. 〈節の名前〉のリンクが、行き先の見出しの言葉のままか ------------
+   見出しの名前を変えると、リンクの文字だけが古いまま残る（§7 #108）。検査21は行き先の有無しか見ない。 */
+head('[35] リンクの名前と、行き先の見出し');
+{
+  const n0 = ng; let n = 0;
+  const headOf = (f, hash) => {
+    const b = f === 'index.html' ? read(f) : bodyOf(f);
+    const m = hash ? b.match(new RegExp(`<h[23][^>]*id="${hash}"[^>]*>([\\s\\S]*?)</h[23]>`)) : b.match(/<h2>([\s\S]*?)<\/h2>/);
+    return m ? textOf(m[1]).replace(/\s+/g, '') : '';
+  };
+  FILES.forEach(f => {
+    for (const m of bodyOf(f).matchAll(/〈<a href="([^"#:]*)(?:#([^"]+))?">([\s\S]*?)<\/a>〉/g)) {
+      n++;
+      const to = m[1] ? path.relative(ROOT, path.resolve(path.dirname(path.join(ROOT, f)), m[1])) : f;
+      const want = headOf(to, m[2]), got = textOf(m[3]).replace(/\s+/g, '');
+      if (!want.includes(got)) bad(`${f}: リンク〈${textOf(m[3])}〉が、行き先の見出し「${want || '（見つからない）'}」に無い`);
+    }
+  });
+  done(n0, n, `〈節の名前〉のリンク ${n} 本すべて、行き先の見出しの言葉のまま`);
 }
 
 console.log('\n' + (ng ? `要修正 ${ng} 件` : 'すべて問題なし'));

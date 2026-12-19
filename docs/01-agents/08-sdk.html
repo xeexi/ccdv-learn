@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1-8　Agent SDK で作る ─ Domain 1 ─ CCDV-F 学習ノート</title>
+<title>1-8　Agent SDK で作る ─ 分野1 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="agentsdk">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,25 +37,25 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 1</div>
+  <div class="toc-head">分野1</div>
   <nav class="toc-list"><a class="itm toc-link" href="../01-agents/01-workflow.html"><span class="itm-n">1-1</span><span class="itm-t">ワークフローか、エージェントか</span></a>
-<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">監督役と子 ─ 仕事を分ける形</span></a>
+<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">オーケストレーターとサブエージェント ─ 仕事を分ける形</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/03-q1.html"><span class="itm-n">1-3</span><span class="itm-t">理解度チェック ─ 組み方</span></a>
 <a class="itm toc-link" href="../01-agents/04-loop.html"><span class="itm-n">1-4</span><span class="itm-t">ループの1周 ─ ツールを使い続ける</span></a>
-<a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ 記憶・窓・子</span></a>
-<a class="itm toc-link" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けている型を当てる</span></a>
+<a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ メモリ・コンテキスト・サブエージェント</span></a>
+<a class="itm toc-link" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けているパターンを当てる</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/07-q2.html"><span class="itm-n">1-7</span><span class="itm-t">理解度チェック ─ おかしな動きの診断</span></a>
 <a class="itm toc-link on" href="../01-agents/08-sdk.html"><span class="itm-n">1-8</span><span class="itm-t">Agent SDK で作る</span></a>
 <a class="toc-link toc-sub" href="#agentsdk-mine">自分で決めること</a>
-<a class="toc-link toc-sub" href="#agentsdk-define">エージェントの定義を直す</a>
+<a class="toc-link toc-sub" href="#agentsdk-define">エージェント定義を直す</a>
 <a class="toc-link toc-sub" href="#agentsdk-vs">API を呼ぶ SDK との違い</a>
-<a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">自前のループとハーネス</span></a>
-<a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ 自前か、Anthropic が動かすか</span></a>
+<a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">カスタムのエージェントループとハーネス</span></a>
+<a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ セルフホストか、マネージドか</span></a>
 <a class="itm toc-link" href="../01-agents/11-hooks.html"><span class="itm-n">1-11</span><span class="itm-t">決まった処理はフックで</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/12-q3.html"><span class="itm-n">1-12</span><span class="itm-t">理解度チェック ─ エージェントの作り方</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="agents"><b>Domain 1</b><span>エージェントとワークフロー</span></p>
+<p class="crumb" data-domain="agents"><b>分野1</b><span>エージェントとワークフロー</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../01-agents/07-q2.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../01-agents/09-harness.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="agentsdk">
@@ -64,8 +64,8 @@
 </header>
 <p class="goal"><b>ゴール</b>Agent SDK が用意しているものと、自分で書く部分を区別できる。</p>
 <p class="cast" data-cast="app,cc,claude"><span class="c-blue">アプリ</span><span class="c-ar">→</span><span class="c-blue">Claude Code</span><span class="c-ar">→</span><span class="c-amber">Claude</span></p>
-<p class="lead">Agent SDK は、Claude Code を動かしている道具・ループ・文脈の管理を、Python と TypeScript のライブラリとして使えるようにしたものです。ループを自分で書かずに、<b>ファイルを読み書きし、コマンドを実行するエージェント</b>を、自分のアプリに組み込めます。</p>
-<p class="task" data-s="agent-sdk-hooks"><span class="tn">DOMAIN 1</span><b>Agent SDK Construction and Hooks</b></p>
+<p class="lead">Agent SDK は、Claude Code を動かしているツール・ループ・コンテキストの管理を、Python と TypeScript のライブラリとして使えるようにしたものです。ループを自分で書かずに、<b>ファイルを読み書きし、コマンドを実行するエージェント</b>を、自分のアプリに組み込めます。</p>
+<p class="task" data-s="agent-sdk-hooks"><span class="tn">分野1</span><b>Agent SDK による構築とフック</b> <span class="en">Agent SDK Construction and Hooks</span></p>
 
 <div class="figbox" style="padding:16px 18px">
   <p class="codelabel">Agent SDK で動かす（Python、抜粋）</p>
@@ -79,36 +79,36 @@
     <span class="k">if</span> isinstance(msg, ResultMessage):
         print(msg.result)<span class="n">3</span></pre>
   <ol class="ann">
-    <li><span class="n">1</span><span>ここに並べた道具は、確認なしで動く。</span></li>
-    <li><span class="n">2</span><span>ループの上限。数えるのは道具を使う往復で、達すると止まり、結果にその旨が付く。費用の上限も決められる。</span></li>
-    <li><span class="n">3</span><span>最後に、答え・使用量・費用・セッションの ID が入った結果が届く。</span></li>
+    <li><span class="n">1</span><span>ここに並べたツールは、確認なしで動く。</span></li>
+    <li><span class="n">2</span><span>ループの上限。数えるのはツールを使う往復で、達すると止まり、結果にその旨が付く。コストの上限も決められる。</span></li>
+    <li><span class="n">3</span><span>最後に、答え・使用量・コスト・セッションの ID が入った結果が届く。</span></li>
   </ol>
 </div>
 <table class="tbl">
   <thead><tr><th>用意されたもの</th><th>中身</th></tr></thead>
   <tbody>
-    <tr><td data-l="用意されたもの">道具</td><td data-l="中身">ファイルの読み書き・編集、コマンドの実行、検索、Web の取得</td></tr>
-    <tr><td data-l="用意されたもの">ループ</td><td data-l="中身">道具の実行と結果の返送を、答えが出るまで繰り返す。窓が尽きそうなら、自動で圧縮する</td></tr>
-    <tr><td data-l="用意されたもの">権限</td><td data-l="中身">どの道具を確認なしで動かし、どれに承認を求め、どれを禁じるか</td></tr>
+    <tr><td data-l="用意されたもの">ツール</td><td data-l="中身">ファイルの読み書き・編集、コマンドの実行、検索、ウェブの取得</td></tr>
+    <tr><td data-l="用意されたもの">ループ</td><td data-l="中身">ツールの実行と結果の返送を、答えが出るまで繰り返す。コンテキストウィンドウが尽きそうなら、自動で圧縮する</td></tr>
+    <tr><td data-l="用意されたもの">権限</td><td data-l="中身">どのツールを確認なしで動かし、どれに承認を求め、どれを禁じるか</td></tr>
     <tr><td data-l="用意されたもの">フック</td><td data-l="中身">決まった時点で、自分のコードを動かす（〈<a href="11-hooks.html">決まった処理はフックで</a>〉）</td></tr>
-    <tr><td data-l="用意されたもの">子</td><td data-l="中身">専用の指示と道具を持つ子に、仕事を任せる</td></tr>
+    <tr><td data-l="用意されたもの">サブエージェント</td><td data-l="中身">専用の指示とツールを持つサブエージェントに、仕事を任せる</td></tr>
     <tr><td data-l="用意されたもの">セッション</td><td data-l="中身">会話を保存し、後から続きを再開する。途中から枝分かれもできる</td></tr>
-    <tr><td data-l="用意されたもの">MCP</td><td data-l="中身">外の道具やデータにつなぐ</td></tr>
+    <tr><td data-l="用意されたもの">MCP</td><td data-l="中身">外のツールやデータにつなぐ</td></tr>
   </tbody>
 </table>
-<p class="point"><b>ポイント</b>ループと道具は SDK が持つ。自分で決めるのは、何をどこまで許すか。</p>
+<p class="point"><b>ポイント</b>ループとツールは SDK が持つ。自分で決めるのは、何をどこまで許すか。</p>
 
 <h3 class="sub" id="agentsdk-mine">自分で決めること</h3>
 <p class="goal"><b>ゴール</b>SDK を使っても自分で決めることを挙げられる。</p>
 <div class="detail">
-  <p>SDK が用意するのは仕組みで、<b>何をどこまで許すかは自分で決めます</b>。確認なしで動かす道具・承認を求める道具・禁じる道具、ループと費用の上限、CLAUDE.md や Skills のような設定を読み込ませるかどうか、です。</p>
-  <p>権限の決め方には、あらかじめ書いておく規則、動き方のモード、呼び出しごとに判定する関数があります。<b>禁じる規則は、どのモードでも効きます</b>。</p>
+  <p>SDK が用意するのは仕組みで、<b>何をどこまで許すかは自分で決めます</b>。確認なしで動かすツール・承認を求めるツール・禁じるツール、ループとコストの上限、CLAUDE.md や Skills のような設定を読み込ませるかどうか、です。</p>
+  <p>権限の決め方には、あらかじめ書いておくルール、動き方のモード、呼び出しごとに判定する関数があります。<b>禁じるルールは、どのモードでも効きます</b>。</p>
 </div>
 
-<h3 class="sub" id="agentsdk-define">エージェントの定義を直す</h3>
-<p class="goal"><b>ゴール</b>任せる子や使わせる道具の定義の誤りを、動きから見つけて直せる。</p>
+<h3 class="sub" id="agentsdk-define">エージェント定義を直す</h3>
+<p class="goal"><b>ゴール</b>任せるサブエージェントや使わせるツールの、定義の誤りを、動きから見つけて直せる。</p>
 <div class="figbox" style="padding:16px 18px">
-  <p class="codelabel">子の定義（Python、抜粋）</p>
+  <p class="codelabel">サブエージェント定義（Python、抜粋）</p>
   <pre class="code">agents={<span class="s">"reviewer"</span>: AgentDefinition(
     description=<span class="s">"変更を取り込む前に、セキュリティの弱い所を探すときに使う"</span>,<span class="n">1</span>
     prompt=<span class="s">"あなたはレビュー担当。見つけた問題を、重い順に報告する"</span>,<span class="n">2</span>
@@ -116,16 +116,16 @@
 )}</pre>
   <ol class="ann">
     <li><span class="n">1</span><span>いつ任せるか。親の Claude は、これを読んで任せるかを決める。</span></li>
-    <li><span class="n">2</span><span>子の system プロンプト。親の会話も、親の system も、子には渡らない。</span></li>
-    <li><span class="n">3</span><span>使える道具。<b>省くと、親の道具を受け継ぐ</b>。</span></li>
+    <li><span class="n">2</span><span>サブエージェントの system プロンプト。親の会話も、親の system も、サブエージェントには渡らない。</span></li>
+    <li><span class="n">3</span><span>使えるツール。<b>省くと、親のツールを受け継ぐ</b>。</span></li>
   </ol>
 </div>
 <table class="tbl">
   <thead><tr><th>動き</th><th>定義の誤り</th><th>直し方</th></tr></thead>
   <tbody>
-    <tr><td data-l="動き">任せない</td><td data-l="定義の誤り"><code>description</code> が「レビュー用」のように短く、いつ使うのか分からない</td><td data-l="直し方">使う場面を具体的に書く。依頼で、子の名前を挙げてもよい</td></tr>
-    <tr><td data-l="動き">書き換える</td><td data-l="定義の誤り">読むだけの子なのに、<code>tools</code> を書いていない</td><td data-l="直し方">読み取りの道具だけを <code>tools</code> に並べる</td></tr>
-    <tr><td data-l="動き">余計に使う</td><td data-l="定義の誤り"><code>allowed_tools</code> に並べれば、ほかは使えなくなると思っている</td><td data-l="直し方"><code>allowed_tools</code> は確認を省く一覧。使わせない道具は <code>disallowed_tools</code> に書く</td></tr>
+    <tr><td data-l="動き">任せない</td><td data-l="定義の誤り"><code>description</code> が「レビュー用」のように短く、いつ使うのか分からない</td><td data-l="直し方">使う場面を具体的に書く。依頼で、サブエージェントの名前を挙げてもよい</td></tr>
+    <tr><td data-l="動き">書き換える</td><td data-l="定義の誤り">読むだけのサブエージェントなのに、<code>tools</code> を書いていない</td><td data-l="直し方">読み取りのツールだけを <code>tools</code> に並べる</td></tr>
+    <tr><td data-l="動き">余計に使う</td><td data-l="定義の誤り"><code>allowed_tools</code> に並べれば、ほかは使えなくなると思っている</td><td data-l="直し方"><code>allowed_tools</code> は確認を省く一覧。使わせないツールは <code>disallowed_tools</code> に書く</td></tr>
     <tr><td data-l="動き">答えが無い</td><td data-l="定義の誤り">上限で止まった結果（<code>error_max_turns</code>）を、成功として読んでいる</td><td data-l="直し方">結果の <code>subtype</code> を見る。上限なら、上げたうえで同じセッションを再開する</td></tr>
   </tbody>
 </table>
@@ -136,7 +136,7 @@
   <thead><tr><th>比べる点</th><th>Client SDK</th><th>Agent SDK</th></tr></thead>
   <tbody>
     <tr><td data-l="比べる点">ループ</td><td data-l="Client SDK">自分で書く（tool runner に任せることもできる）</td><td data-l="Agent SDK">用意されている</td></tr>
-    <tr><td data-l="比べる点">道具</td><td data-l="Client SDK">自分で定義して、自分で実行する</td><td data-l="Agent SDK">ファイル・コマンド・検索がそろっている</td></tr>
+    <tr><td data-l="比べる点">ツール</td><td data-l="Client SDK">自分で定義して、自分で実行する</td><td data-l="Agent SDK">ファイル・コマンド・検索がそろっている</td></tr>
     <tr><td data-l="比べる点">管理</td><td data-l="Client SDK">権限・セッション・フックは、自分で作る</td><td data-l="Agent SDK">用意されている</td></tr>
     <tr><td data-l="比べる点">動く場所</td><td data-l="Client SDK">どこでも（HTTP で API を呼ぶだけ）</td><td data-l="Agent SDK">Claude Code の本体が動ける環境（ファイルとシェル）</td></tr>
   </tbody>
@@ -145,7 +145,7 @@
   <p>Client SDK は、〈<a href="../05-models/05-sdk.html">SDK は REST を包んでいる</a>〉で扱った、API を呼ぶための SDK です。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「Agent SDK は、API を呼ぶ SDK の新しい名前」</span>
-    <span class="t o">実際は</span><span>別物。<b>Claude Code と同じ道具とループが入っていて</b>、ファイルを読み書きし、コマンドを実行する。そのぶん、動かす場所の用意が要る（〈<a href="10-deploy.html">どこで動かすか</a>〉）。</span>
+    <span class="t o">実際は</span><span>別物。<b>Claude Code と同じツールとループが入っていて</b>、ファイルを読み書きし、コマンドを実行する。そのぶん、動かす場所の用意が要る（〈<a href="10-deploy.html">どこで動かすか</a>〉）。</span>
   </div>
 </div>
 </section>
@@ -160,7 +160,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

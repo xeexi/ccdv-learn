@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>5-7　モデルを選ぶ・乗り換える ─ Domain 5 ─ CCDV-F 学習ノート</title>
+<title>5-7　モデルを選ぶ・乗り換える ─ 分野5 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="choose">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item on" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item on" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,44 +37,44 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 5</div>
+  <div class="toc-head">分野5</div>
   <nav class="toc-list"><a class="itm toc-link" href="../05-models/01-token.html"><span class="itm-n">5-1</span><span class="itm-t">次の1トークンを選び続ける</span></a>
 <a class="itm toc-link" href="../05-models/02-window.html"><span class="itm-n">5-2</span><span class="itm-t">コンテキストウィンドウ ─ 入力と出力が同じ枠を使う</span></a>
 <a class="itm toc-link" href="../05-models/03-think.html"><span class="itm-n">5-3</span><span class="itm-t">考えさせる量を選ぶ ─ thinking・effort・fast mode</span></a>
-<a class="itm toc-link" href="../05-models/04-control.html"><span class="itm-n">5-4</span><span class="itm-t">見えた動きを、仕組みで説明する</span></a>
+<a class="itm toc-link" href="../05-models/04-control.html"><span class="itm-n">5-4</span><span class="itm-t">観察された動作を、仕組みで説明する</span></a>
 <a class="itm toc-link" href="../05-models/05-sdk.html"><span class="itm-n">5-5</span><span class="itm-t">SDK は REST を包んでいる</span></a>
 <a class="itm toc-link itm-quiz" href="../05-models/06-q1.html"><span class="itm-n">5-6</span><span class="itm-t">理解度チェック ─ 生成の仕組み</span></a>
 <a class="itm toc-link on" href="../05-models/07-choose.html"><span class="itm-n">5-7</span><span class="itm-t">モデルを選ぶ・乗り換える</span></a>
 <a class="toc-link toc-sub" href="#choose-start">2つの始め方</a>
-<a class="toc-link toc-sub" href="#choose-judge">要件の縛りから絞り、理由を示す</a>
+<a class="toc-link toc-sub" href="#choose-judge">必須の制約から絞り、理由を示す</a>
 <a class="toc-link toc-sub" href="#choose-migrate">乗り換えで壊れるもの</a>
-<a class="itm toc-link" href="../05-models/08-cost.html"><span class="itm-n">5-8</span><span class="itm-t">トークンを数え、費用を見積もる</span></a>
-<a class="itm toc-link" href="../05-models/09-cache.html"><span class="itm-n">5-9</span><span class="itm-t">プロンプトキャッシュ ─ 同じ前半を安く使い回す</span></a>
-<a class="itm toc-link" href="../05-models/10-spend.html"><span class="itm-n">5-10</span><span class="itm-t">費用のいちばん大きな原因を見つけて、効く手を選ぶ</span></a>
-<a class="itm toc-link itm-quiz" href="../05-models/11-q2.html"><span class="itm-n">5-11</span><span class="itm-t">理解度チェック ─ モデルの選択と費用</span></a></nav>
+<a class="itm toc-link" href="../05-models/08-cost.html"><span class="itm-n">5-8</span><span class="itm-t">トークンを数え、コストを見積もる</span></a>
+<a class="itm toc-link" href="../05-models/09-cache.html"><span class="itm-n">5-9</span><span class="itm-t">プロンプトキャッシュ ─ 同じ入力を安く使い回す</span></a>
+<a class="itm toc-link" href="../05-models/10-spend.html"><span class="itm-n">5-10</span><span class="itm-t">主要なコスト要因を見つけて、効く手を選ぶ</span></a>
+<a class="itm toc-link itm-quiz" href="../05-models/11-q2.html"><span class="itm-n">5-11</span><span class="itm-t">理解度チェック ─ モデルの選択とコスト</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="models"><b>Domain 5</b><span>モデルの選択と最適化</span></p>
+<p class="crumb" data-domain="models"><b>分野5</b><span>モデルの選択と最適化</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../05-models/06-q1.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../05-models/08-cost.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="choose">
 <header class="sec-head">
   <h2>5-7　モデルを選ぶ・乗り換える</h2>
 </header>
-<p class="goal"><b>ゴール</b>Opus・Sonnet・Haiku を品質・待ち時間・費用で選び、乗り換えで挙動が変わる危険に備えられる。</p>
-<p class="lead">Claude には、能力・速さ・費用の違う<span data-en="区分">区分（model tier）</span>があります。「いちばん賢いもの」を選ぶのではなく、<b>課題に要る能力・速さ・費用のかね合い</b>で選びます。</p>
-<p class="task" data-s="model-tier"><span class="tn">DOMAIN 5</span><b>Model Tier Selection and Release Planning</b></p>
+<p class="goal"><b>ゴール</b>Opus・Sonnet・Haiku を品質・レイテンシ・コストで選び、乗り換えで動作が変わる危険に備えられる。</p>
+<p class="lead">Claude には、能力・速さ・コストの違う<span data-en="モデルティア">モデルティア（model tier）</span>があります。「いちばん賢いもの」を選ぶのではなく、<b>課題に要る能力・速さ・コストのかね合い</b>で選びます。</p>
+<p class="task" data-s="model-tier"><span class="tn">分野5</span><b>モデルティアの選択とリリース計画</b> <span class="en">Model Tier Selection and Release Planning</span></p>
 
 <table class="tbl">
-  <thead><tr><th>区分</th><th>公式の位置づけ</th><th>向く仕事の例</th></tr></thead>
+  <thead><tr><th>ティア</th><th>公式の位置づけ</th><th>向く仕事の例</th></tr></thead>
   <tbody>
-    <tr><td data-l="区分"><b>Opus</b><br><span class="n">多くはここから</span></td><td data-l="公式の位置づけ">複雑なエージェントのコーディングや、企業の仕事のためのモデル。公式は、多くの仕事をここから始めるよう勧めている</td><td data-l="向く仕事の例">大規模なリファクタリング、複雑なシステム設計、何時間も動くエージェント</td></tr>
-    <tr><td data-l="区分"><b>Sonnet</b><br><span class="n">均衡</span></td><td data-l="公式の位置づけ">速さと賢さの組み合わせが、最もよいモデル</td><td data-l="向く仕事の例">日々のコード生成、データ分析、ツールを使うエージェント</td></tr>
-    <tr><td data-l="区分"><b>Haiku</b><br><span class="n">速さと費用を優先</span></td><td data-l="公式の位置づけ">最も速く、最先端に近い賢さを持つモデル</td><td data-l="向く仕事の例">リアルタイムの応答、大量の処理、子エージェント（〈<a href="../06-prompt/06-isolate.html">文脈を分ける</a>〉）の仕事</td></tr>
+    <tr><td data-l="ティア"><b>Opus</b><br><span class="n">多くはここから</span></td><td data-l="公式の位置づけ">複雑なエージェントのコーディングや、企業の仕事のためのモデル。公式は、多くの仕事をここから始めるよう勧めている</td><td data-l="向く仕事の例">大規模なリファクタリング、複雑なシステム設計、何時間も動くエージェント</td></tr>
+    <tr><td data-l="ティア"><b>Sonnet</b><br><span class="n">均衡</span></td><td data-l="公式の位置づけ">速さと賢さの組み合わせが、最もよいモデル</td><td data-l="向く仕事の例">日々のコード生成、データ分析、ツールを使うエージェント</td></tr>
+    <tr><td data-l="ティア"><b>Haiku</b><br><span class="n">速さとコストを優先</span></td><td data-l="公式の位置づけ">最も速く、最先端に近い賢さを持つモデル</td><td data-l="向く仕事の例">リアルタイムの応答、大量の処理、サブエージェント（〈<a href="../06-prompt/06-isolate.html">コンテキストを分ける</a>〉）の仕事</td></tr>
   </tbody>
 </table>
-<p class="point"><b>ポイント</b>区分が上がるほど賢くなり、遅く、高くなる。どの区分が合うかは、課題と予算で決まる。</p>
-<p class="note">※ 区分の顔ぶれと名前は世代で変わります（いまは Opus のさらに上に、最も高い能力の区分があります。Opus で effort を上げきっても足りないときに上げる先です）。最新の一覧は、公式のモデル一覧で確かめます。</p>
+<p class="point"><b>ポイント</b>ティアが上がるほど賢くなり、遅く、高くなる。どのティアが合うかは、課題と予算で決まる。</p>
+<p class="note">※ ティアの顔ぶれと名前は世代で変わります（いまは Opus のさらに上に、最も高い能力のティアがあります。Opus で effort を上げきっても足りないときに上げる先です）。最新の一覧は、公式のモデル一覧で確かめます。</p>
 
 <h3 class="sub" id="choose-start">2つの始め方</h3>
 <p class="goal"><b>ゴール</b>小さいモデルから始める場合と、大きいモデルから始める場合を選び分けられる。</p>
@@ -83,61 +83,61 @@
   <div class="fig-row" style="--cols:2">
     <div class="fig-card s1"><b class="fig-h">効率から始める</b>
       <span class="fig-note">Haiku で作って評価し、足りない能力があるときだけ上げる</span>
-      <ul><li>試作と、早い反復</li><li>待ち時間が厳しい</li><li>費用を抑えたい</li><li>大量で単純な処理</li></ul></div>
+      <ul><li>試作と、早い反復</li><li>レイテンシが厳しい</li><li>コストを抑えたい</li><li>大量で単純な処理</li></ul></div>
     <div class="fig-card s2"><b class="fig-h">能力から始める</b>
-      <span class="fig-note">Opus で作って評価し、effort や区分を下げていく</span>
-      <ul><li>複雑な推論</li><li>費用より正確さが大事</li><li>高度なコーディング</li></ul></div>
+      <span class="fig-note">Opus で作って評価し、effort やティアを下げていく</span>
+      <ul><li>複雑な推論</li><li>コストより正確さが大事</li><li>高度なコーディング</li></ul></div>
   </div>
   <p class="fig-f">モデルを替える前に、<b>effort を動かす</b>。同じモデルのまま、かね合いを変えられることが多い。</p>
 </figure></div>
 <div class="detail">
-  <p>考え方の対応（adaptive thinking など）も、モデルごとに違います。たとえば小さい区分には、予算を決める古い方式でしか考えられないものがあります。<b>使いたい機能に対応しているか</b>は、Models API の <code>capabilities</code> か、公式の一覧で確かめます。</p>
+  <p>考え方の対応（adaptive thinking など）も、モデルごとに違います。たとえば小さいティアには、予算を決める古い方式でしか考えられないものがあります。<b>使いたい機能に対応しているか</b>は、Models API の <code>capabilities</code> か、公式の一覧で確かめます。</p>
 </div>
 
-<h3 class="sub" id="choose-judge">要件の縛りから絞り、理由を示す</h3>
+<h3 class="sub" id="choose-judge">必須の制約から絞り、理由を示す</h3>
 <p class="goal"><b>ゴール</b>動かせない条件で候補を絞り、残った中から選んだ理由を数字で示せる。</p>
 <table class="tbl">
-  <thead><tr><th>縛り</th><th>要件の書き方の例</th><th>選び方</th></tr></thead>
+  <thead><tr><th>制約</th><th>要件の書き方の例</th><th>選び方</th></tr></thead>
   <tbody>
-    <tr><td data-l="縛り">待ち時間</td><td data-l="要件の書き方の例">9割の問い合わせで、1秒以内に最初の文字を出す</td><td data-l="選び方">満たせない区分を、品質の比較より先に外す</td></tr>
-    <tr><td data-l="縛り">品質の下限</td><td data-l="要件の書き方の例">分類の正解率が 95% 以上</td><td data-l="選び方">下限を満たす区分のうち、いちばん安く速いものにする。超えた分の賢さに払わない</td></tr>
-    <tr><td data-l="縛り">費用の上限</td><td data-l="要件の書き方の例">1か月の費用に上限がある</td><td data-l="選び方">1件の費用 × 件数で比べる。先に、キャッシュと effort で下げられないかを見る</td></tr>
-    <tr><td data-l="縛り">難しさの差</td><td data-l="要件の書き方の例">9割は定型で、1割だけ込み入った判断が要る</td><td data-l="選び方">分けて使う。ふだんは小さい区分で受け、難しいものだけ大きい区分に回す</td></tr>
+    <tr><td data-l="制約">レイテンシ</td><td data-l="要件の書き方の例">9割の問い合わせで、1秒以内に最初の文字を出す</td><td data-l="選び方">満たせないティアを、品質の比較より先に外す</td></tr>
+    <tr><td data-l="制約">品質の下限</td><td data-l="要件の書き方の例">分類の正解率が 95% 以上</td><td data-l="選び方">下限を満たすティアのうち、いちばん安く速いものにする。超えた分の賢さに払わない</td></tr>
+    <tr><td data-l="制約">コストの上限</td><td data-l="要件の書き方の例">1か月のコストに上限がある</td><td data-l="選び方">1件のコスト × 件数で比べる。先に、キャッシュと effort で下げられないかを見る</td></tr>
+    <tr><td data-l="制約">難しさの差</td><td data-l="要件の書き方の例">9割は定型で、1割だけ込み入った判断が要る</td><td data-l="選び方">分けて使う。ふだんは小さいティアで受け、難しいものだけ大きいティアに回す</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>選んだ理由は、同じ評価セットで測った<b>品質・待ち時間・1件の費用</b>を並べて示します。「縛りを満たしたのはこの2つ、品質の差は誤差の範囲、費用は片方が3分の1」と言えれば、後から条件が変わっても選び直せます。「いちばん新しいから」「いちばん賢いから」は、理由になりません。</p>
+  <p>選んだ理由は、同じ評価セットで測った<b>品質・レイテンシ・1件のコスト</b>を並べて示します。「制約を満たしたのはこの2つ、品質の差は誤差の範囲、コストは片方が3分の1」と言えれば、後から条件が変わっても選び直せます。「いちばん新しいから」「いちばん賢いから」は、理由になりません。</p>
 </div>
 
 <h3 class="sub" id="choose-migrate">乗り換えで壊れるもの</h3>
-<p class="goal"><b>ゴール</b>新しい版に替えたときに起きうる変化と、その備えを言える。</p>
+<p class="goal"><b>ゴール</b>新しいバージョンに替えたときに起きうる変化と、その備えを言える。</p>
 <div class="detail">
-  <p>同じ区分の新しい版でも、<b>同じリクエストが同じようには動かない</b>ことがあります。起きる変化は3種類です。</p>
+  <p>同じティアの新しいバージョンでも、<b>同じリクエストが同じようには動かない</b>ことがあります。起きる変化は3種類です。</p>
   <table class="tbl">
     <thead><tr><th>変化</th><th>例</th><th>備え</th></tr></thead>
     <tbody>
       <tr><td data-l="変化"><b>エラー</b></td><td data-l="例">古い書き方の指定を受け付けない（予算を決める思考、<code>temperature</code> の指定、応答の書き出しを先に埋める指定、<code>tool_choice</code> でツールの使用を強制する指定）</td><td data-l="備え">まず1件だけ送って確かめる</td></tr>
-      <tr><td data-l="変化"><b>無言の変化</b></td><td data-l="例">既定値が変わる（思考の表示、既定の effort）。同じプロンプトの効き方も変わり、強い口調の指示が効きすぎることもある</td><td data-l="備え">自分の用途の評価セットで、旧版と比べる</td></tr>
-      <tr><td data-l="変化"><b>数え方</b></td><td data-l="例">トークンの区切り方が変わり、同じ文でもトークン数が増減する</td><td data-l="備え">トークン数を数え直し、<code>max_tokens</code> と費用の見積もりを直す</td></tr>
+      <tr><td data-l="変化"><b>無言の変化</b></td><td data-l="例">既定値が変わる（思考の表示、既定の effort）。同じプロンプトの効き方も変わり、強い口調の指示が効きすぎることもある</td><td data-l="備え">自分の用途の評価セットで、旧バージョンと比べる</td></tr>
+      <tr><td data-l="変化"><b>数え方</b></td><td data-l="例">トークンの区切り方が変わり、同じ文でもトークン数が増減する</td><td data-l="備え">トークン数を数え直し、<code>max_tokens</code> とコストの見積もりを直す</td></tr>
     </tbody>
   </table>
-  <p>乗り換えは、日付のある計画にします。モデルには引退の日があり、それを過ぎると呼べなくなるからです。</p>
+  <p>乗り換えは、日付のある計画にします。モデルには廃止日があり、それを過ぎると呼べなくなるからです。</p>
 </div>
 <div class="figbox"><figure class="fig run">
-  <p class="fig-t">乗り換えの計画 ─ 引退の日から逆算する</p>
+  <p class="fig-t">乗り換えの計画 ─ 廃止日から逆算する</p>
   <ol class="fig-steps">
-    <li class="s1"><span class="fig-who">基準</span><span class="fig-do">今の版で評価セットを流し、点数を控える</span></li>
-    <li class="s2"><span class="fig-who">1件</span><span class="fig-do">新しい版に1件だけ送り、エラーが出ないかを見る</span></li>
+    <li class="s1"><span class="fig-who">基準</span><span class="fig-do">今のバージョンで評価セットを流し、点数を控える</span></li>
+    <li class="s2"><span class="fig-who">1件</span><span class="fig-do">新しいバージョンに1件だけ送り、エラーが出ないかを見る</span></li>
     <li class="s3"><span class="fig-who">比べる</span><span class="fig-do">同じ評価セットを流し、前は通って今は落ちる例を読む</span></li>
     <li class="s4"><span class="fig-who">直す</span><span class="fig-do">プロンプト・effort・<code>max_tokens</code> を合わせ直し、流し直す</span></li>
-    <li class="s5"><span class="fig-who">広げる</span><span class="fig-do">一部の利用者から切り替え、前の版に戻せるようにしておく</span></li>
+    <li class="s5"><span class="fig-who">広げる</span><span class="fig-do">一部のユーザーから切り替え、前のバージョンに戻せるようにしておく</span></li>
   </ol>
   <p class="fig-f">平均の点数が同じでも、<b>落ちる例が入れ替わっている</b>ことがある。</p>
 </figure></div>
 <div class="detail">
-  <p>備えの土台は、版を固定しておくことです。モデル ID は版ごとに固定された名前なので、<b>いつ替えるかをこちらで決められます</b>（〈<a href="../02-apps/15-version.html">版を固定する</a>〉）。</p>
+  <p>備えの土台は、バージョンを固定しておくことです。モデル ID はバージョンごとに固定された名前なので、<b>いつ替えるかをこちらで決められます</b>（〈<a href="../02-apps/15-version.html">バージョンを固定する</a>〉）。</p>
 </div>
-<p class="point"><b>ポイント</b>乗り換えは、同じ区分の新しい版でも挙動が変わる。まず1件、次に評価セット、トークン数も数え直してから切り替える。</p>
+<p class="point"><b>ポイント</b>乗り換えは、同じティアの新しいバージョンでも動作が変わる。まず1件、次に評価セット、トークン数も数え直してから切り替える。</p>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../05-models/06-q1.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../05-models/08-cost.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -150,7 +150,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

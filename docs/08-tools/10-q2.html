@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8-10　理解度チェック ─ MCP と使い分け ─ Domain 8 ─ CCDV-F 学習ノート</title>
+<title>8-10　理解度チェック ─ MCP と使い分け ─ 分野8 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="d8q2">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item on" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item on" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,20 +37,20 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 8</div>
+  <div class="toc-head">分野8</div>
   <nav class="toc-list"><a class="itm toc-link" href="../08-tools/01-define.html"><span class="itm-n">8-1</span><span class="itm-t">ツールを渡すとは、説明書を渡すこと</span></a>
 <a class="itm toc-link" href="../08-tools/02-dispatch.html"><span class="itm-n">8-2</span><span class="itm-t">実行するのはアプリ ─ 呼び出しの配り方</span></a>
-<a class="itm toc-link" href="../08-tools/03-shape.html"><span class="itm-n">8-3</span><span class="itm-t">結果の形を整える ─ 少なく、次の手につながるように</span></a>
-<a class="itm toc-link" href="../08-tools/04-fail.html"><span class="itm-n">8-4</span><span class="itm-t">失敗の返し方と、承認の挟み方</span></a>
+<a class="itm toc-link" href="../08-tools/03-shape.html"><span class="itm-n">8-3</span><span class="itm-t">レスポンスの整形 ─ 少なく、次の手につながるように</span></a>
+<a class="itm toc-link" href="../08-tools/04-fail.html"><span class="itm-n">8-4</span><span class="itm-t">エラーの返し方と、承認パターン</span></a>
 <a class="itm toc-link itm-quiz" href="../08-tools/05-q1.html"><span class="itm-n">8-5</span><span class="itm-t">理解度チェック ─ ツールの設計</span></a>
-<a class="itm toc-link" href="../08-tools/06-mcp.html"><span class="itm-n">8-6</span><span class="itm-t">MCP サーバが出すもの ─ Tools・Resources・Prompts</span></a>
-<a class="itm toc-link" href="../08-tools/07-transport.html"><span class="itm-n">8-7</span><span class="itm-t">MCP のつなぎ方と置き場所</span></a>
-<a class="itm toc-link" href="../08-tools/08-builtin.html"><span class="itm-n">8-8</span><span class="itm-t">組み込みのツールか、自作か</span></a>
+<a class="itm toc-link" href="../08-tools/06-mcp.html"><span class="itm-n">8-6</span><span class="itm-t">MCP サーバーが出すもの ─ Tools・Resources・Prompts</span></a>
+<a class="itm toc-link" href="../08-tools/07-transport.html"><span class="itm-n">8-7</span><span class="itm-t">MCP のトランスポートと置き場所</span></a>
+<a class="itm toc-link" href="../08-tools/08-builtin.html"><span class="itm-n">8-8</span><span class="itm-t">組み込みツールか、カスタムツールか</span></a>
 <a class="itm toc-link" href="../08-tools/09-extend.html"><span class="itm-n">8-9</span><span class="itm-t">Skills か、MCP か</span></a>
 <a class="itm toc-link on itm-quiz" href="../08-tools/10-q2.html"><span class="itm-n">8-10</span><span class="itm-t">理解度チェック ─ MCP と使い分け</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="tools"><b>Domain 8</b><span>ツールと MCP</span></p>
+<p class="crumb" data-domain="tools"><b>分野8</b><span>ツールと MCP</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../08-tools/09-extend.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../06-prompt/01-place.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec sec-quiz" id="d8q2" data-quiz="d8q2">
@@ -71,7 +71,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

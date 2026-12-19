@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>5-2　コンテキストウィンドウ ─ 入力と出力が同じ枠を使う ─ Domain 5 ─ CCDV-F 学習ノート</title>
+<title>5-2　コンテキストウィンドウ ─ 入力と出力が同じ枠を使う ─ 分野5 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="window">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item on" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item on" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,32 +37,32 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 5</div>
+  <div class="toc-head">分野5</div>
   <nav class="toc-list"><a class="itm toc-link" href="../05-models/01-token.html"><span class="itm-n">5-1</span><span class="itm-t">次の1トークンを選び続ける</span></a>
 <a class="itm toc-link on" href="../05-models/02-window.html"><span class="itm-n">5-2</span><span class="itm-t">コンテキストウィンドウ ─ 入力と出力が同じ枠を使う</span></a>
 <a class="toc-link toc-sub" href="#window-share">入力と出力が、同じ枠を食い合う</a>
 <a class="itm toc-link" href="../05-models/03-think.html"><span class="itm-n">5-3</span><span class="itm-t">考えさせる量を選ぶ ─ thinking・effort・fast mode</span></a>
-<a class="itm toc-link" href="../05-models/04-control.html"><span class="itm-n">5-4</span><span class="itm-t">見えた動きを、仕組みで説明する</span></a>
+<a class="itm toc-link" href="../05-models/04-control.html"><span class="itm-n">5-4</span><span class="itm-t">観察された動作を、仕組みで説明する</span></a>
 <a class="itm toc-link" href="../05-models/05-sdk.html"><span class="itm-n">5-5</span><span class="itm-t">SDK は REST を包んでいる</span></a>
 <a class="itm toc-link itm-quiz" href="../05-models/06-q1.html"><span class="itm-n">5-6</span><span class="itm-t">理解度チェック ─ 生成の仕組み</span></a>
 <a class="itm toc-link" href="../05-models/07-choose.html"><span class="itm-n">5-7</span><span class="itm-t">モデルを選ぶ・乗り換える</span></a>
-<a class="itm toc-link" href="../05-models/08-cost.html"><span class="itm-n">5-8</span><span class="itm-t">トークンを数え、費用を見積もる</span></a>
-<a class="itm toc-link" href="../05-models/09-cache.html"><span class="itm-n">5-9</span><span class="itm-t">プロンプトキャッシュ ─ 同じ前半を安く使い回す</span></a>
-<a class="itm toc-link" href="../05-models/10-spend.html"><span class="itm-n">5-10</span><span class="itm-t">費用のいちばん大きな原因を見つけて、効く手を選ぶ</span></a>
-<a class="itm toc-link itm-quiz" href="../05-models/11-q2.html"><span class="itm-n">5-11</span><span class="itm-t">理解度チェック ─ モデルの選択と費用</span></a></nav>
+<a class="itm toc-link" href="../05-models/08-cost.html"><span class="itm-n">5-8</span><span class="itm-t">トークンを数え、コストを見積もる</span></a>
+<a class="itm toc-link" href="../05-models/09-cache.html"><span class="itm-n">5-9</span><span class="itm-t">プロンプトキャッシュ ─ 同じ入力を安く使い回す</span></a>
+<a class="itm toc-link" href="../05-models/10-spend.html"><span class="itm-n">5-10</span><span class="itm-t">主要なコスト要因を見つけて、効く手を選ぶ</span></a>
+<a class="itm toc-link itm-quiz" href="../05-models/11-q2.html"><span class="itm-n">5-11</span><span class="itm-t">理解度チェック ─ モデルの選択とコスト</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="models"><b>Domain 5</b><span>モデルの選択と最適化</span></p>
+<p class="crumb" data-domain="models"><b>分野5</b><span>モデルの選択と最適化</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../05-models/01-token.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../05-models/03-think.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="window">
 <header class="sec-head">
   <h2>5-2　コンテキストウィンドウ ─ 入力と出力が同じ枠を使う</h2>
 </header>
-<p class="goal"><b>ゴール</b>会話が長くなると何が起きるかを、窓の大きさと送り直しから説明できる。</p>
+<p class="goal"><b>ゴール</b>会話が長くなると何が起きるかを、コンテキストウィンドウの大きさと送り直しから説明できる。</p>
 <p class="cast" data-cast="app,claude"><span class="c-blue">アプリ</span><span class="c-ar">→</span><span class="c-amber">Claude</span></p>
-<p class="lead">モデルが一度に扱えるトークンの量には上限があります。これが<span data-en="窓">窓（context window）</span>で、<b>入力と出力の両方</b>がこの1つの枠に入ります。</p>
-<p class="task" data-s="generation-mechanics"><span class="tn">DOMAIN 5</span><b>Generation Mechanics and Model Options</b></p>
+<p class="lead">モデルが一度に扱えるトークンの量には上限があります。これが<span data-en="コンテキストウィンドウ">コンテキストウィンドウ（context window）</span>で、<b>入力と出力の両方</b>がこの1つの枠に入ります。</p>
+<p class="task" data-s="generation-mechanics"><span class="tn">分野5</span><b>生成の仕組みとモデルのオプション</b> <span class="en">Generation Mechanics and Model Options</span></p>
 
 <div class="figbox"><figure class="fig run">
   <p class="fig-t">3回のやり取りで、毎回 API に送っているもの</p>
@@ -83,27 +83,27 @@
   </div>
   <p class="fig-f">枠の太い箱が、その回の新しい発言。それ以外は<b>前回までの分を、もう一度そのまま送っている</b>。</p>
 </figure></div>
-<p class="point"><b>ポイント</b>API は会話を覚えていない。続きを話すには、アプリが毎回<b>それまでの履歴を全部</b>送る。だから往復するほど、1回の入力が膨らむ。</p>
+<p class="point"><b>ポイント</b>API は会話を覚えていない。続きを話すには、アプリが毎回<b>それまでの履歴を全部</b>送る。だから往復するほど、1回の入力が肥大化する。</p>
 
 <h3 class="sub" id="window-share">入力と出力が、同じ枠を食い合う</h3>
-<p class="goal"><b>ゴール</b>窓に入るものを挙げ、長い会話で起きることと打つ手を言える。</p>
+<p class="goal"><b>ゴール</b>コンテキストに入るものを挙げ、長い会話で起きることと打つ手を言える。</p>
 <div class="detail">
-  <p>窓に入るのは、指示（<code>system</code>）・ツールの定義・これまでの会話・今回の入力と、これから書く出力（考えた分を含む）です。新しいモデルでは、前の回に考えた分（<code>thinking</code> のブロック）も履歴に残り、次の回の<b>入力として数えられます</b>。<b>入力が大きいほど、出力に使える残りは減ります。</b></p>
+  <p>コンテキストに入るのは、指示（<code>system</code>）・ツール定義・これまでの会話・今回の入力と、これから書く出力（考えた分を含む）です。新しいモデルでは、前の回に考えた分（<code>thinking</code> のブロック）も履歴に残り、次の回の<b>入力として数えられます</b>。<b>入力が大きいほど、出力に使える残りは減ります。</b></p>
   <table class="tbl">
     <thead><tr><th>起きること</th><th>どこで分かるか</th><th>打つ手</th></tr></thead>
     <tbody>
-      <tr><td data-l="起きること">窓を超える</td><td data-l="どこで分かるか">入力だけで窓を超えると、リクエストがエラーで返る</td><td data-l="打つ手">古い部分を刈り込む・要約する（〈<a href="../06-prompt/05-prune.html">窓を守る</a>〉）</td></tr>
-      <tr><td data-l="起きること">上限切れ</td><td data-l="どこで分かるか">出力が途中で打ち切られ、<code>stop_reason</code> が <code>max_tokens</code>。指定した出力の上限に達した</td><td data-l="打つ手">出力の上限を上げる。入力を減らしても直らない</td></tr>
-      <tr><td data-l="起きること">窓切れ</td><td data-l="どこで分かるか">出力が途中で打ち切られ、<code>stop_reason</code> が <code>model_context_window_exceeded</code>。書く途中で窓の端に届いた</td><td data-l="打つ手">入力を減らす。切れた応答として扱う</td></tr>
-      <tr><td data-l="起きること">重くなる</td><td data-l="どこで分かるか">往復のたびに遅く、高くなる。<code>usage</code> のトークン数が、回ごとに増える</td><td data-l="打つ手">同じ前半を使い回す（〈<a href="09-cache.html">プロンプトキャッシュ</a>〉）</td></tr>
+      <tr><td data-l="起きること">入力が超える</td><td data-l="どこで分かるか">入力だけでコンテキストウィンドウを超えると、リクエストがエラーで返る</td><td data-l="打つ手">古い部分を削減する・要約する（〈<a href="../06-prompt/05-prune.html">コンテキストを守る</a>〉）</td></tr>
+      <tr><td data-l="起きること">出力の上限切れ</td><td data-l="どこで分かるか">出力が途中で打ち切られ、<code>stop_reason</code> が <code>max_tokens</code>。指定した出力の上限に達した</td><td data-l="打つ手">出力の上限を上げる。入力を減らしても直らない</td></tr>
+      <tr><td data-l="起きること">出力中に満杯</td><td data-l="どこで分かるか">出力が途中で打ち切られ、<code>stop_reason</code> が <code>model_context_window_exceeded</code>。書く途中でコンテキストウィンドウの上限に届いた</td><td data-l="打つ手">入力を減らす。切れた応答として扱う</td></tr>
+      <tr><td data-l="起きること">重くなる</td><td data-l="どこで分かるか">往復のたびに遅く、高くなる。<code>usage</code> のトークン数が、回ごとに増える</td><td data-l="打つ手">同じプレフィックスを使い回す（〈<a href="09-cache.html">プロンプトキャッシュ</a>〉）</td></tr>
     </tbody>
   </table>
   <div class="myth">
-    <span class="t">誤解</span><span>「窓の大きいモデルなら、何でも全部入れておけばよい」</span>
-    <span class="t o">実際は</span><span>入れた分だけ<b>毎回の費用と待ち時間</b>がかかる。関係のないものまで入れると、必要な情報も埋もれやすい。</span>
+    <span class="t">誤解</span><span>「コンテキストウィンドウの大きいモデルなら、何でも全部入れておけばよい」</span>
+    <span class="t o">実際は</span><span>入れた分だけ<b>毎回のコストとレイテンシ</b>がかかる。関係のないものまで入れると、必要な情報も埋もれやすい。</span>
   </div>
 </div>
-<p class="note">※ 窓の大きさはモデルで決まり、世代で変わるので、この教材には数値を書きません。実際の値は、公式のモデル一覧か Models API の <code>max_input_tokens</code> で確かめます。</p>
+<p class="note">※ コンテキストウィンドウの大きさはモデルで決まり、世代で変わるので、この教材には数値を書きません。実際の値は、公式のモデル一覧か Models API の <code>max_input_tokens</code> で確かめます。</p>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../05-models/01-token.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../05-models/03-think.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -116,7 +116,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

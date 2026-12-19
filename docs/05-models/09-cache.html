@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>5-9　プロンプトキャッシュ ─ 同じ前半を安く使い回す ─ Domain 5 ─ CCDV-F 学習ノート</title>
+<title>5-9　プロンプトキャッシュ ─ 同じ入力を安く使い回す ─ 分野5 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="cache">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item on" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item on" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,54 +37,54 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 5</div>
+  <div class="toc-head">分野5</div>
   <nav class="toc-list"><a class="itm toc-link" href="../05-models/01-token.html"><span class="itm-n">5-1</span><span class="itm-t">次の1トークンを選び続ける</span></a>
 <a class="itm toc-link" href="../05-models/02-window.html"><span class="itm-n">5-2</span><span class="itm-t">コンテキストウィンドウ ─ 入力と出力が同じ枠を使う</span></a>
 <a class="itm toc-link" href="../05-models/03-think.html"><span class="itm-n">5-3</span><span class="itm-t">考えさせる量を選ぶ ─ thinking・effort・fast mode</span></a>
-<a class="itm toc-link" href="../05-models/04-control.html"><span class="itm-n">5-4</span><span class="itm-t">見えた動きを、仕組みで説明する</span></a>
+<a class="itm toc-link" href="../05-models/04-control.html"><span class="itm-n">5-4</span><span class="itm-t">観察された動作を、仕組みで説明する</span></a>
 <a class="itm toc-link" href="../05-models/05-sdk.html"><span class="itm-n">5-5</span><span class="itm-t">SDK は REST を包んでいる</span></a>
 <a class="itm toc-link itm-quiz" href="../05-models/06-q1.html"><span class="itm-n">5-6</span><span class="itm-t">理解度チェック ─ 生成の仕組み</span></a>
 <a class="itm toc-link" href="../05-models/07-choose.html"><span class="itm-n">5-7</span><span class="itm-t">モデルを選ぶ・乗り換える</span></a>
-<a class="itm toc-link" href="../05-models/08-cost.html"><span class="itm-n">5-8</span><span class="itm-t">トークンを数え、費用を見積もる</span></a>
-<a class="itm toc-link on" href="../05-models/09-cache.html"><span class="itm-n">5-9</span><span class="itm-t">プロンプトキャッシュ ─ 同じ前半を安く使い回す</span></a>
-<a class="toc-link toc-sub" href="#cache-order">効くのは「前半の一致」だけ</a>
-<a class="toc-link toc-sub" href="#cache-point">区切りをどこに置くか</a>
+<a class="itm toc-link" href="../05-models/08-cost.html"><span class="itm-n">5-8</span><span class="itm-t">トークンを数え、コストを見積もる</span></a>
+<a class="itm toc-link on" href="../05-models/09-cache.html"><span class="itm-n">5-9</span><span class="itm-t">プロンプトキャッシュ ─ 同じ入力を安く使い回す</span></a>
+<a class="toc-link toc-sub" href="#cache-order">効くのは「プレフィックスの一致」だけ</a>
+<a class="toc-link toc-sub" href="#cache-point">ブレークポイントをどこに置くか</a>
 <a class="toc-link toc-sub" href="#cache-life">寿命と、割増・割引</a>
-<a class="itm toc-link" href="../05-models/10-spend.html"><span class="itm-n">5-10</span><span class="itm-t">費用のいちばん大きな原因を見つけて、効く手を選ぶ</span></a>
-<a class="itm toc-link itm-quiz" href="../05-models/11-q2.html"><span class="itm-n">5-11</span><span class="itm-t">理解度チェック ─ モデルの選択と費用</span></a></nav>
+<a class="itm toc-link" href="../05-models/10-spend.html"><span class="itm-n">5-10</span><span class="itm-t">主要なコスト要因を見つけて、効く手を選ぶ</span></a>
+<a class="itm toc-link itm-quiz" href="../05-models/11-q2.html"><span class="itm-n">5-11</span><span class="itm-t">理解度チェック ─ モデルの選択とコスト</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="models"><b>Domain 5</b><span>モデルの選択と最適化</span></p>
+<p class="crumb" data-domain="models"><b>分野5</b><span>モデルの選択と最適化</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../05-models/08-cost.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../05-models/10-spend.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="cache">
 <header class="sec-head">
-  <h2>5-9　プロンプトキャッシュ ─ 同じ前半を安く使い回す</h2>
+  <h2>5-9　プロンプトキャッシュ ─ 同じ入力を安く使い回す</h2>
 </header>
-<p class="goal"><b>ゴール</b>キャッシュが効く並べ方と、区切りの置き場所を選べる。</p>
+<p class="goal"><b>ゴール</b>キャッシュが効く並べ方と、ブレークポイントの置き場所を選べる。</p>
 <p class="cast" data-cast="app,claude"><span class="c-blue">アプリ</span><span class="c-ar">→</span><span class="c-amber">Claude</span></p>
-<p class="lead">長い指示や資料を毎回送っているなら、その<b>前半をキャッシュに置けます</b>。2回目からは、置いた部分を読み出すだけになり、安く、速く処理されます。</p>
-<p class="task" data-s="cost-optimization messages-api"><span class="tn">DOMAIN 5</span><b>Cost Diagnosis and Optimization</b>　／　<span class="tn">DOMAIN 2</span><b>Messages API Mechanics</b></p>
+<p class="lead">長い指示やドキュメントを毎回送っているなら、その<b>前半（プレフィックス）をキャッシュに置けます</b>。2回目からは、置いた部分を読み取るだけになり、安く、速く処理されます。</p>
+<p class="task" data-s="cost-optimization messages-api"><span class="tn">分野5</span><b>コストの診断と最適化</b> <span class="en">Cost Diagnosis and Optimization</span>　／　<span class="tn">分野2</span><b>Messages API の仕組み</b> <span class="en">Messages API Mechanics</span></p>
 
 <div class="figbox"><figure class="fig run">
   <p class="fig-t">プロンプトが並ぶ順と、それぞれの変わりやすさ</p>
   <div class="fig-row flow" style="--cols:4">
-    <div class="fig-card s1"><b class="fig-h">ツールの定義</b><span class="fig-note">ほとんど変わらない</span></div>
+    <div class="fig-card s1"><b class="fig-h">ツール定義</b><span class="fig-note">ほとんど変わらない</span></div>
     <div class="fig-card s2"><b class="fig-h">system</b><span class="fig-note">ほとんど変わらない</span></div>
     <div class="fig-card s3"><b class="fig-h">これまでの会話</b><span class="fig-note">後ろに伸びるだけ</span></div>
     <div class="fig-card s4"><b class="fig-h">今回の入力</b><span class="fig-note">毎回変わる</span></div>
   </div>
-  <p class="fig-f">キャッシュは<b>前半の一致</b>で効く。1文字でも前が変わると、その後ろはすべて外れる。</p>
+  <p class="fig-f">キャッシュは<b>プレフィックスの一致</b>で効く。1文字でも前が変わると、その後ろはすべて外れる。</p>
 </figure></div>
 
-<h3 class="sub" id="cache-order">効くのは「前半の一致」だけ</h3>
+<h3 class="sub" id="cache-order">効くのは「プレフィックスの一致」だけ</h3>
 <p class="goal"><b>ゴール</b>キャッシュが外れる原因を、並び順から説明できる。</p>
 <div class="detail">
-  <p>API は、ツールの定義、<code>system</code>、会話の順にプロンプトを並べて処理します。キャッシュは<b>先頭から一致している部分</b>にしか効きません。だから<b>変わらないものを前に、変わるものを後ろに</b>置きます。</p>
+  <p>API は、ツール定義、<code>system</code>、会話の順にプロンプトを並べて処理します。キャッシュは<b>先頭から一致している部分</b>にしか効きません。だから<b>変わらないものを前に、変わるものを後ろに</b>置きます。</p>
   <table class="tbl">
     <thead><tr><th>黙って外す原因</th><th>何が起きるか</th></tr></thead>
     <tbody>
-      <tr><td data-l="黙って外す原因">先頭に日時</td><td data-l="何が起きるか"><code>system</code> の先頭に日時を埋め込むと、毎回先頭が変わり、何も読み出されない</td></tr>
+      <tr><td data-l="黙って外す原因">先頭に日時</td><td data-l="何が起きるか"><code>system</code> の先頭に日時を埋め込むと、毎回先頭が変わり、何も読み取られない</td></tr>
       <tr><td data-l="黙って外す原因">並びの揺れ</td><td data-l="何が起きるか">ツールの並びや JSON のキーの順が毎回変わると、見た目は同じでも別物として扱われる</td></tr>
       <tr><td data-l="黙って外す原因">別のモデル</td><td data-l="何が起きるか">キャッシュはモデルごとに別なので、替えた先では使えない</td></tr>
       <tr><td data-l="黙って外す原因">設定の変更</td><td data-l="何が起きるか"><code>effort</code>・思考の設定・fast mode・<code>tool_choice</code> を変えると、少なくとも会話の部分のキャッシュが外れる。同じ会話の中では、むやみに切り替えない</td></tr>
@@ -92,10 +92,10 @@
   </table>
 </div>
 
-<h3 class="sub" id="cache-point">区切りをどこに置くか</h3>
-<p class="goal"><b>ゴール</b>共通部分の終わりに区切りを置く理由を言える。</p>
+<h3 class="sub" id="cache-point">ブレークポイントをどこに置くか</h3>
+<p class="goal"><b>ゴール</b>共通部分の終わりにブレークポイントを置く理由を言える。</p>
 <div class="detail">
-  <p>キャッシュしたい範囲の、終わりのブロックに <code>cache_control</code> を付けます。これが<span data-en="キャッシュの区切り">キャッシュの区切り（breakpoint）</span>で、1回のリクエストに4つまで置けます。</p>
+  <p>キャッシュしたい範囲の、終わりのブロックに <code>cache_control</code> を付けます。これが<span data-en="ブレークポイント">ブレークポイント（breakpoint）</span>で、1回のリクエストに4つまで置けます。</p>
   <pre class="code"><span class="k">"system"</span>: [
   { <span class="k">"type"</span>: <span class="s">"text"</span>, <span class="k">"text"</span>: <span class="s">"（長い指示）"</span>,
     <span class="k">"cache_control"</span>: { <span class="k">"type"</span>: <span class="s">"ephemeral"</span> } },<span class="n">1</span>
@@ -103,34 +103,34 @@
     <span class="k">"cache_control"</span>: { <span class="k">"type"</span>: <span class="s">"ephemeral"</span> } } ],<span class="n">2</span>
 <span class="k">"messages"</span>: [ <span class="s">（質問）</span> ]<span class="n">3</span></pre>
   <ol class="ann">
-    <li><span class="n">1</span><span>1つめの区切り。ツールの定義から指示までが、1つの段になる。全顧客で読み回せる。</span></li>
-    <li><span class="n">2</span><span>2つめの区切り。規程が変わっても外れるのはこの段だけで、1つめの段は読み続けられる。</span></li>
-    <li><span class="n">3</span><span>毎回違う質問には、区切りを付けない。</span></li>
+    <li><span class="n">1</span><span>1つめのブレークポイント。ツール定義から指示までが、1つの段になる。全顧客で読み回せる。</span></li>
+    <li><span class="n">2</span><span>2つめのブレークポイント。規程が変わっても外れるのはこの段だけで、1つめの段は読み続けられる。</span></li>
+    <li><span class="n">3</span><span>毎回違う質問には、ブレークポイントを付けない。</span></li>
   </ol>
   <table class="tbl">
-    <thead><tr><th>置き方</th><th>区切りの場所</th><th>向くとき</th></tr></thead>
+    <thead><tr><th>置き方</th><th>ブレークポイントの場所</th><th>向くとき</th></tr></thead>
     <tbody>
-      <tr><td data-l="置き方">1つ<br><span class="n">single</span></td><td data-l="区切りの場所">共通部分の終わり</td><td data-l="向くとき">変わらない前半が1種類だけ</td></tr>
-      <tr><td data-l="置き方">段に分ける<br><span class="n">layered</span></td><td data-l="区切りの場所">変わる頻度が違う所ごとに、その終わり</td><td data-l="向くとき">指示はほぼ変わらず、資料は1日に何度か変わる</td></tr>
-      <tr><td data-l="置き方">動かす<br><span class="n">rolling</span></td><td data-l="区切りの場所">毎回、会話の最後のブロック</td><td data-l="向くとき">続く会話や、道具の往復。前回までの分を読み、増えた分だけを書く</td></tr>
+      <tr><td data-l="置き方">単一<br><span class="n">single</span></td><td data-l="ブレークポイントの場所">共通部分の終わり</td><td data-l="向くとき">変わらないプレフィックスが1種類だけ</td></tr>
+      <tr><td data-l="置き方">階層型<br><span class="n">layered</span></td><td data-l="ブレークポイントの場所">変わる頻度が違う所ごとに、その終わり</td><td data-l="向くとき">指示はほぼ変わらず、ドキュメントは1日に何度か変わる</td></tr>
+      <tr><td data-l="置き方">ローリング<br><span class="n">rolling</span></td><td data-l="ブレークポイントの場所">毎回、会話の最後のブロック</td><td data-l="向くとき">続く会話や、ツールの往復。前回までの分を読み、増えた分だけを書く</td></tr>
     </tbody>
   </table>
-  <p>会話を続ける使い方なら、リクエストの外側に <code>cache_control</code> を1つ付けるだけで、区切りは最後のブロックへ自動で動きます。</p>
-  <p>キャッシュが<b>書かれるのは区切りの位置だけ</b>で、読むときは、区切りから20ブロックまでさかのぼって、前に書かれた位置を探します。一度に20ブロック以上を足す会話では、前に書いた位置まで届かず、外れます。途中にもう1つ区切りを置いて、届く所に残しておきます。</p>
+  <p>会話を続ける使い方なら、リクエストの外側に <code>cache_control</code> を1つ付けるだけで、ブレークポイントは最後のブロックへ自動で動きます。</p>
+  <p>キャッシュが<b>書かれるのはブレークポイントの位置だけ</b>で、読むときは、ブレークポイントから20ブロックまでさかのぼって、前に書かれた位置を探します。一度に20ブロック以上を足す会話では、前に書いた位置まで届かず、外れます。途中にもう1つブレークポイントを置いて、届く所に残しておきます。</p>
   <div class="myth">
-    <span class="t">誤解</span><span>「区切りは末尾に置けば、全部キャッシュされて得」</span>
-    <span class="t o">実際は</span><span>毎回違う質問まで含めると、<b>毎回別のものとして書き込まれ、読み出しが起きない</b>。書き込みの割増だけを払うことになる。</span>
+    <span class="t">誤解</span><span>「ブレークポイントは末尾に置けば、全部キャッシュされて得」</span>
+    <span class="t o">実際は</span><span>毎回違う質問まで含めると、<b>毎回別のものとして書き込まれ、読み取りが起きない</b>。書き込みの割増だけを払うことになる。</span>
   </div>
 </div>
 
 <h3 class="sub" id="cache-life">寿命と、割増・割引</h3>
 <p class="goal"><b>ゴール</b>キャッシュが得になる条件と、効いているかの確かめ方を言える。</p>
 <div class="detail">
-  <p>置いたキャッシュは<b>既定で5分</b>残り、読み出されるたびに延びます。間が空くなら、1時間の指定もできます。書き込みは通常の入力より割高、読み出しは大幅に割安なので、<b>同じ前半を繰り返し使うほど得</b>になります。一度しか使わない部分に区切りを置くと、割増だけを払います。</p>
-  <p>同じ前半を何件も同時に送るときは、最初の1件の応答が始まるまで待ちます。それまでは、まだ読み出せません。</p>
-  <p>短すぎる前半は、区切りを付けても<b>黙ってキャッシュされません</b>（最小の長さはモデルで決まります）。効いているかは、応答の <code>usage</code> の <code>cache_read_input_tokens</code> で確かめます。繰り返し送っているのに 0 のままなら、どこかで前半が変わっています。どこで変わったかは、API のキャッシュ診断（cache diagnostics）に前の応答と比べさせて調べられます。</p>
+  <p>置いたキャッシュは<b>既定で5分</b>残り、読み取られるたびに延びます。間が空くなら、1時間の指定もできます。書き込みは通常の入力より割高、読み取りは大幅に割安なので、<b>同じプレフィックスを繰り返し使うほど得</b>になります。一度しか使わない部分にブレークポイントを置くと、割増だけを払います。</p>
+  <p>同じプレフィックスを何件も同時に送るときは、最初の1件の応答が始まるまで待ちます。それまでは、まだ読み取れません。</p>
+  <p>短すぎるプレフィックスは、ブレークポイントを付けても<b>黙ってキャッシュされません</b>（最小の長さはモデルで決まります）。効いているかは、応答の <code>usage</code> の <code>cache_read_input_tokens</code> で確かめます。繰り返し送っているのに 0 のままなら、どこかでプレフィックスが変わっています。どこで変わったかは、API のキャッシュ診断（cache diagnostics）に前の応答と比べさせて調べられます。</p>
 </div>
-<p class="point"><b>ポイント</b>変わらないものを前に、変わるものを後ろに並べ、共通部分の終わりに区切りを置く。効いているかは推測せず、<code>usage</code> で確かめる。</p>
+<p class="point"><b>ポイント</b>変わらないものを前に、変わるものを後ろに並べ、共通部分の終わりにブレークポイントを置く。効いているかは推測せず、<code>usage</code> で確かめる。</p>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../05-models/08-cost.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../05-models/10-spend.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -143,7 +143,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

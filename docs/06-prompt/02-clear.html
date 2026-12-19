@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>6-2　はっきり頼む ─ 基準・制約・例 ─ Domain 6 ─ CCDV-F 学習ノート</title>
+<title>6-2　はっきり頼む ─ 基準・制約・例 ─ 分野6 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="clear">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item on" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item on" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,24 +37,24 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 6</div>
+  <div class="toc-head">分野6</div>
   <nav class="toc-list"><a class="itm toc-link" href="../06-prompt/01-place.html"><span class="itm-n">6-1</span><span class="itm-t">指示は system に、材料は user に</span></a>
 <a class="itm toc-link on" href="../06-prompt/02-clear.html"><span class="itm-n">6-2</span><span class="itm-t">はっきり頼む ─ 基準・制約・例</span></a>
 <a class="toc-link toc-sub" href="#clear-why">理由を添え、してほしいことを書く</a>
 <a class="toc-link toc-sub" href="#clear-example">例を見せる</a>
 <a class="toc-link toc-sub" href="#clear-output">出力の制約</a>
-<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">評価で見つかった差を、プロンプトの直しで閉じる</span></a>
+<a class="itm toc-link" href="../06-prompt/03-refine.html"><span class="itm-n">6-3</span><span class="itm-t">評価で見つかったギャップを、プロンプトの改訂で埋める</span></a>
 <a class="itm toc-link itm-quiz" href="../06-prompt/04-q1.html"><span class="itm-n">6-4</span><span class="itm-t">理解度チェック ─ プロンプト</span></a>
-<a class="itm toc-link" href="../06-prompt/05-prune.html"><span class="itm-n">6-5</span><span class="itm-t">窓を守る ─ 刈り込みと圧縮</span></a>
-<a class="itm toc-link" href="../06-prompt/06-isolate.html"><span class="itm-n">6-6</span><span class="itm-t">文脈を分ける ─ 子と段階処理</span></a>
-<a class="itm toc-link" href="../06-prompt/07-fresh.html"><span class="itm-n">6-7</span><span class="itm-t">膨らみか、ずれか ─ 手を選び、始め直す</span></a>
-<a class="itm toc-link" href="../06-prompt/08-struct.html"><span class="itm-n">6-8</span><span class="itm-t">出力を形で受け取り、確かめる</span></a>
-<a class="itm toc-link" href="../06-prompt/09-ground.html"><span class="itm-n">6-9</span><span class="itm-t">資料に基づいて答えさせる ─ 全部渡すか、探して渡すか</span></a>
-<a class="itm toc-link" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">出典を付けさせ、無いときは「見つからない」と返させる</span></a>
-<a class="itm toc-link itm-quiz" href="../06-prompt/11-q2.html"><span class="itm-n">6-11</span><span class="itm-t">理解度チェック ─ 文脈と出力</span></a></nav>
+<a class="itm toc-link" href="../06-prompt/05-prune.html"><span class="itm-n">6-5</span><span class="itm-t">コンテキストを守る ─ ツール出力の削減と圧縮</span></a>
+<a class="itm toc-link" href="../06-prompt/06-isolate.html"><span class="itm-n">6-6</span><span class="itm-t">コンテキストを分ける ─ サブエージェントと段階処理</span></a>
+<a class="itm toc-link" href="../06-prompt/07-fresh.html"><span class="itm-n">6-7</span><span class="itm-t">肥大化か、ドリフトか ─ 手を選び、始め直す</span></a>
+<a class="itm toc-link" href="../06-prompt/08-struct.html"><span class="itm-n">6-8</span><span class="itm-t">構造化出力で受け取り、確かめる</span></a>
+<a class="itm toc-link" href="../06-prompt/09-ground.html"><span class="itm-n">6-9</span><span class="itm-t">グラウンディング ─ 全部渡すか、探して渡すか</span></a>
+<a class="itm toc-link" href="../06-prompt/10-cite.html"><span class="itm-n">6-10</span><span class="itm-t">出典を引用させ、無いときは「not found」と返させる</span></a>
+<a class="itm toc-link itm-quiz" href="../06-prompt/11-q2.html"><span class="itm-n">6-11</span><span class="itm-t">理解度チェック ─ コンテキストと出力</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="prompt"><b>Domain 6</b><span>プロンプトとコンテキストの設計</span></p>
+<p class="crumb" data-domain="prompt"><b>分野6</b><span>プロンプトとコンテキストのエンジニアリング</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../06-prompt/01-place.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../06-prompt/03-refine.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="clear">
@@ -63,7 +63,7 @@
 </header>
 <p class="goal"><b>ゴール</b>あいまいな指示を、基準・出力の制約・例で直せる。</p>
 <p class="lead">Claude は、優秀でも<b>事情を知らない新しい同僚</b>のように指示を読みます。前提を知らない人が読んで迷う指示なら、Claude も迷います。</p>
-<p class="task" data-s="prompt-revision"><span class="tn">DOMAIN 6</span><b>Prompt Revision</b></p>
+<p class="task" data-s="prompt-revision"><span class="tn">分野6</span><b>プロンプトの改訂</b> <span class="en">Prompt Revision</span></p>
 
 <div class="figbox" style="padding:16px 18px">
   <p class="codelabel">あいまい</p>
@@ -71,7 +71,7 @@
   <p class="codelabel">はっきり</p>
   <pre class="code">&lt;instructions&gt;
 問い合わせを「請求」「配送」「その他」の1つに分類する。<span class="n">1</span>
-複数に当たるときは、利用者が最初に困っていることで決める。<span class="n">2</span>
+複数に当たるときは、ユーザーが最初に困っていることで決める。<span class="n">2</span>
 答えは、カテゴリ名だけを書く。<span class="n">3</span>
 &lt;/instructions&gt;
 &lt;inquiry&gt;（問い合わせの本文）&lt;/inquiry&gt;<span class="n">4</span></pre>
@@ -98,11 +98,11 @@
   <tbody>
     <tr><td data-l="呼び名"><b>zero-shot</b></td><td data-l="例の数">0</td><td data-l="向いている場面">指示だけで伝わる、よくある作業（要約・翻訳）</td><td data-l="気をつけること">出力の形や、判断の基準が揺れやすい</td></tr>
     <tr><td data-l="呼び名"><b>single-shot</b></td><td data-l="例の数">1</td><td data-l="向いている場面">出力の形を1つ見せれば足りる</td><td data-l="気をつけること">例の話題や長さまで真似しやすい</td></tr>
-    <tr><td data-l="呼び名"><b>multi-shot</b></td><td data-l="例の数">複数</td><td data-l="向いている場面">形をそろえたい、判断の境目を教えたい</td><td data-l="気をつけること">例の分だけ、毎回の入力トークンが増える</td></tr>
+    <tr><td data-l="呼び名"><b>multi-shot</b></td><td data-l="例の数">複数</td><td data-l="向いている場面">形をそろえたい、判断の境界を教えたい</td><td data-l="気をつけること">例の分だけ、毎回の入力トークンが増える</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>手本が入っていると、<b>手本と同じ形の続きが「もっともらしく」なる</b>ので、出力がそちらに寄ります。裏返すと、意図しない特徴まで真似されます。例は毎回の入力に乗るので、足りない分だけ足し、前のほうに置いてキャッシュします。</p>
+  <p>例が入っていると、<b>例と同じ形の続きが「もっともらしく」なる</b>ので、出力がそちらに寄ります。裏返すと、意図しない特徴まで真似されます。例は毎回の入力に乗るので、足りない分だけ足し、前のほうに置いてキャッシュします。</p>
 </div>
 <table class="tbl">
   <thead><tr><th>条件</th><th>中身</th></tr></thead>
@@ -117,7 +117,7 @@
 <h3 class="sub" id="clear-output">出力の制約</h3>
 <p class="goal"><b>ゴール</b>出力の形と長さを決める方法を選べる。</p>
 <div class="detail">
-  <p>出力の形は、言葉で指定するか、タグで囲ませるか、プログラムで読むなら構造化出力で縛ります（〈<a href="08-struct.html">出力を形で受け取り、確かめる</a>〉）。長さや書き方も、望む形をそのまま書きます。</p>
+  <p>出力の形は、言葉で指定するか、タグで囲ませるか、プログラムで読むなら構造化出力で縛ります（〈<a href="08-struct.html">構造化出力で受け取り、確かめる</a>〉）。長さや書き方も、望む形をそのまま書きます。</p>
   <p>プロンプトの書き方は、出力に移ります。プロンプトを見出しや箇条書きだらけにすると、出力もそうなりやすくなります。</p>
 </div>
 </section>
@@ -132,7 +132,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

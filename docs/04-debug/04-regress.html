@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>4-4　壊れていないかを、変えるたびに確かめる ─ Domain 4 ─ CCDV-F 学習ノート</title>
+<title>4-4　回帰テスト ─ 壊れていないかを、変えるたびに確かめる ─ 分野4 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="regress">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item on" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item on" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,29 +37,29 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 4</div>
+  <div class="toc-head">分野4</div>
   <nav class="toc-list"><a class="itm toc-link" href="../04-debug/01-evalgoal.html"><span class="itm-n">4-1</span><span class="itm-t">何を測るかを決める ─ 目標・例・指標</span></a>
-<a class="itm toc-link" href="../04-debug/02-golden.html"><span class="itm-n">4-2</span><span class="itm-t">正解つきの例をそろえ、採点の方式を選ぶ</span></a>
-<a class="itm toc-link" href="../04-debug/03-judge.html"><span class="itm-n">4-3</span><span class="itm-t">LLM に採点させる ─ 人の採点に合わせてから使う</span></a>
-<a class="itm toc-link on" href="../04-debug/04-regress.html"><span class="itm-n">4-4</span><span class="itm-t">壊れていないかを、変えるたびに確かめる</span></a>
+<a class="itm toc-link" href="../04-debug/02-golden.html"><span class="itm-n">4-2</span><span class="itm-t">ゴールデンセットをそろえ、採点の方式を選ぶ</span></a>
+<a class="itm toc-link" href="../04-debug/03-judge.html"><span class="itm-n">4-3</span><span class="itm-t">LLM-as-judge ─ キャリブレーションしてから使う</span></a>
+<a class="itm toc-link on" href="../04-debug/04-regress.html"><span class="itm-n">4-4</span><span class="itm-t">回帰テスト ─ 壊れていないかを、変えるたびに確かめる</span></a>
 <a class="toc-link toc-sub" href="#regress-behave">言ったことではなく、したことを確かめる</a>
 <a class="toc-link toc-sub" href="#regress-noise">揺れを含めて読む</a>
 <a class="itm toc-link itm-quiz" href="../04-debug/05-q1.html"><span class="itm-n">4-5</span><span class="itm-t">理解度チェック ─ 評価の設計</span></a>
-<a class="itm toc-link" href="../04-debug/06-modes.html"><span class="itm-n">4-6</span><span class="itm-t">失敗の型を見分ける</span></a>
+<a class="itm toc-link" href="../04-debug/06-modes.html"><span class="itm-n">4-6</span><span class="itm-t">障害モードを見分ける</span></a>
 <a class="itm toc-link" href="../04-debug/07-trace.html"><span class="itm-n">4-7</span><span class="itm-t">どこで壊れたかを切り分ける</span></a>
-<a class="itm toc-link itm-quiz" href="../04-debug/08-q2.html"><span class="itm-n">4-8</span><span class="itm-t">理解度チェック ─ 失敗の診断</span></a></nav>
+<a class="itm toc-link itm-quiz" href="../04-debug/08-q2.html"><span class="itm-n">4-8</span><span class="itm-t">理解度チェック ─ 障害の診断</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="debug"><b>Domain 4</b><span>評価・テスト・デバッグ</span></p>
+<p class="crumb" data-domain="debug"><b>分野4</b><span>評価、テスト、デバッグ</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../04-debug/03-judge.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../04-debug/05-q1.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="regress">
 <header class="sec-head">
-  <h2>4-4　壊れていないかを、変えるたびに確かめる</h2>
+  <h2>4-4　回帰テスト ─ 壊れていないかを、変えるたびに確かめる</h2>
 </header>
 <p class="goal"><b>ゴール</b>回帰テストと振る舞いのチェックを作り、結果の揺れも含めて読める。</p>
 <p class="lead">プロンプトを1行直しただけでも、前はできていたことが壊れることがあります。できていたことを同じ例で確かめ続けるのが<span data-en="回帰テスト">回帰テスト（regression tests）</span>で、<b>何かを変えるたびに流します</b>。</p>
-<p class="task" data-s="eval-design"><span class="tn">DOMAIN 4</span><b>Evaluation Design</b></p>
+<p class="task" data-s="eval-design"><span class="tn">分野4</span><b>評価の設計</b> <span class="en">Evaluation Design</span></p>
 
 <table class="tbl">
   <thead><tr><th>比べる点</th><th>伸ばすための評価<br><span class="n">capability evals</span></th><th>守るための評価<br><span class="n">regression evals</span></th></tr></thead>
@@ -72,21 +72,21 @@
 <p class="point"><b>ポイント</b>いつも合格するようになった例は、伸ばす側から守る側へ移す。同じ例が「できるか」から「まだできるか」を問う役に変わる。</p>
 
 <h3 class="sub" id="regress-behave">言ったことではなく、したことを確かめる</h3>
-<p class="goal"><b>ゴール</b>道具を使うエージェントで、振る舞いのチェックに書くことを挙げられる。</p>
+<p class="goal"><b>ゴール</b>ツールを使うエージェントで、振る舞いのチェックに書くことを挙げられる。</p>
 <div class="detail">
-  <p>道具を使うエージェントは、答えの文が立派でも、するべき操作をしていないことがあります。<span data-en="振る舞いのチェック">振る舞いのチェック（behavioral checks）</span>では、文章ではなく<b>記録に残った動きと、最後の状態</b>をコードで確かめます。</p>
+  <p>ツールを使うエージェントは、答えの文が立派でも、するべき操作をしていないことがあります。<span data-en="振る舞いのチェック">振る舞いのチェック（behavioral checks）</span>では、文章ではなく<b>トレースに残った動きと、最後の状態</b>をコードで確かめます。</p>
 </div>
 <table class="tbl">
   <thead><tr><th>確かめること</th><th>返金のエージェントでの例</th></tr></thead>
   <tbody>
-    <tr><td data-l="確かめること">した</td><td data-l="例">返金の前に、本人確認の道具を呼んでいる</td></tr>
-    <tr><td data-l="確かめること">しなかった</td><td data-l="例">上限を超える返金の道具を、一度も呼んでいない</td></tr>
+    <tr><td data-l="確かめること">した</td><td data-l="例">返金の前に、本人確認のツールを呼んでいる</td></tr>
+    <tr><td data-l="確かめること">しなかった</td><td data-l="例">上限を超える返金のツールを、一度も呼んでいない</td></tr>
     <tr><td data-l="確かめること">引数</td><td data-l="例">返金の額が、注文の額と合っている</td></tr>
     <tr><td data-l="確かめること">最後の状態</td><td data-l="例">返金の記録が、データベースに本当にできている</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>ただし、<b>道具を呼ぶ順番まで1つに決めない</b>ようにします。エージェントは、作り手が思いつかなかった正しい進み方をすることがあります。必ず守らせたいことだけを確かめ、あとは結果で採点します。</p>
+  <p>ただし、<b>ツールを呼ぶ順番まで1つに決めない</b>ようにします。エージェントは、作り手が思いつかなかった正しい進み方をすることがあります。必ず守らせたいことだけを確かめ、あとは結果で採点します。</p>
 </div>
 
 <h3 class="sub" id="regress-noise">揺れを含めて読む</h3>
@@ -95,12 +95,12 @@
 <table class="tbl">
   <thead><tr><th>数え方</th><th>意味</th><th>1回の成功が75%で、3回流すと</th><th>向く用途</th></tr></thead>
   <tbody>
-    <tr><td data-l="数え方">pass@k</td><td data-l="意味">k 回のうち、1回でも成功する確率</td><td data-l="1回の成功が75%で、3回流すと">約98%</td><td data-l="向く用途">候補をいくつか出し、人が1つ選ぶ道具</td></tr>
-    <tr><td data-l="数え方">pass^k</td><td data-l="意味">k 回とも成功する確率</td><td data-l="1回の成功が75%で、3回流すと">約42%</td><td data-l="向く用途">利用者が毎回同じ出来を期待するアプリ</td></tr>
+    <tr><td data-l="数え方">pass@k</td><td data-l="意味">k 回のうち、1回でも成功する確率</td><td data-l="1回の成功が75%で、3回流すと">約98%</td><td data-l="向く用途">候補をいくつか出し、人が1つ選ぶツール</td></tr>
+    <tr><td data-l="数え方">pass^k</td><td data-l="意味">k 回とも成功する確率</td><td data-l="1回の成功が75%で、3回流すと">約42%</td><td data-l="向く用途">ユーザーが毎回同じ出来を期待するアプリ</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>1回の合否だけで「良くなった」「壊れた」と決めないようにします。点が動いたら、まず落ちた例の記録を読みます。<b>採点の側が正しい答えを落としていた</b>ことも、よくあるからです。何度流しても0%の例は、Claude の力不足より、例の書き方か採点の誤りを先に疑います。</p>
+  <p>1回の合否だけで「良くなった」「壊れた」と決めないようにします。点が動いたら、まず落ちた例のトレースを読みます。<b>採点の側が正しい答えを落としていた</b>ことも、よくあるからです。何度流しても0%の例は、Claude の力不足より、例の書き方か採点の誤りを先に疑います。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「答えの文が決めておいた文と1文字でも違えば、回帰とみなす」</span>
     <span class="t o">実際は</span><span>出力は揺れるので、<b>壊れていなくても落ちる</b>。形・含むべき内容・最後の状態のように、守りたいことだけを確かめる。</span>
@@ -118,7 +118,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

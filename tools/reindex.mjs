@@ -20,19 +20,20 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import { GUIDE, EXAM, DOMAINS as BP_DOM, SKILLS, COVER, PREPARE, TRAPS, SAMPLES, QUALIFIERS, GLOSSARY, TERMS, CAST, domainItems, pct } from './blueprint.mjs';
+import { GUIDE, EXAM, DOMAINS as BP_DOM, SKILLS, COVER, PREPARE, TRAPS, SAMPLES, QUALIFIERS, GLOSSARY, TERMS, CAST, domainItems, pct, spaced } from './blueprint.mjs';
 import { DIRS, SITE } from './site.mjs';
 
 /* 成果物（HTML と assets）は docs/ の下 ─ GitHub Pages がそのまま公開できる名前。tools/ と CLAUDE.md はリポジトリ直下 */
 const ROOT = path.join(path.resolve(new URL('..', import.meta.url).pathname), 'docs');
 
 /* ---------- ドメインの表 ─ 並びは site.mjs の読む順 ----------
-   番号と英語名は blueprint.mjs から足す。**配点と問数はここに書かない**
+   番号と公式の日本語名は blueprint.mjs から足す。画面での呼び名は、日本語版に合わせて「分野5」。**配点と問数はここに書かない**
    （blueprint.mjs の DOMAINS[key].w が出所。問数は domainItems() が導出する）。 */
+const domNo = (key) => `分野${BP_DOM[key].n}`;
 const DOMAINS = DIRS.map(d => {
   const bp = BP_DOM[d.key];
   if (!bp && !d.num) throw new Error(`site.mjs: ${d.key} は blueprint の DOMAINS に無く、num も無い`);
-  return { ...d, n: bp ? bp.n : null, num: bp ? `Domain ${bp.n}` : d.num, short: bp ? `D${bp.n}` : d.num };
+  return { ...d, n: bp ? bp.n : null, h1: bp ? spaced(bp.ja) : d.h1, num: bp ? domNo(d.key) : d.num };
 });
 /** 配点のあるドメイン（公式の8つ）を、**公式の番号順**で返す。
  *  配点の帯・凡例・対訳表のような「公式を写す図」は、読む順ではなくこの順に並べる。 */
@@ -141,21 +142,21 @@ const weightFig = () => {
   <div class="fig-legend">
 ${legend}
   </div>
-  <p class="fig-f">いちばん多い ${esc(max.num)} は約 ${items[max.key]} 問、いちばん少ない ${esc(min.num)} は約 ${items[min.key]} 問。このほかに、採点されない問が ${EXAM.unscored} 問混じる。<b>ドメインごとの正答率は成績表に出るが、合否は総合点だけで決まる</b>。</p>
+  <p class="fig-f">いちばん多い ${esc(max.num)} は約 ${items[max.key]} 問、いちばん少ない ${esc(min.num)} は約 ${items[min.key]} 問。このほかに、採点されない問が ${EXAM.unscored} 問混じる。<b>分野ごとの正答率は成績表に出るが、合否は総合点だけで決まる</b>。</p>
 </figure></div>`;
 };
 
 /** 出題形式 ─ 問数・時間・合格点。手で書くと複数か所で古くなる */
 const examFmt = () => `本試験は <b>${EXAM.items}問・${EXAM.minutes}分</b>（採点されるのは ${EXAM.scored}問。残り ${EXAM.unscored}問は採点外で、どれかは示されない）、合格は ${EXAM.scaleMin}〜${EXAM.scaleMax.toLocaleString('en-US')} の尺度で <b>${EXAM.pass}</b>`;
 
-/** 札の呼び名。原文は "Domain 2: Applications and Integration" と呼び、
- *  スキルには番号を付けていない ── だから札は「DOMAIN 2 ＋ スキルの原文の名前」にする。 */
-const TN = 'DOMAIN';
+/** スキルの名前 ─ 公式の日本語名に、公式の英語名を添える（どちらも原文のまま）。
+ *  英語名の class は置き場所で変える（札は en、表は n） */
+const skillName = (s, cls) => `<b>${esc(spaced(s.ja))}</b> <span class="${cls}">${esc(s.name)}</span>`;
 
 /** 参考資料の Exam Guide と認定ページの行 ─ index.html。
  *  **URL も版も出題形式も、すべて GUIDE / EXAM から出す。** */
 const guideSrc = () => `<tr><th><a href="${GUIDE.url}">Exam Guide</a><br><span class="n">PDF・英語・${GUIDE.pages}ページ</span></th>
-        <td><b>${scored().length}ドメイン${Object.keys(SKILLS).length}スキルの原文と、ドメインの重み</b>。出題形式（${EXAM.items}問・${EXAM.minutes}分・合格 ${EXAM.pass}）。解説つきの例題${EXAM.sampleQuestions}問。各項の <code>${TN} 2</code> の札の英文は、ここから写したものです。<a href="${GUIDE.urlJa}">公式の日本語版</a>もあります。<br><span class="n">Version ${GUIDE.version} ／ Effective ${GUIDE.effective} ／ ${GUIDE.code}</span></td></tr>
+        <td><b>${scored().length}分野${Object.keys(SKILLS).length}スキルの名前と説明文、分野の重み</b>。出題形式（${EXAM.items}問・${EXAM.minutes}分・合格 ${EXAM.pass}）。解説つきの例題${EXAM.sampleQuestions}問。<a href="${GUIDE.urlJa}">公式の日本語版</a>もあり、この教材の用語はそれに合わせています。<br><span class="n">Version ${GUIDE.version} ／ Effective ${GUIDE.effective} ／ ${GUIDE.code}</span></td></tr>
       <tr><th><a href="${GUIDE.cert}">認定ページ</a></th>
         <td>申し込みと、Exam Guide の最新版の入手先（<a href="${GUIDE.certs}">認定の一覧</a>）</td></tr>`;
 
@@ -167,12 +168,12 @@ const blueprintFig = (base = '') => {
     return ss.map(([k, s], i) => {
       const secs = ((COVER[k] || {}).sections || []).map(id => secLink(id, base)).filter(Boolean).join(' ');
       const head = i === 0
-        ? `<td data-l="ドメイン" rowspan="${ss.length}"><b>${esc(d.num)}</b>　${pct(BP_DOM[d.key].w)}<br><span class="n">${esc(BP_DOM[d.key].en)}</span></td>` : '';
-      return `    <tr data-domain="${d.key}">${head}<td data-l="スキル"><b>${esc(s.name)}</b></td><td data-l="扱う項"><span class="n secs">${secs || '─'}</span></td></tr>`;
+        ? `<td data-l="分野" rowspan="${ss.length}"><b>${esc(d.num)}</b>　${pct(BP_DOM[d.key].w)}<br>${esc(d.h1)}<br><span class="n">${esc(BP_DOM[d.key].en)}</span></td>` : '';
+      return `    <tr data-domain="${d.key}">${head}<td data-l="スキル">${skillName(s, 'n')}</td><td data-l="扱う項"><span class="n secs">${secs || '─'}</span></td></tr>`;
     }).join('\n');
   }).join('\n');
   return `<table class="tbl bp">
-  <thead><tr><th>ドメイン</th><th>スキル（原文）</th><th>扱う項</th></tr></thead>
+  <thead><tr><th>分野</th><th>スキル（公式の名前）</th><th>扱う項</th></tr></thead>
   <tbody>
 ${rows}
   </tbody>
@@ -211,8 +212,8 @@ const sampleFig = () => {
     const traps = Object.entries(c).map(([k, v]) =>
       `${mark[k]} ${esc(TRAPS[k].ja)}${v > 1 ? `<b> ×${v}</b>` : ''}`).join('<br>');
     const secs = s.sections.map(id => secLink(id, '../')).filter(Boolean).join(' ');
-    return `    <tr><td data-l="問"><b>Sample ${s.n}</b></td>
-        <td data-l="問われていること">${esc(s.ja)}<br><span class="n">Domain ${BP_DOM[s.d].n}</span></td>
+    return `    <tr><td data-l="問"><b>サンプル${s.n}</b></td>
+        <td data-l="問われていること">${esc(s.ja)}<br><span class="n">${domNo(s.d)}</span></td>
         <td data-l="誤答${perQ}つの型">${traps}</td>
         <td data-l="間違えたら戻る先"><span class="n secs">${secs || '─'}</span></td></tr>`;
   }).join('\n');
@@ -255,7 +256,7 @@ ${QUALIFIERS.map(q => `    <tr><th>${q.en}</th>
   </tbody>
 </table>`;
 
-/** 教材の日本語 ⇄ 公式の英語。**英語は原文からしか取らない**（check.mjs が照合する）。
+/** 公式の英語 ⇄ 公式の日本語。**どちらも原文からしか取らない**（check.mjs が照合する）。教材の言い添えは note に分けて、字を変えて出す。
  *  並びは公式の番号順。 */
 const glossFig = () => {
   const glo = scored().map(d => {
@@ -264,13 +265,13 @@ const glossFig = () => {
     return `<h3>${esc(d.num)}　${esc(d.h1)}</h3>
 <table class="tbl pair">
   <tbody>
-${rows.map(g => `    <tr><th><code>${esc(g.en)}</code></th><td>${esc(g.ja)}</td></tr>`).join('\n')}
+${rows.map(g => `    <tr><th><code>${esc(g.en)}</code></th><td>${esc(spaced(g.ja))}${g.note ? `<br><span class="n">${g.note}</span>` : ''}</td></tr>`).join('\n')}
   </tbody>
 </table>`;
   }).filter(Boolean).join('\n\n');
   return `${glo}
 
-<p class="note">※ 英語は Exam Guide から写した ${GLOSSARY.length} 組です。<b>こちらで作った英語はありません。</b></p>`;
+<p class="note">※ ${GLOSSARY.length} 組とも、英語版と日本語版の Exam Guide から写したものです。<b>こちらで作った訳はありません。</b>小さい字は、この教材の言い添えです。</p>`;
 };
 
 /** 読む順番 ─ site.mjs の並びそのもの。公式の番号順ではないことを、番号を並べて見せる */
@@ -279,14 +280,15 @@ const readOrder = () => `<div class="figbox"><figure class="fig run">
   <ol class="fig-steps">
 ${DOMAINS.map((d, i) => `    <li class="s${Math.min(i + 1, 8)}"><span class="fig-who">${esc(d.num)}</span><span class="fig-do"><b>${esc(d.h1)}</b>　${esc(d.sub)}</span></li>`).join('\n')}
   </ol>
-  <p class="fig-f">公式の番号（Domain 1〜${scored().length}）はアルファベット順で、学ぶ順ではない。<b>ディレクトリと項番号は公式の番号のまま</b>にして、並べる順だけを変えている。</p>
+  <p class="fig-f">公式の番号（分野1〜${scored().length}）はアルファベット順で、学ぶ順ではない。<b>ディレクトリと項番号は公式の番号のまま</b>にして、並べる順だけを変えている。</p>
 </figure></div>`;
 
 const BLOCKS = { brand: () => esc(BRAND), credential: () => esc(GUIDE.title.toUpperCase().replace(/\s*–\s*/, ' ─ ')), readorder: readOrder,
   weightfig: weightFig, examfmt: examFmt, guidesrc: guideSrc, blueprintfig: () => blueprintFig(''),
   examadmin: examAdmin, samplefig: sampleFig, qualfig: qualFig, glossfig: glossFig, preparefig: prepareFig, nsec: () => String(pages.length) };
 
-/** `<p class="task" data-s="api-mechanics"></p>` に、公式の原文を差し込む。
+/** `<p class="task" data-s="api-mechanics"></p>` に、「分野2 ＋ 公式の日本語名 ＋ 公式の英語名」を差し込む。
+ *  スキルには番号が無いので、作らない。
  *  2つ持つ節は `data-s="api-mechanics cost-tokens"`。中身は毎回まるごと作り直す。 */
 const fillSkills = (html) => html.replace(
   /<p class="task" data-s="([^"]+)">[\s\S]*?<\/p>/g,
@@ -294,13 +296,13 @@ const fillSkills = (html) => html.replace(
     const label = ids.trim().split(/\s+/).map(id => {
       const s = SKILLS[id];
       if (!s) throw new Error('未知のスキル: ' + id + '（blueprint.mjs の SKILLS にない）');
-      return `<span class="tn">${TN} ${BP_DOM[s.d].n}</span><b>${esc(s.name)}</b>`;
+      return `<span class="tn">${domNo(s.d)}</span>${skillName(s, 'en')}`;
     }).join('　／　');
     return `<p class="task" data-s="${ids}">${label}</p>`;
   });
 
-/** `<span data-en="窓"></span>` を「窓（context window）」に展開する。
- *  教材が日本語で作った名前に、公式の英語の札を1回だけ付けるための目印。**HTML に手で書かない。** */
+/** `<span data-en="コンテキストウィンドウ"></span>` を「コンテキストウィンドウ（context window）」に展開する。
+ *  公式の日本語の用語に、公式の英語を1回だけ添えるための目印。**HTML に手で書かない。** */
 const fillTerms = (html) => html.replace(
   /<span data-en="([^"]+)">[\s\S]*?<\/span>/g,
   (_, ja) => {
@@ -338,7 +340,7 @@ DOMAINS.forEach(d => {
 const domnav = (base, curKey) => `<nav class="domnav">
   <a class="brand" href="${base}index.html"><span class="brand-mark">${esc(GUIDE.code)}</span><span class="brand-sub">${esc(SITE.name)}</span></a>
   <div class="nav-list">${DOMAINS.map(d => `<a class="nav-item${d.key === curKey ? ' on' : ''}" data-domain="${d.key}" href="${base}${entry[d.dir]}" title="${esc(d.num)} ${esc(d.h1)}">
-       <span class="nav-num">${esc(d.short)}</span><span class="nav-title">${esc(d.nav)}</span></a>`).join('\n')}</div>
+       <span class="nav-num">${esc(d.num)}</span><span class="nav-title">${esc(d.nav)}</span></a>`).join('\n')}</div>
   <div class="search-wrap">
   <button class="search-btn" id="openSearch" aria-label="検索"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>検索</span><kbd>/</kbd></button>
 </div>

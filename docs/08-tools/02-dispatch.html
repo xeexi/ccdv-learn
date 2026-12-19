@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8-2　実行するのはアプリ ─ 呼び出しの配り方 ─ Domain 8 ─ CCDV-F 学習ノート</title>
+<title>8-2　実行するのはアプリ ─ 呼び出しの配り方 ─ 分野8 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="dispatch">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item on" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item on" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,76 +37,76 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 8</div>
+  <div class="toc-head">分野8</div>
   <nav class="toc-list"><a class="itm toc-link" href="../08-tools/01-define.html"><span class="itm-n">8-1</span><span class="itm-t">ツールを渡すとは、説明書を渡すこと</span></a>
 <a class="itm toc-link on" href="../08-tools/02-dispatch.html"><span class="itm-n">8-2</span><span class="itm-t">実行するのはアプリ ─ 呼び出しの配り方</span></a>
 <a class="toc-link toc-sub" href="#dispatch-harness">振り分ける部分 ─ ハーネス</a>
-<a class="toc-link toc-sub" href="#dispatch-side">クライアント側と、サーバ側</a>
+<a class="toc-link toc-sub" href="#dispatch-side">クライアント側と、サーバー側</a>
 <a class="toc-link toc-sub" href="#dispatch-config">外のシステムにつなぐ設定</a>
-<a class="itm toc-link" href="../08-tools/03-shape.html"><span class="itm-n">8-3</span><span class="itm-t">結果の形を整える ─ 少なく、次の手につながるように</span></a>
-<a class="itm toc-link" href="../08-tools/04-fail.html"><span class="itm-n">8-4</span><span class="itm-t">失敗の返し方と、承認の挟み方</span></a>
+<a class="itm toc-link" href="../08-tools/03-shape.html"><span class="itm-n">8-3</span><span class="itm-t">レスポンスの整形 ─ 少なく、次の手につながるように</span></a>
+<a class="itm toc-link" href="../08-tools/04-fail.html"><span class="itm-n">8-4</span><span class="itm-t">エラーの返し方と、承認パターン</span></a>
 <a class="itm toc-link itm-quiz" href="../08-tools/05-q1.html"><span class="itm-n">8-5</span><span class="itm-t">理解度チェック ─ ツールの設計</span></a>
-<a class="itm toc-link" href="../08-tools/06-mcp.html"><span class="itm-n">8-6</span><span class="itm-t">MCP サーバが出すもの ─ Tools・Resources・Prompts</span></a>
-<a class="itm toc-link" href="../08-tools/07-transport.html"><span class="itm-n">8-7</span><span class="itm-t">MCP のつなぎ方と置き場所</span></a>
-<a class="itm toc-link" href="../08-tools/08-builtin.html"><span class="itm-n">8-8</span><span class="itm-t">組み込みのツールか、自作か</span></a>
+<a class="itm toc-link" href="../08-tools/06-mcp.html"><span class="itm-n">8-6</span><span class="itm-t">MCP サーバーが出すもの ─ Tools・Resources・Prompts</span></a>
+<a class="itm toc-link" href="../08-tools/07-transport.html"><span class="itm-n">8-7</span><span class="itm-t">MCP のトランスポートと置き場所</span></a>
+<a class="itm toc-link" href="../08-tools/08-builtin.html"><span class="itm-n">8-8</span><span class="itm-t">組み込みツールか、カスタムツールか</span></a>
 <a class="itm toc-link" href="../08-tools/09-extend.html"><span class="itm-n">8-9</span><span class="itm-t">Skills か、MCP か</span></a>
 <a class="itm toc-link itm-quiz" href="../08-tools/10-q2.html"><span class="itm-n">8-10</span><span class="itm-t">理解度チェック ─ MCP と使い分け</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="tools"><b>Domain 8</b><span>ツールと MCP</span></p>
+<p class="crumb" data-domain="tools"><b>分野8</b><span>ツールと MCP</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../08-tools/01-define.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../08-tools/03-shape.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="dispatch">
 <header class="sec-head">
   <h2>8-2　実行するのはアプリ ─ 呼び出しの配り方</h2>
 </header>
-<p class="goal"><b>ゴール</b>tool_use を受けてからの流れと、クライアント側・サーバ側のツールの違いを説明できる。</p>
+<p class="goal"><b>ゴール</b>tool_use を受けてからの流れと、クライアント側・サーバー側のツールの違いを説明できる。</p>
 <p class="cast" data-cast="app,claude,app"><span class="c-blue">アプリ</span><span class="c-ar">→</span><span class="c-amber">Claude</span><span class="c-ar">→</span><span class="c-blue">アプリ</span></p>
-<p class="lead">Claude は道具を「頼む」だけで、実行するのはアプリです。頼まれた呼び出しを、名前から自分の関数へ振り分けて実行し、結果を返す。この往復が、ツールを使う1周です。</p>
-<p class="task" data-s="tool-design"><span class="tn">DOMAIN 8</span><b>Tool Design and Response Shaping</b></p>
+<p class="lead">Claude はツールを「頼む」だけで、実行するのはアプリです。頼まれた呼び出しを、名前から自分の関数へ振り分けて実行し、結果を返す。この往復が、ツールを使う1周です。</p>
+<p class="task" data-s="tool-design"><span class="tn">分野8</span><b>ツールの設計とレスポンスの整形</b> <span class="en">Tool Design and Response Shaping</span></p>
 
 <div class="figbox"><figure class="fig run">
   <p class="fig-t">ツールを使う1周 ─ 実行しているのは、いつもアプリ</p>
   <div class="fig-seq">
     <div class="sq-head"><span class="sq-b s1">アプリ</span><span class="sq-a s1">Claude</span></div>
     <div class="sq-body">
-      <div class="sq-row to-r s2"><span class="sq-lbl"><span class="sq-n">1</span>質問と、ツールの定義を送る</span></div>
+      <div class="sq-row to-r s2"><span class="sq-lbl"><span class="sq-n">1</span>質問と、ツール定義を送る</span></div>
       <div class="sq-row to-l s3"><span class="sq-lbl"><span class="sq-n">2</span><code>tool_use</code>（名前と引数）を返して止まる</span><span class="sq-note">stop_reason も tool_use になる</span></div>
       <div class="sq-self s4"><b><span class="sq-n">3</span>名前で関数を選び、実行する</b><ul><li>引数が形どおりかを確かめる</li><li>失敗したら、その旨を結果にする</li></ul></div>
       <div class="sq-row to-r s5"><span class="sq-lbl"><span class="sq-n">4</span><code>tool_result</code> を返す</span><span class="sq-note">対応する id を付け、ここまでの履歴に足して送る</span></div>
-      <div class="sq-row to-l s6"><span class="sq-lbl"><span class="sq-n">5</span>結果を読んで、答えを返す</span><span class="sq-note">もう一度道具を頼むなら、2 に戻る</span></div>
+      <div class="sq-row to-l s6"><span class="sq-lbl"><span class="sq-n">5</span>結果を読んで、答えを返す</span><span class="sq-note">もう一度ツールを頼むなら、2 に戻る</span></div>
     </div>
   </div>
-  <p class="fig-f">矢印は、処理の担当が移る向き。<b>道具を実行する番は、必ずアプリに回ってくる</b>。</p>
+  <p class="fig-f">矢印は、処理の担当が移る向き。<b>ツールを実行する番は、必ずアプリに回ってくる</b>。</p>
 </figure></div>
 
 <h3 class="sub" id="dispatch-harness">振り分ける部分 ─ ハーネス</h3>
 <p class="goal"><b>ゴール</b>アプリの中で、呼び出しを関数へ振り分ける部分の役目を言える。</p>
 <div class="detail">
   <p><code>tool_use</code> を受け取って関数へ振り分け、結果を返す部分を<b>ハーネス</b>と呼びます。ここが担うのは、名前から関数を選ぶこと、引数を確かめること、失敗を結果の形にすること、そして<b>1つの応答に並んだ呼び出しの結果を、すべて1つのメッセージにまとめて返すこと</b>です。</p>
-  <p>このループは、SDK の tool runner に任せることもできます。道具の関数を渡すと、呼び出し・実行・結果の返送を繰り返し、Claude が道具を頼まなくなったところで止まります。</p>
+  <p>このループは、SDK の tool runner に任せることもできます。ツールの関数を渡すと、呼び出し・実行・結果の返送を繰り返し、Claude がツールを頼まなくなったところで止まります。</p>
 </div>
 
-<h3 class="sub" id="dispatch-side">クライアント側と、サーバ側</h3>
+<h3 class="sub" id="dispatch-side">クライアント側と、サーバー側</h3>
 <p class="goal"><b>ゴール</b>実行する場所で、ツールを見分けられる。</p>
 <table class="tbl">
   <thead><tr><th>種類</th><th>実行する場所</th><th>例</th><th>アプリがすること</th></tr></thead>
   <tbody>
-    <tr><td data-l="種類"><b>クライアント側</b></td><td data-l="実行する場所">自分のアプリ</td><td data-l="例">自作のツール。Anthropic が形を決めた bash・text editor・memory も、実行はアプリ</td><td data-l="アプリがすること">実行して、<code>tool_result</code> を返す</td></tr>
-    <tr><td data-l="種類"><b>サーバ側</b></td><td data-l="実行する場所">Anthropic</td><td data-l="例">web search・web fetch・code execution</td><td data-l="アプリがすること"><code>tools</code> に宣言するだけ。結果は同じ応答の中に入って返る</td></tr>
+    <tr><td data-l="種類"><b>クライアント側</b></td><td data-l="実行する場所">自分のアプリ</td><td data-l="例">カスタムツール。Anthropic が形を決めた bash・text editor・memory も、実行はアプリ</td><td data-l="アプリがすること">実行して、<code>tool_result</code> を返す</td></tr>
+    <tr><td data-l="種類"><b>サーバー側</b></td><td data-l="実行する場所">Anthropic</td><td data-l="例">web search・web fetch・code execution</td><td data-l="アプリがすること"><code>tools</code> に宣言するだけ。結果は同じ応答の中に入って返る</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>サーバ側の道具は、Anthropic の中で呼び出しと実行を繰り返します。長くかかると、途中で止めた印（<code>pause_turn</code>）付きで応答が返るので、そのまま送り返して続けさせます。自作の道具と同じ応答に並んだときは、サーバ側の結果は後の応答で届きます。アプリは自作の道具の <code>tool_result</code> だけを返します。</p>
+  <p>サーバーツールは、Anthropic の中で呼び出しと実行を繰り返します。長くかかると、途中で止めた印（<code>pause_turn</code>）付きで応答が返るので、そのまま送り返して続けさせます。カスタムツールと同じ応答に並んだときは、サーバー側の結果は後の応答で届きます。アプリはカスタムツールの <code>tool_result</code> だけを返します。</p>
 </div>
 
 <h3 class="sub" id="dispatch-config">外のシステムにつなぐ設定</h3>
 <p class="goal"><b>ゴール</b>外のシステムへの接続の情報を、どこに置くかを言える。</p>
 <div class="detail">
-  <p>ツールの中身が社内の API やデータベースを呼ぶとき、<b>接続先・鍵・待ち時間の上限は、アプリ側の設定に置きます</b>。ツールの定義やプロンプトには書きません。Claude が見るのはツールの定義（<code>name</code>・<code>description</code>・<code>input_schema</code> と <code>input_examples</code>）だけで、鍵を知る必要はありません。</p>
-  <p>同じ接続を複数のアプリで使い回したいなら、ツールを MCP サーバとして切り出します（〈<a href="06-mcp.html">MCP サーバが出すもの</a>〉）。</p>
+  <p>ツールの中身が社内の API やデータベースを呼ぶとき、<b>接続先・キー・タイムアウトは、アプリ側の設定に置きます</b>。ツール定義やプロンプトには書きません。Claude が見るのはツール定義（<code>name</code>・<code>description</code>・<code>input_schema</code> と <code>input_examples</code>）だけで、キーを知る必要はありません。</p>
+  <p>同じ接続を複数のアプリで使い回したいなら、ツールを MCP サーバーとして切り出します（〈<a href="06-mcp.html">MCP サーバーが出すもの</a>〉）。</p>
 </div>
-<p class="point"><b>ポイント</b>Claude は頼むだけで、実行も鍵もアプリの側にある。サーバ側の道具だけは、Anthropic が実行する。</p>
+<p class="point"><b>ポイント</b>Claude は頼むだけで、実行もキーもアプリの側にある。サーバーツールだけは、Anthropic が実行する。</p>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../08-tools/01-define.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../08-tools/03-shape.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -119,7 +119,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

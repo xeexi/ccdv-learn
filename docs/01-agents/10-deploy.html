@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1-10　どこで動かすか ─ 自前か、Anthropic が動かすか ─ Domain 1 ─ CCDV-F 学習ノート</title>
+<title>1-10　どこで動かすか ─ セルフホストか、マネージドか ─ 分野1 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="deploy">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,54 +37,54 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 1</div>
+  <div class="toc-head">分野1</div>
   <nav class="toc-list"><a class="itm toc-link" href="../01-agents/01-workflow.html"><span class="itm-n">1-1</span><span class="itm-t">ワークフローか、エージェントか</span></a>
-<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">監督役と子 ─ 仕事を分ける形</span></a>
+<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">オーケストレーターとサブエージェント ─ 仕事を分ける形</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/03-q1.html"><span class="itm-n">1-3</span><span class="itm-t">理解度チェック ─ 組み方</span></a>
 <a class="itm toc-link" href="../01-agents/04-loop.html"><span class="itm-n">1-4</span><span class="itm-t">ループの1周 ─ ツールを使い続ける</span></a>
-<a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ 記憶・窓・子</span></a>
-<a class="itm toc-link" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けている型を当てる</span></a>
+<a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ メモリ・コンテキスト・サブエージェント</span></a>
+<a class="itm toc-link" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けているパターンを当てる</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/07-q2.html"><span class="itm-n">1-7</span><span class="itm-t">理解度チェック ─ おかしな動きの診断</span></a>
 <a class="itm toc-link" href="../01-agents/08-sdk.html"><span class="itm-n">1-8</span><span class="itm-t">Agent SDK で作る</span></a>
-<a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">自前のループとハーネス</span></a>
-<a class="itm toc-link on" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ 自前か、Anthropic が動かすか</span></a>
+<a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">カスタムのエージェントループとハーネス</span></a>
+<a class="itm toc-link on" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ セルフホストか、マネージドか</span></a>
 <a class="toc-link toc-sub" href="#deploy-managed">Managed Agents の部品</a>
 <a class="toc-link toc-sub" href="#deploy-choose">選び方</a>
-<a class="toc-link toc-sub" href="#deploy-self">自前で動かすときに要るもの</a>
+<a class="toc-link toc-sub" href="#deploy-self">セルフホストで動かすときに要るもの</a>
 <a class="itm toc-link" href="../01-agents/11-hooks.html"><span class="itm-n">1-11</span><span class="itm-t">決まった処理はフックで</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/12-q3.html"><span class="itm-n">1-12</span><span class="itm-t">理解度チェック ─ エージェントの作り方</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="agents"><b>Domain 1</b><span>エージェントとワークフロー</span></p>
+<p class="crumb" data-domain="agents"><b>分野1</b><span>エージェントとワークフロー</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../01-agents/09-harness.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../01-agents/11-hooks.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="deploy">
 <header class="sec-head">
-  <h2>1-10　どこで動かすか ─ 自前か、Anthropic が動かすか</h2>
+  <h2>1-10　どこで動かすか ─ セルフホストか、マネージドか</h2>
 </header>
-<p class="goal"><b>ゴール</b>自前で動かす形と Anthropic が動かす形を、管理の手間と制約で選び分けられる。</p>
-<p class="lead">エージェントを動かすときに決めることは2つあります。<b>ループ（ハーネス）を誰が回すか</b>と、<b>道具を実行する場所を誰が持つか</b>です。この2つは、別々に選べます。</p>
-<p class="task" data-s="runtime-selection"><span class="tn">DOMAIN 1</span><b>Architecture and Runtime Selection</b></p>
+<p class="goal"><b>ゴール</b>セルフホストで動かす形と Anthropic が動かす形を、管理の手間と制約で選び分けられる。</p>
+<p class="lead">エージェントを動かすときに決めることは2つあります。<b>ループ（ハーネス）を誰が回すか</b>と、<b>ツールを実行する場所を誰が持つか</b>です。この2つは、別々に選べます。</p>
+<p class="task" data-s="runtime-selection"><span class="tn">分野1</span><b>アーキテクチャとランタイムの選択</b> <span class="en">Architecture and Runtime Selection</span></p>
 
 <div class="figbox"><figure class="fig run">
-  <p class="fig-t">3つの形 ─ ループを回す側と、道具を実行する場所</p>
+  <p class="fig-t">3つの形 ─ ループを回す側と、ツールを実行する場所</p>
   <div class="fig-row" style="--cols:3">
-    <div class="fig-card blue s1"><b class="fig-h">全部自前</b><span class="fig-note">Agent SDK や自前のループを、自分のコンテナで動かす</span></div>
-    <div class="fig-card key s2"><b class="fig-h">実行は手元</b><span class="fig-note">ループは Anthropic。道具の実行とファイルは、自分の基盤に置く</span></div>
-    <div class="fig-card amber s3"><b class="fig-h">全部任せる</b><span class="fig-note">ループも道具の実行も、Anthropic の環境で動く</span></div>
+    <div class="fig-card blue s1"><b class="fig-h">すべてセルフホスト</b><span class="fig-note">Agent SDK やカスタムループを、自分のコンテナで動かす</span></div>
+    <div class="fig-card key s2"><b class="fig-h">実行は手元</b><span class="fig-note">ループは Anthropic。ツールの実行とファイルは、自分の基盤に置く</span></div>
+    <div class="fig-card amber s3"><b class="fig-h">全部任せる</b><span class="fig-note">ループもツールの実行も、Anthropic の環境で動く</span></div>
   </div>
-  <p class="fig-f">Anthropic がループを回す形が <b>Managed Agents</b>（ベータ）。実行場所を、Anthropic のサンドボックスか自前のサンドボックスから選ぶ。</p>
+  <p class="fig-f">Anthropic がループを回す形が <b>Managed Agents</b>（ベータ）。実行場所を、Anthropic のサンドボックスかセルフホストのサンドボックスから選ぶ。</p>
 </figure></div>
-<p class="point"><b>ポイント</b>ループをどこで回すかと、道具をどこで実行するかは、別の軸。</p>
+<p class="point"><b>ポイント</b>ループをどこで回すかと、ツールをどこで実行するかは、別の軸。</p>
 
 <h3 class="sub" id="deploy-managed">Managed Agents の部品</h3>
 <p class="goal"><b>ゴール</b>Managed Agents を使うときに作るものを言える。</p>
 <table class="tbl">
   <thead><tr><th>部品</th><th>中身</th></tr></thead>
   <tbody>
-    <tr><td data-l="部品">Agent</td><td data-l="中身">モデル・system・道具・MCP・Skills の組。一度作り、ID で使い回す</td></tr>
-    <tr><td data-l="部品">Environment</td><td data-l="中身">どこで動かすか。Anthropic のクラウドのサンドボックスか、自前のサンドボックスか</td></tr>
-    <tr><td data-l="部品">Session</td><td data-l="中身">1つの仕事を進める、動いているエージェント。クラウドのサンドボックスなら、会話とファイルはサーバ側に残る</td></tr>
+    <tr><td data-l="部品">Agent</td><td data-l="中身">モデル・system・ツール・MCP・Skills の組。一度作り、ID で使い回す</td></tr>
+    <tr><td data-l="部品">Environment</td><td data-l="中身">どこで動かすか。Anthropic のクラウドのサンドボックスか、セルフホストのサンドボックスか</td></tr>
+    <tr><td data-l="部品">Session</td><td data-l="中身">1つの仕事を進める、動いているエージェント。クラウドのサンドボックスなら、会話とファイルはサーバー側に残る</td></tr>
     <tr><td data-l="部品">Events</td><td data-l="中身">アプリとエージェントのやり取り。指示を送り、進み具合を SSE で受け取る</td></tr>
   </tbody>
 </table>
@@ -94,23 +94,23 @@
 <table class="tbl">
   <thead><tr><th>形</th><th>向くとき</th></tr></thead>
   <tbody>
-    <tr><td data-l="形">全部任せる</td><td data-l="向くとき">数分から数時間かかる仕事や、非同期の仕事。ループ・サンドボックス・道具の実行の層を、自分で作りたくない。定期的に動かす仕組み（scheduled deployments）もある</td></tr>
-    <tr><td data-l="形">実行は手元</td><td data-l="向くとき">外に出せないデータや、社内のネットワークにしか無いサービスを使う。自社の監査の下で動かしたい。道具の入力と結果、Skills と記憶の中身は、Anthropic 側を通る</td></tr>
-    <tr><td data-l="形">全部自前</td><td data-l="向くとき">ループそのものを自分の基盤で動かす必要がある。1周ごとの動きを細かく決めたい</td></tr>
+    <tr><td data-l="形">全部任せる</td><td data-l="向くとき">数分から数時間かかる仕事や、非同期の仕事。ループ・サンドボックス・ツールの実行の層を、自分で作りたくない。定期的に動かす仕組み（scheduled deployments）もある</td></tr>
+    <tr><td data-l="形">実行は手元</td><td data-l="向くとき">外に出せないデータや、社内のネットワークにしか無いサービスを使う。自社の監査の下で動かしたい。ツールの入力と結果、Skills とメモリの中身は、Anthropic 側を通る</td></tr>
+    <tr><td data-l="形">すべてセルフホスト</td><td data-l="向くとき">ループそのものを自分の基盤で動かす必要がある。1周ごとの動きを細かく決めたい</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>Managed Agents は、会話やファイルをサーバ側に保存する作りで、<b>データを残さない扱い（ZDR）の対象外</b>です。自前のサンドボックスで動かす形にしても変わりません。ZDR が求められる仕事では選べないので、Agent SDK などを自分で動かす形にします。ZDR の対象かどうかは機能ごとに違うので、ほかの機能も選ぶ前に確かめます。</p>
+  <p>Managed Agents は、会話やファイルをサーバー側に保存する作りで、<b>データを残さない扱い（ZDR）の対象外</b>です。セルフホストのサンドボックスで動かす形にしても変わりません。ZDR が求められる仕事では選べないので、Agent SDK などを自分で動かす形にします。ZDR の対象かどうかは機能ごとに違うので、ほかの機能も選ぶ前に確かめます。</p>
   <div class="myth">
-    <span class="t">誤解</span><span>「自前のサンドボックスを選べば、データは Anthropic に一切渡らない」</span>
-    <span class="t o">実際は</span><span>道具の実行とファイルは手元に残るが、<b>道具の入力と結果は、Claude が読むために Anthropic 側へ送られる</b>。</span>
+    <span class="t">誤解</span><span>「セルフホストのサンドボックスを選べば、データは Anthropic に一切渡らない」</span>
+    <span class="t o">実際は</span><span>ツールの実行とファイルは手元に残るが、<b>ツールの入力と結果は、Claude が読むために Anthropic 側へ送られる</b>。</span>
   </div>
 </div>
 
-<h3 class="sub" id="deploy-self">自前で動かすときに要るもの</h3>
-<p class="goal"><b>ゴール</b>Agent SDK を自前で動かすときの前提を言える。</p>
+<h3 class="sub" id="deploy-self">セルフホストで動かすときに要るもの</h3>
+<p class="goal"><b>ゴール</b>Agent SDK をセルフホストで動かすときの前提を言える。</p>
 <div class="detail">
-  <p>Agent SDK は、裏で Claude Code の本体を別のプロセスとして起動し、そのプロセスがシェル・作業ディレクトリ・セッションのファイルを持ちます。<b>状態を持たない API の中継とは違い</b>、動いているエージェントの数だけ、ファイルとプロセスを抱えた環境が要ります。</p>
+  <p>Agent SDK は、裏で Claude Code の本体を別のプロセスとして起動し、そのプロセスがシェル・作業ディレクトリ・セッションのファイルを持ちます。<b>状態を持たない API プロキシとは違い</b>、動いているエージェントの数だけ、ファイルとプロセスを抱えた環境が要ります。</p>
   <p>ふつうはコンテナで隔離します。型は4つです。仕事1つごとにコンテナを作って捨てる形、コンテナを置いたまま仕事を受け続ける形、捨てるコンテナでも保存先から会話を戻して続ける中間の形、1つのコンテナで複数のエージェントを動かす形です。会話の記録は手元のディスクに残るので、別のホストで再開するなら、記録の保存先（<code>SessionStore</code>）を用意します。</p>
 </div>
 </section>
@@ -125,7 +125,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

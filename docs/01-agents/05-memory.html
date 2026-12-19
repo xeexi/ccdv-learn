@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1-5　長く動かす ─ 記憶・窓・子 ─ Domain 1 ─ CCDV-F 学習ノート</title>
+<title>1-5　長く動かす ─ メモリ・コンテキスト・サブエージェント ─ 分野1 ─ CCDV-F 学習ノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1b63c25e">
+<link rel="stylesheet" href="../assets/style.css?v=314565dd">
 </head>
 <body data-page="memory">
 <script>(function(){var t=localStorage.getItem('ccdvf-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
 <nav class="domnav">
   <a class="brand" href="../index.html"><span class="brand-mark">CCDV-F</span><span class="brand-sub">学習ノート</span></a>
-  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="Domain 5 モデルの選択と最適化">
-       <span class="nav-num">D5</span><span class="nav-title">モデル</span></a>
-<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="Domain 8 ツールと MCP">
-       <span class="nav-num">D8</span><span class="nav-title">ツールと MCP</span></a>
-<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="Domain 6 プロンプトとコンテキストの設計">
-       <span class="nav-num">D6</span><span class="nav-title">プロンプト</span></a>
-<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="Domain 1 エージェントとワークフロー">
-       <span class="nav-num">D1</span><span class="nav-title">エージェント</span></a>
-<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="Domain 2 アプリケーション開発と連携">
-       <span class="nav-num">D2</span><span class="nav-title">アプリと連携</span></a>
-<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="Domain 3 Claude Code">
-       <span class="nav-num">D3</span><span class="nav-title">Claude Code</span></a>
-<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="Domain 7 セキュリティと安全">
-       <span class="nav-num">D7</span><span class="nav-title">セキュリティ</span></a>
-<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="Domain 4 評価・テスト・デバッグ">
-       <span class="nav-num">D4</span><span class="nav-title">評価と診断</span></a>
+  <div class="nav-list"><a class="nav-item" data-domain="models" href="../05-models/01-token.html" title="分野5 モデルの選択と最適化">
+       <span class="nav-num">分野5</span><span class="nav-title">モデル</span></a>
+<a class="nav-item" data-domain="tools" href="../08-tools/01-define.html" title="分野8 ツールと MCP">
+       <span class="nav-num">分野8</span><span class="nav-title">ツールと MCP</span></a>
+<a class="nav-item" data-domain="prompt" href="../06-prompt/01-place.html" title="分野6 プロンプトとコンテキストのエンジニアリング">
+       <span class="nav-num">分野6</span><span class="nav-title">プロンプト</span></a>
+<a class="nav-item on" data-domain="agents" href="../01-agents/01-workflow.html" title="分野1 エージェントとワークフロー">
+       <span class="nav-num">分野1</span><span class="nav-title">エージェント</span></a>
+<a class="nav-item" data-domain="apps" href="../02-apps/01-blocks.html" title="分野2 アプリケーションと統合">
+       <span class="nav-num">分野2</span><span class="nav-title">アプリと統合</span></a>
+<a class="nav-item" data-domain="code" href="../03-claude-code/01-parts.html" title="分野3 Claude Code">
+       <span class="nav-num">分野3</span><span class="nav-title">Claude Code</span></a>
+<a class="nav-item" data-domain="security" href="../07-security/01-inject.html" title="分野7 セキュリティと安全性">
+       <span class="nav-num">分野7</span><span class="nav-title">セキュリティ</span></a>
+<a class="nav-item" data-domain="debug" href="../04-debug/01-evalgoal.html" title="分野4 評価、テスト、デバッグ">
+       <span class="nav-num">分野4</span><span class="nav-title">評価と診断</span></a>
 <a class="nav-item" data-domain="summary" href="../09-summary/01-all.html" title="まとめ 全体をもう一度">
        <span class="nav-num">まとめ</span><span class="nav-title">まとめ</span></a></div>
   <div class="search-wrap">
@@ -37,68 +37,68 @@
 </nav>
 <div class="shell">
 <aside class="toc">
-  <div class="toc-head">Domain 1</div>
+  <div class="toc-head">分野1</div>
   <nav class="toc-list"><a class="itm toc-link" href="../01-agents/01-workflow.html"><span class="itm-n">1-1</span><span class="itm-t">ワークフローか、エージェントか</span></a>
-<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">監督役と子 ─ 仕事を分ける形</span></a>
+<a class="itm toc-link" href="../01-agents/02-supervisor.html"><span class="itm-n">1-2</span><span class="itm-t">オーケストレーターとサブエージェント ─ 仕事を分ける形</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/03-q1.html"><span class="itm-n">1-3</span><span class="itm-t">理解度チェック ─ 組み方</span></a>
 <a class="itm toc-link" href="../01-agents/04-loop.html"><span class="itm-n">1-4</span><span class="itm-t">ループの1周 ─ ツールを使い続ける</span></a>
-<a class="itm toc-link on" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ 記憶・窓・子</span></a>
-<a class="toc-link toc-sub" href="#memory-tool">記憶のツール ─ 窓の外にメモを残す</a>
+<a class="itm toc-link on" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ メモリ・コンテキスト・サブエージェント</span></a>
+<a class="toc-link toc-sub" href="#memory-tool">メモリツール ─ コンテキストの外にメモを残す</a>
 <a class="toc-link toc-sub" href="#memory-jit">必要になってから読む</a>
-<a class="itm toc-link" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けている型を当てる</span></a>
+<a class="itm toc-link" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けているパターンを当てる</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/07-q2.html"><span class="itm-n">1-7</span><span class="itm-t">理解度チェック ─ おかしな動きの診断</span></a>
 <a class="itm toc-link" href="../01-agents/08-sdk.html"><span class="itm-n">1-8</span><span class="itm-t">Agent SDK で作る</span></a>
-<a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">自前のループとハーネス</span></a>
-<a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ 自前か、Anthropic が動かすか</span></a>
+<a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">カスタムのエージェントループとハーネス</span></a>
+<a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ セルフホストか、マネージドか</span></a>
 <a class="itm toc-link" href="../01-agents/11-hooks.html"><span class="itm-n">1-11</span><span class="itm-t">決まった処理はフックで</span></a>
 <a class="itm toc-link itm-quiz" href="../01-agents/12-q3.html"><span class="itm-n">1-12</span><span class="itm-t">理解度チェック ─ エージェントの作り方</span></a></nav>
 </aside>
 <main class="doc">
-<p class="crumb" data-domain="agents"><b>Domain 1</b><span>エージェントとワークフロー</span></p>
+<p class="crumb" data-domain="agents"><b>分野1</b><span>エージェントとワークフロー</span></p>
 <nav class="secpager top"><a class="pgv prev" href="../01-agents/04-loop.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../01-agents/06-diagnose.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
 <!-- ▼ 本文 ─ ここだけを編集する。この前後は tools/reindex.mjs が書き出す -->
 <section class="sec" id="memory">
 <header class="sec-head">
-  <h2>1-5　長く動かす ─ 記憶・窓・子</h2>
+  <h2>1-5　長く動かす ─ メモリ・コンテキスト・サブエージェント</h2>
 </header>
-<p class="goal"><b>ゴール</b>長い仕事で文脈を保つ3つの手を選び分けられる。</p>
-<p class="lead">何時間も続く仕事は、1つの窓には収まりません。長く動くエージェントは、<b>窓の中身を入れ替えながら</b>進みます。そのための手は3つで、どれを主に使うかは仕事の形で決めます。</p>
-<p class="task" data-s="agent-diagnosis"><span class="tn">DOMAIN 1</span><b>Agent Pattern Diagnosis</b></p>
+<p class="goal"><b>ゴール</b>長い仕事でコンテキストを保つ3つの手を選び分けられる。</p>
+<p class="lead">何時間も続く仕事は、1つのコンテキストウィンドウには収まりません。長く動くエージェントは、<b>コンテキストの中身を入れ替えながら</b>進みます。そのための手は3つで、どれを主に使うかは仕事の形で決めます。</p>
+<p class="task" data-s="agent-diagnosis"><span class="tn">分野1</span><b>エージェントパターンの診断</b> <span class="en">Agent Pattern Diagnosis</span></p>
 
 <table class="tbl">
   <thead><tr><th>手</th><th>すること</th><th>向く仕事</th></tr></thead>
   <tbody>
-    <tr><td data-l="手">圧縮</td><td data-l="すること">古い会話を要約に置き換えて、窓を空ける</td><td data-l="向く仕事">やり取りを重ねながら、会話の流れを保ちたい仕事</td></tr>
-    <tr><td data-l="手">メモ</td><td data-l="すること">進み具合や決めたことを窓の外のファイルに書き、要るときに読み戻す</td><td data-l="向く仕事">区切りのはっきりした段階を、繰り返し積み上げる仕事</td></tr>
-    <tr><td data-l="手">子</td><td data-l="すること">調べ物を子の窓で済ませ、要点だけを受け取る</td><td data-l="向く仕事">並べて調べると得になる、複雑な調査や分析</td></tr>
+    <tr><td data-l="手">圧縮</td><td data-l="すること">古い会話を要約に置き換えて、コンテキストを空ける</td><td data-l="向く仕事">やり取りを重ねながら、会話の流れを保ちたい仕事</td></tr>
+    <tr><td data-l="手">メモ</td><td data-l="すること">進み具合や決めたことをコンテキストの外のファイルに書き、要るときに読み戻す</td><td data-l="向く仕事">区切りのはっきりした段階を、繰り返し積み上げる仕事</td></tr>
+    <tr><td data-l="手">サブエージェント</td><td data-l="すること">調べ物をサブエージェントのコンテキストで済ませ、要点だけを受け取る</td><td data-l="向く仕事">並べて調べると得になる、複雑な調査や分析</td></tr>
   </tbody>
 </table>
-<p class="point"><b>ポイント</b>窓は、大きくても使えば尽きる。長い仕事では、窓に何を残すかを、3つの手を組み合わせて決め続ける。</p>
-<p class="note">※ 圧縮と刈り込みの仕組みは〈<a href="../06-prompt/05-prune.html">窓を守る</a>〉、子への渡し方は〈<a href="../06-prompt/06-isolate.html">文脈を分ける</a>〉で扱いました。</p>
+<p class="point"><b>ポイント</b>コンテキストウィンドウは、大きくても使えば尽きる。長い仕事では、コンテキストに何を残すかを、3つの手を組み合わせて決め続ける。</p>
+<p class="note">※ 圧縮と削減の仕組みは〈<a href="../06-prompt/05-prune.html">コンテキストを守る</a>〉、サブエージェントへの渡し方は〈<a href="../06-prompt/06-isolate.html">コンテキストを分ける</a>〉で扱いました。</p>
 
-<h3 class="sub" id="memory-tool">記憶のツール ─ 窓の外にメモを残す</h3>
+<h3 class="sub" id="memory-tool">メモリツール ─ コンテキストの外にメモを残す</h3>
 <p class="goal"><b>ゴール</b>memory ツールの動き方と、アプリが負う責任を言える。</p>
 <div class="detail">
-  <p>API には、窓の外にメモを残すための道具（memory ツール）があります。Claude は仕事を始める前にメモを確かめ、分かったことを <code>/memories</code> の下のファイルに書き、後の会話で読み戻して続きをします。</p>
-  <p>この道具は<b>クライアント側</b>で動きます。Claude が頼むのはファイルの操作（見る・作る・書き換える・消す など）だけで、実際に保存するのはアプリです。保存先も、アプリが決めます。</p>
+  <p>API には、コンテキストの外にメモを残すためのツール（memory ツール）があります。Claude は仕事を始める前にメモを確かめ、分かったことを <code>/memories</code> の下のファイルに書き、後の会話で読み戻して続きをします。</p>
+  <p>このツールは<b>クライアント側</b>で動きます。Claude が頼むのはファイルの操作（見る・作る・書き換える・消す など）だけで、実際に保存するのはアプリです。保存先も、アプリが決めます。</p>
   <table class="tbl">
     <thead><tr><th>アプリの責任</th><th>中身</th></tr></thead>
     <tbody>
       <tr><td data-l="アプリの責任">場所を守る</td><td data-l="中身"><code>/memories</code> の外を指すパス（<code>../</code> を含むものなど）を、必ず拒む</td></tr>
-      <tr><td data-l="アプリの責任">中身を守る</td><td data-l="中身">秘密の情報が書かれないよう、書く前に確かめる</td></tr>
+      <tr><td data-l="アプリの責任">中身を守る</td><td data-l="中身">機密情報が書かれないよう、書く前に確かめる</td></tr>
       <tr><td data-l="アプリの責任">大きさ</td><td data-l="中身">ファイルの大きさに上限を設け、長く使われないメモは消す</td></tr>
     </tbody>
   </table>
-  <p>記憶は、圧縮と組み合わせて使います。圧縮で窓を小さく保ちながら、<b>要約で消えては困ることを記憶に残す</b>形です。</p>
+  <p>メモリは、圧縮と組み合わせて使います。圧縮でコンテキストを小さく保ちながら、<b>要約で消えては困ることをメモリに残す</b>形です。</p>
 </div>
 
 <h3 class="sub" id="memory-jit">必要になってから読む</h3>
-<p class="goal"><b>ゴール</b>資料を先に全部入れず、要るときに読ませる理由を言える。</p>
+<p class="goal"><b>ゴール</b>ドキュメントを先に全部入れず、要るときに読ませる理由を言える。</p>
 <div class="detail">
-  <p>関係しそうな資料を最初に全部窓に入れるより、<b>ファイルの場所や検索の条件のような手がかりだけを持たせ、要るときに道具で読ませる</b>ほうが窓を守れます。Claude Code は、決まりごとを書いた CLAUDE.md は最初に読み込み、コードは検索の道具で、要る分だけを探して読みます。</p>
+  <p>関係しそうなドキュメントを最初に全部コンテキストに入れるより、<b>ファイルの場所や検索の条件のような手がかりだけを持たせ、要るときにツールで読ませる</b>ほうがコンテキストを守れます。Claude Code は、決まりごとを書いた CLAUDE.md は最初に読み込み、コードは検索のツールで、要る分だけを探して読みます。</p>
   <div class="myth">
-    <span class="t">誤解</span><span>「記憶やメモに書いたことは、Claude が必ず守る」</span>
-    <span class="t o">実際は</span><span>記憶は、文脈として読まれるだけで強制力はない。<b>毎回必ず守らせたいことは、コードの仕組みに置く</b>（〈<a href="11-hooks.html">決まった処理はフックで</a>〉）。</span>
+    <span class="t">誤解</span><span>「メモリやメモに書いたことは、Claude が必ず守る」</span>
+    <span class="t o">実際は</span><span>メモリは、コンテキストとして読まれるだけで強制力はない。<b>毎回必ず守らせたいことは、コードの仕組みに置く</b>（〈<a href="11-hooks.html">決まった処理はフックで</a>〉）。</span>
   </div>
 </div>
 </section>
@@ -113,7 +113,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=1df17b7b"></script>
-<script src="../assets/search-index.js?v=ba77e839"></script>
+<script src="../assets/quiz-data.js?v=95a537c6"></script>
+<script src="../assets/search-index.js?v=983bdf3a"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>
