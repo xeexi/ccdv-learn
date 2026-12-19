@@ -41,6 +41,8 @@
   <nav class="toc-list"><a class="itm toc-link" href="../03-claude-code/01-parts.html"><span class="itm-n">3-1</span><span class="itm-t">Claude Code の部品</span></a>
 <a class="itm toc-link" href="../03-claude-code/02-run.html"><span class="itm-n">3-2</span><span class="itm-t">Claude Code の動かし方</span></a>
 <a class="itm toc-link on" href="../03-claude-code/03-places.html"><span class="itm-n">3-3</span><span class="itm-t">どこで動かすか ─ CLI・Desktop・IDE・Web・モバイル</span></a>
+<a class="toc-link toc-sub" href="#places-carry">クラウドに届く設定、届かない設定</a>
+<a class="toc-link toc-sub" href="#places-move">途中で場所を移す</a>
 <a class="itm toc-link" href="../03-claude-code/04-pickext.html"><span class="itm-n">3-4</span><span class="itm-t">繰り返す仕事を、どの拡張にするか</span></a>
 <a class="itm toc-link" href="../03-claude-code/05-pack.html"><span class="itm-n">3-5</span><span class="itm-t">拡張を作って、配る</span></a>
 <a class="itm toc-link itm-quiz" href="../03-claude-code/06-q.html"><span class="itm-n">3-6</span><span class="itm-t">理解度チェック ─ Claude Code</span></a></nav>
@@ -53,6 +55,54 @@
 <header class="sec-head">
   <h2>3-3　どこで動かすか ─ CLI・Desktop・IDE・Web・モバイル</h2>
 </header>
+<p class="goal"><b>ゴール</b>場面に合う入口を選び、入口によって読まれる設定が違うことを説明できる。</p>
+<p class="cast" data-cast="dev,cc"><span class="c-blue">開発者</span><span class="c-ar">→</span><span class="c-blue">Claude Code</span></p>
+<p class="lead">Claude Code は、端末・デスクトップのアプリ・エディタ・ブラウザ・スマートフォンのどこからでも使えます。中で動くものは同じです。違うのは、<b>どのマシンで動くか</b>と、<b>どの設定が読まれるか</b>です。</p>
+<p class="task" data-s="claude-code-operation"><span class="tn">DOMAIN 3</span><b>Claude Code Operation</b></p>
+
+<table class="tbl">
+  <thead><tr><th>入口</th><th>動く場所</th><th>向く場面</th></tr></thead>
+  <tbody>
+    <tr><td data-l="入口">CLI</td><td data-l="動く場所">自分のマシン</td><td data-l="向く場面">端末での作業、スクリプトや CI からの実行。<code>-p</code> などの自動化は CLI だけ</td></tr>
+    <tr><td data-l="入口">Desktop</td><td data-l="動く場所">自分のマシン</td><td data-l="向く場面">差分やアプリの画面を目で確かめる、何本かのセッションを並べる</td></tr>
+    <tr><td data-l="入口">IDE</td><td data-l="動く場所">自分のマシン</td><td data-l="向く場面">エディタを離れずに、選んだ範囲を渡し、差分をその場で見る（VS Code・JetBrains）</td></tr>
+    <tr><td data-l="入口">Web</td><td data-l="動く場所">クラウド</td><td data-l="向く場面">つきっきりで見なくてよい長い仕事。ブラウザを閉じても続く</td></tr>
+    <tr><td data-l="入口">モバイル</td><td data-l="動く場所">クラウド。または自分のマシンへの遠隔操作</td><td data-l="向く場面">席を離れている間に、仕事を始める・進み具合を見る</td></tr>
+  </tbody>
+</table>
+<p class="point"><b>ポイント</b>手元のファイルや道具が要るなら自分のマシンで、席を離れても続けたいならクラウドで動かす。</p>
+
+<h3 class="sub" id="places-carry">クラウドに届く設定、届かない設定</h3>
+<p class="goal"><b>ゴール</b>手元では効くのにクラウドでは効かない設定を見つけ、直せる。</p>
+<div class="detail">
+  <p>CLI・Desktop・IDE は、同じマシンなら<b>同じ設定ファイルを読みます</b>。クラウドのセッションは、リポジトリを新しく複製した所から始まるので、<b>リポジトリに入っているものしか届きません</b>。</p>
+</div>
+<table class="tbl">
+  <thead><tr><th>設定</th><th>クラウドで</th><th>理由と直し方</th></tr></thead>
+  <tbody>
+    <tr><td data-l="設定">リポジトリの CLAUDE.md・rules・Skills・Agents</td><td data-l="クラウドで">読まれる</td><td data-l="理由と直し方">複製に含まれる</td></tr>
+    <tr><td data-l="設定">リポジトリの settings.json のフックと <code>deny</code>・<code>ask</code></td><td data-l="クラウドで">効く</td><td data-l="理由と直し方">複製に含まれる。<code>allow</code> は、フォルダを信頼する確認が要るので効かない</td></tr>
+    <tr><td data-l="設定">個人の <code>~/.claude/</code> の CLAUDE.md・Skills・設定</td><td data-l="クラウドで">届かない</td><td data-l="理由と直し方">自分のマシンにしか無い。要るものはリポジトリに入れる</td></tr>
+    <tr><td data-l="設定">自分用に足した MCP サーバ</td><td data-l="クラウドで">届かない</td><td data-l="理由と直し方"><code>--scope project</code> で足し、<code>.mcp.json</code> をリポジトリに入れる</td></tr>
+    <tr><td data-l="設定">自分用に入れたプラグイン</td><td data-l="クラウドで">届かない</td><td data-l="理由と直し方">claude.ai のアカウントに足すと、新しいセッションから使える</td></tr>
+  </tbody>
+</table>
+
+<h3 class="sub" id="places-move">途中で場所を移す</h3>
+<p class="goal"><b>ゴール</b>動いているセッションを、別の入口から続ける手を選べる。</p>
+<table class="tbl">
+  <thead><tr><th>手</th><th>すること</th></tr></thead>
+  <tbody>
+    <tr><td data-l="手"><code>/remote-control</code></td><td data-l="すること"><b>自分のマシンで動いたまま</b>のセッションを、ブラウザやスマートフォンから操作する。手元のファイルや MCP サーバがそのまま使える</td></tr>
+    <tr><td data-l="手"><code>/teleport</code></td><td data-l="すること">クラウドのセッションを、手元の端末に引き取って続ける</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <div class="myth">
+    <span class="t">誤解</span><span>「スマートフォンから使うときは、いつもクラウドで動いている」</span>
+    <span class="t o">実際は</span><span>クラウドのセッションを開くときと、<b>自分のマシンのセッションを遠くから操作する</b>ときがある。後者は、自分のマシンが動いていないと続かない。</span>
+  </div>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../03-claude-code/02-run.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../03-claude-code/04-pickext.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -65,7 +115,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=9728d94c"></script>
-<script src="../assets/search-index.js?v=7bbc3502"></script>
+<script src="../assets/quiz-data.js?v=59e2b7ac"></script>
+<script src="../assets/search-index.js?v=0763e253"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

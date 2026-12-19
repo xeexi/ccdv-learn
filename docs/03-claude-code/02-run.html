@@ -120,13 +120,17 @@
     <tr><td data-l="コマンド"><code>--continue</code></td><td data-l="すること">直前の会話を続ける。<code>--resume</code> なら一覧から選ぶ</td></tr>
     <tr><td data-l="コマンド"><code>--fork-session</code></td><td data-l="すること">続けるときに付けると、元の会話を残したまま、別の ID で枝分かれする</td></tr>
     <tr><td data-l="コマンド"><code>/branch</code></td><td data-l="すること">会話の途中から枝を作り、元の会話を残したまま別の進め方を試す</td></tr>
+    <tr><td data-l="コマンド"><code>/clear</code></td><td data-l="すること">別の仕事に移るとき、文脈を空にして始め直す。前の会話には <code>/resume</code> で戻れる</td></tr>
+    <tr><td data-l="コマンド"><code>/rewind</code></td><td data-l="すること">会話とコードを、前の時点に戻す。git の代わりにはならない</td></tr>
     <tr><td data-l="コマンド"><code>/compact</code></td><td data-l="すること">会話を要約して窓を空ける。何を残すかを指示できる</td></tr>
     <tr><td data-l="コマンド"><code>/model</code></td><td data-l="すること">モデルを切り替える</td></tr>
     <tr><td data-l="コマンド"><code>/permissions</code></td><td data-l="すること"><code>allow</code>・<code>ask</code>・<code>deny</code> の規則を見て直す</td></tr>
+    <tr><td data-l="コマンド"><code>/code-review</code></td><td data-l="すること">いまの変更を見直して、不具合を探す。<code>/security-review</code> は、セキュリティの弱い所を探す</td></tr>
+    <tr><td data-l="コマンド"><code>/batch</code></td><td data-l="すること">大きな変更を独立した単位に分け、子ごとに別々の worktree で進めさせる</td></tr>
   </tbody>
 </table>
 <div class="detail">
-  <p>自分で作るコマンドは、Skills として <code>.claude/skills/名前/SKILL.md</code> に書けば <code>/名前</code> で呼べます（古い形の <code>.claude/commands/</code> も使えます）。会話を分ける・捨てる判断は〈<a href="../02-apps/12-session.html">セッションとプラグインを管理する</a>〉で扱いました。</p>
+  <p>自分で作るコマンドは、Skills として <code>.claude/skills/名前/SKILL.md</code> に書けば <code>/名前</code> で呼べます（古い形の <code>.claude/commands/</code> も使えます）。会話を続けるか始め直すかの判断は〈<a href="../06-prompt/07-fresh.html">膨らみか、ずれか</a>〉で扱いました。</p>
   <div class="myth">
     <span class="t">誤解</span><span>「CI では、止まらないように <code>bypassPermissions</code> で動かせばよい」</span>
     <span class="t o">実際は</span><span>人が見ていない場所で、すべてを許すことになる。<b>使う道具だけを許し</b>、それ以外は断らせる（<code>dontAsk</code> や <code>--allowedTools</code>）。答える人がいない実行では <code>--permission-prompts none</code> を付けると、確認の要る操作は待たずに断られる。</span>
@@ -144,7 +148,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=9728d94c"></script>
-<script src="../assets/search-index.js?v=7bbc3502"></script>
+<script src="../assets/quiz-data.js?v=59e2b7ac"></script>
+<script src="../assets/search-index.js?v=0763e253"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

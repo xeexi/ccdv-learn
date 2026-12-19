@@ -43,6 +43,8 @@
 <a class="itm toc-link" href="../03-claude-code/03-places.html"><span class="itm-n">3-3</span><span class="itm-t">どこで動かすか ─ CLI・Desktop・IDE・Web・モバイル</span></a>
 <a class="itm toc-link" href="../03-claude-code/04-pickext.html"><span class="itm-n">3-4</span><span class="itm-t">繰り返す仕事を、どの拡張にするか</span></a>
 <a class="itm toc-link on" href="../03-claude-code/05-pack.html"><span class="itm-n">3-5</span><span class="itm-t">拡張を作って、配る</span></a>
+<a class="toc-link toc-sub" href="#pack-plugin">プラグインにまとめる</a>
+<a class="toc-link toc-sub" href="#pack-scope">入れる範囲を選ぶ</a>
 <a class="itm toc-link itm-quiz" href="../03-claude-code/06-q.html"><span class="itm-n">3-6</span><span class="itm-t">理解度チェック ─ Claude Code</span></a></nav>
 </aside>
 <main class="doc">
@@ -53,6 +55,73 @@
 <header class="sec-head">
   <h2>3-5　拡張を作って、配る</h2>
 </header>
+<p class="goal"><b>ゴール</b>Skill を書き、プラグインにまとめ、版を付けてチームに配るまでを説明できる。</p>
+<p class="cast" data-cast="dev,cc"><span class="c-blue">開発者</span><span class="c-ar">→</span><span class="c-blue">Claude Code</span></p>
+<p class="lead">1つのリポジトリで使うだけなら、<code>.claude/</code> に置いて git で共有すれば足ります。<b>ほかのリポジトリや別のチームにも届け、直したものを更新として配りたく</b>なったら、プラグインにまとめます。</p>
+<p class="task" data-s="claude-code-extension"><span class="tn">DOMAIN 3</span><b>Claude Code Customization and Extension</b></p>
+
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">Skill ─ <code>skills/release-check/SKILL.md</code>（先頭は YAML frontmatter）</p>
+  <pre class="code">---
+<span class="k">name</span>: <span class="s">release-check</span>
+<span class="k">description</span>: <span class="s">リリース前の確認をする。リリース、</span><span class="n">1</span>
+  <span class="s">公開、タグ付けの話が出たら使う</span>
+---
+1. テストを全部流す
+2. 変更の一覧を CHANGELOG と照らす
+3. 抜けがあれば止めて、一覧で報告する<span class="n">2</span></pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>ふだん読まれるのは、名前と説明だけ。<b>何をするかと、いつ使うか</b>を書く。ここがあいまいだと呼ばれない。</span></li>
+    <li><span class="n">2</span><span>本文は、呼ばれたときに読まれる。長い資料は別のファイルに分け、要るときだけ開かせる。</span></li>
+  </ol>
+</div>
+
+<h3 class="sub" id="pack-plugin">プラグインにまとめる</h3>
+<p class="goal"><b>ゴール</b>プラグインの形と、マーケットプレイスの役割を言える。</p>
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">プラグインのフォルダ</p>
+  <pre class="code">release-kit/
+  .claude-plugin/plugin.json<span class="n">1</span>
+  skills/release-check/SKILL.md<span class="n">2</span>
+  agents/reviewer.md
+  hooks/hooks.json
+  .mcp.json</pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>名前・版・説明を書く。ほかの部品は、この <code>.claude-plugin/</code> の<b>外</b>に置く。</span></li>
+    <li><span class="n">2</span><span>呼ぶ名前は <code>/release-kit:release-check</code>。プラグインの名前が頭に付くので、ほかと重ならない。</span></li>
+  </ol>
+</div>
+<div class="figbox"><figure class="fig run">
+  <p class="fig-t">作ってから、使う人に届くまで</p>
+  <ol class="fig-steps">
+    <li class="s1"><span class="fig-who">試す</span><span class="fig-do"><code>--plugin-dir</code> で、入れずにそのまま読み込む</span></li>
+    <li class="s2"><span class="fig-who">確かめる</span><span class="fig-do"><code>claude plugin validate</code> で、形の誤りを見つける</span></li>
+    <li class="s3"><span class="fig-who">載せる</span><span class="fig-do"><code>marketplace.json</code> に名前と取得元を書き、リポジトリに置く</span></li>
+    <li class="s4"><span class="fig-who">入れる</span><span class="fig-do">使う人がマーケットプレイスを足し、そこから入れる</span></li>
+    <li class="s5"><span class="fig-who">更新する</span><span class="fig-do">版を上げて出すと、使う人に新しい版が届く</span></li>
+  </ol>
+  <p class="fig-f">マーケットプレイスは<b>一覧</b>で、プラグインの中身とは別のもの。非公開のリポジトリに置けば、読める人だけに配れる。</p>
+</figure></div>
+<p class="point"><b>ポイント</b>1つのリポジトリなら <code>.claude/</code> を git で共有、いくつものリポジトリや人に配るなら plugin と marketplace。版を上げ忘れると、直したものが届かない。</p>
+
+<h3 class="sub" id="pack-scope">入れる範囲を選ぶ</h3>
+<p class="goal"><b>ゴール</b>プラグインを誰に効かせるかを、範囲で選べる。</p>
+<table class="tbl">
+  <thead><tr><th>範囲</th><th>有効にした記録の場所</th><th>効くところ</th></tr></thead>
+  <tbody>
+    <tr><td data-l="範囲"><code>user</code></td><td data-l="有効にした記録の場所"><code>~/.claude/settings.json</code></td><td data-l="効くところ">自分の、すべてのプロジェクト</td></tr>
+    <tr><td data-l="範囲"><code>project</code></td><td data-l="有効にした記録の場所"><code>.claude/settings.json</code></td><td data-l="効くところ">リポジトリを使う全員（git で共有）</td></tr>
+    <tr><td data-l="範囲"><code>local</code></td><td data-l="有効にした記録の場所"><code>.claude/settings.local.json</code></td><td data-l="効くところ">自分だけ・そのリポジトリだけ</td></tr>
+    <tr><td data-l="範囲"><code>managed</code></td><td data-l="有効にした記録の場所">組織の管理用の設定</td><td data-l="効くところ">組織が入れる。利用者は無効にも削除もできない</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>チームで同じプラグインを使うなら、リポジトリの <code>.claude/settings.json</code> に、マーケットプレイス（<code>extraKnownMarketplaces</code>）と有効にするプラグイン（<code>enabledPlugins</code>）を書きます。各メンバーは、フォルダを信頼したうえで、自分のマシンに一度入れます。</p>
+  <div class="myth">
+    <span class="t">誤解</span><span>「プラグインは Claude への指示を足すだけなので、入れても危険はない」</span>
+    <span class="t o">実際は</span><span>フックや MCP サーバを含められ、<b>自分の権限で任意のコードを動かせる</b>。信頼できる出どころのものだけを入れる。</span>
+  </div>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../03-claude-code/04-pickext.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../03-claude-code/06-q.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -65,7 +134,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=9728d94c"></script>
-<script src="../assets/search-index.js?v=7bbc3502"></script>
+<script src="../assets/quiz-data.js?v=59e2b7ac"></script>
+<script src="../assets/search-index.js?v=0763e253"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

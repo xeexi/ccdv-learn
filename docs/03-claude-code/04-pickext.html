@@ -42,6 +42,7 @@
 <a class="itm toc-link" href="../03-claude-code/02-run.html"><span class="itm-n">3-2</span><span class="itm-t">Claude Code の動かし方</span></a>
 <a class="itm toc-link" href="../03-claude-code/03-places.html"><span class="itm-n">3-3</span><span class="itm-t">どこで動かすか ─ CLI・Desktop・IDE・Web・モバイル</span></a>
 <a class="itm toc-link on" href="../03-claude-code/04-pickext.html"><span class="itm-n">3-4</span><span class="itm-t">繰り返す仕事を、どの拡張にするか</span></a>
+<a class="toc-link toc-sub" href="#pickext-signal">合図から選ぶ</a>
 <a class="itm toc-link" href="../03-claude-code/05-pack.html"><span class="itm-n">3-5</span><span class="itm-t">拡張を作って、配る</span></a>
 <a class="itm toc-link itm-quiz" href="../03-claude-code/06-q.html"><span class="itm-n">3-6</span><span class="itm-t">理解度チェック ─ Claude Code</span></a></nav>
 </aside>
@@ -53,6 +54,44 @@
 <header class="sec-head">
   <h2>3-4　繰り返す仕事を、どの拡張にするか</h2>
 </header>
+<p class="goal"><b>ゴール</b>チームで繰り返している仕事を見て、合う拡張の手段を1つ選び、理由を言える。</p>
+<p class="cast" data-cast="dev,cc"><span class="c-blue">開発者</span><span class="c-ar">→</span><span class="c-blue">Claude Code</span></p>
+<p class="lead">同じ説明を何度も打ち込んでいるなら、それは拡張にする合図です。選ぶ手がかりは、<b>いつ効いてほしいか</b>と、<b>Claude の判断に任せてよいか</b>の2つです。</p>
+<p class="task" data-s="claude-code-extension"><span class="tn">DOMAIN 3</span><b>Claude Code Customization and Extension</b></p>
+
+<table class="tbl">
+  <thead><tr><th>手段</th><th>いつ効くか</th><th>向く仕事</th><th>例</th></tr></thead>
+  <tbody>
+    <tr><td data-l="手段">Rules</td><td data-l="いつ効くか">毎回、または合うファイルを触ったとき</td><td data-l="向く仕事">場所や種類ごとの書き方の決まり</td><td data-l="例">テストのファイルでは、この書き方にする</td></tr>
+    <tr><td data-l="手段">Skill</td><td data-l="いつ効くか">仕事に合うと Claude が判断したとき、または <code>/名前</code> で呼んだとき</td><td data-l="向く仕事">何段もある手順、ときどき要る資料</td><td data-l="例">リリースの確認の手順</td></tr>
+    <tr><td data-l="手段">slash command</td><td data-l="いつ効くか"><code>/名前</code> で呼んだとき</td><td data-l="向く仕事">決まった頼み方。いまは Skill として書く</td><td data-l="例"><code>/deploy</code></td></tr>
+    <tr><td data-l="手段">subagent</td><td data-l="いつ効くか">Claude が任せたとき、または名指ししたとき</td><td data-l="向く仕事">大量に読む調べ物、別の目での見直し</td><td data-l="例">変更を見直して、問題だけを返す係</td></tr>
+    <tr><td data-l="手段">hook</td><td data-l="いつ効くか">決めた出来事のたびに、必ず</td><td data-l="向く仕事">判断の要らない処理、禁止</td><td data-l="例">編集のたびに整形する</td></tr>
+    <tr><td data-l="手段">plugin</td><td data-l="いつ効くか">入れたプロジェクトで、中身ごとに</td><td data-l="向く仕事">上の手段をまとめて、ほかのリポジトリや人に配る</td><td data-l="例">チームの確認の道具一式</td></tr>
+  </tbody>
+</table>
+<p class="point"><b>ポイント</b>毎回必ずなら hook、判断しながら進める手順なら Skill、窓を分けたいなら subagent、場所ごとの決まりなら Rules。配るときに plugin で包む。</p>
+
+<h3 class="sub" id="pickext-signal">合図から選ぶ</h3>
+<p class="goal"><b>ゴール</b>設問に書かれた困りごとを、拡張の手段に結び付けられる。</p>
+<table class="tbl">
+  <thead><tr><th>選ぶ手段</th><th>こう書かれていたら</th></tr></thead>
+  <tbody>
+    <tr><td data-l="選ぶ手段">CLAUDE.md</td><td data-l="こう書かれていたら">同じ決まりを2回間違えた。どの仕事でも守ってほしい</td></tr>
+    <tr><td data-l="選ぶ手段">Rules</td><td data-l="こう書かれていたら">CLAUDE.md が長くなり、特定のフォルダの話が混ざってきた</td></tr>
+    <tr><td data-l="選ぶ手段">Skill</td><td data-l="こう書かれていたら">同じ手順書を、毎回貼り付けている</td></tr>
+    <tr><td data-l="選ぶ手段">subagent</td><td data-l="こう書かれていたら">調べ物の出力で会話が埋まり、後で見返すこともない</td></tr>
+    <tr><td data-l="選ぶ手段">hook</td><td data-l="こう書かれていたら">「必ず」「毎回」「誰が頼んでも」。書いておいたのに、ときどき抜ける</td></tr>
+    <tr><td data-l="選ぶ手段">plugin</td><td data-l="こう書かれていたら">2つ目のリポジトリや別のチームでも、同じ一式が要る</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <p>手段は組み合わせられます。たとえば、編集のたびに検査を走らせるのは hook に任せ、見つかった誤りを<b>チームの流儀でどう直すか</b>は Skill に書きます。</p>
+  <div class="myth">
+    <span class="t">誤解</span><span>「大事な決まりほど、Skill に詳しく書けば守られる」</span>
+    <span class="t o">実際は</span><span>Skill も CLAUDE.md も<b>頼みごと</b>で、読んだ Claude が判断する。例外なく守らせたいことは、hook で止めるか動かす。</span>
+  </div>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../03-claude-code/03-places.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../03-claude-code/05-pack.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -65,7 +104,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=9728d94c"></script>
-<script src="../assets/search-index.js?v=7bbc3502"></script>
+<script src="../assets/quiz-data.js?v=59e2b7ac"></script>
+<script src="../assets/search-index.js?v=0763e253"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

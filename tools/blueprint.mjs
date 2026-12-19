@@ -257,11 +257,28 @@ export const COVER = {
   },
   "claude-code-operation": {
     sections: ["parts", "run", "places"],
-    topics: {},
+    topics: {
+      "across the CLI, desktop, IDE, web, and mobile surfaces": "CLI・Desktop・IDE・Web・モバイル",
+      "session management": "セッションの続け方",
+      "the CLAUDE.md hierarchy and precedence": "CLAUDE.md の階層",
+      "settings.json": "settings.json で決めておく",
+      "permission modes": "権限のモード",
+      "headless and streaming modes": ["対話なしで動かす", "stream-json"],
+      "built-in commands": "/compact",
+    },
   },
   "claude-code-extension": {
     sections: ["pickext", "pack"],
-    topics: {},
+    topics: {
+      "choose the extension mechanism that fits it": "どの拡張にするか",
+      "Skill": "Skill",
+      "plugin": "plugin",
+      "Rules file": "Rules",
+      "hook": "hook",
+      "subagent": "subagent",
+      "slash command": "slash command",
+      "authoring and packaging that extension for distribution": "拡張を作って、配る",
+    },
   },
   "eval-design": {
     sections: ["evalgoal", "golden", "judge", "regress"],
