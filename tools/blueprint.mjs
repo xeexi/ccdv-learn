@@ -49,6 +49,7 @@ export const GUIDE = {
   // 認定ページと、ガイドの URL が載っている一覧ページ
   cert:      "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification",
   certs:     "https://anthropic-partners.skilljar.com/page/partner-certifications",
+  faq:       "https://anthropic-partners.skilljar.com/page/faq-certifications",
 };
 
 /** 4. Exam Details at a Glance ＋ 8〜14 の受験の実務 */
@@ -61,6 +62,7 @@ export const EXAM = {
   scaleMin:        100,
   scaleMax:        1000,
   fee:             125,          // USD
+  languages:       ["英語", "日本語"], // 予約のときに選ぶ。出所はガイドではなく認定の FAQ（GUIDE.faq・2026-12-19 確認）
   validityMonths:  12,           // 認定の有効期間。期限内なら無料の更新（§13）
   retakeWaitDays:  [14, 30, 90], // 不合格のたびに待機が伸びる（§10）
   attemptsPerYear: 4,            // 同じ試験を受けられる回数（§10 "up to four times within a rolling twelve-month period"）
