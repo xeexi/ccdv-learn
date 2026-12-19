@@ -47,6 +47,7 @@
 <a class="itm toc-link itm-quiz" href="../01-agents/07-q2.html"><span class="itm-n">1-7</span><span class="itm-t">理解度チェック ─ おかしな動きの診断</span></a>
 <a class="itm toc-link on" href="../01-agents/08-sdk.html"><span class="itm-n">1-8</span><span class="itm-t">Agent SDK で作る</span></a>
 <a class="toc-link toc-sub" href="#agentsdk-mine">自分で決めること</a>
+<a class="toc-link toc-sub" href="#agentsdk-define">エージェントの定義を直す</a>
 <a class="toc-link toc-sub" href="#agentsdk-vs">API を呼ぶ SDK との違い</a>
 <a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">自前のループとハーネス</span></a>
 <a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ 自前か、Anthropic が動かすか</span></a>
@@ -104,6 +105,31 @@
   <p>権限の決め方には、あらかじめ書いておく規則、動き方のモード、呼び出しごとに判定する関数があります。<b>禁じる規則は、どのモードでも効きます</b>。</p>
 </div>
 
+<h3 class="sub" id="agentsdk-define">エージェントの定義を直す</h3>
+<p class="goal"><b>ゴール</b>任せる子や使わせる道具の定義の誤りを、動きから見つけて直せる。</p>
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">子の定義（Python、抜粋）</p>
+  <pre class="code">agents={<span class="s">"reviewer"</span>: AgentDefinition(
+    description=<span class="s">"変更を取り込む前に、セキュリティの弱い所を探すときに使う"</span>,<span class="n">1</span>
+    prompt=<span class="s">"あなたはレビュー担当。見つけた問題を、重い順に報告する"</span>,<span class="n">2</span>
+    tools=[<span class="s">"Read"</span>, <span class="s">"Grep"</span>],<span class="n">3</span>
+)}</pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>いつ任せるか。親の Claude は、これを読んで任せるかを決める。</span></li>
+    <li><span class="n">2</span><span>子の system プロンプト。親の会話も、親の system も、子には渡らない。</span></li>
+    <li><span class="n">3</span><span>使える道具。<b>省くと、親の道具を受け継ぐ</b>。</span></li>
+  </ol>
+</div>
+<table class="tbl">
+  <thead><tr><th>動き</th><th>定義の誤り</th><th>直し方</th></tr></thead>
+  <tbody>
+    <tr><td data-l="動き">任せない</td><td data-l="定義の誤り"><code>description</code> が「レビュー用」のように短く、いつ使うのか分からない</td><td data-l="直し方">使う場面を具体的に書く。依頼で、子の名前を挙げてもよい</td></tr>
+    <tr><td data-l="動き">書き換える</td><td data-l="定義の誤り">読むだけの子なのに、<code>tools</code> を書いていない</td><td data-l="直し方">読み取りの道具だけを <code>tools</code> に並べる</td></tr>
+    <tr><td data-l="動き">余計に使う</td><td data-l="定義の誤り"><code>allowed_tools</code> に並べれば、ほかは使えなくなると思っている</td><td data-l="直し方"><code>allowed_tools</code> は確認を省く一覧。使わせない道具は <code>disallowed_tools</code> に書く</td></tr>
+    <tr><td data-l="動き">答えが無い</td><td data-l="定義の誤り">上限で止まった結果（<code>error_max_turns</code>）を、成功として読んでいる</td><td data-l="直し方">結果の <code>subtype</code> を見る。上限なら、上げたうえで同じセッションを再開する</td></tr>
+  </tbody>
+</table>
+
 <h3 class="sub" id="agentsdk-vs">API を呼ぶ SDK との違い</h3>
 <p class="goal"><b>ゴール</b>Agent SDK と、API を呼ぶ SDK（Client SDK）の違いを言える。</p>
 <table class="tbl">
@@ -134,7 +160,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=43b791fc"></script>
-<script src="../assets/search-index.js?v=2e610b7e"></script>
+<script src="../assets/quiz-data.js?v=e51c6641"></script>
+<script src="../assets/search-index.js?v=f488ef85"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

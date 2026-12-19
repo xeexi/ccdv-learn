@@ -44,6 +44,9 @@
 <a class="itm toc-link" href="../01-agents/04-loop.html"><span class="itm-n">1-4</span><span class="itm-t">ループの1周 ─ ツールを使い続ける</span></a>
 <a class="itm toc-link" href="../01-agents/05-memory.html"><span class="itm-n">1-5</span><span class="itm-t">長く動かす ─ 記憶・窓・子</span></a>
 <a class="itm toc-link on" href="../01-agents/06-diagnose.html"><span class="itm-n">1-6</span><span class="itm-t">おかしな動きから、欠けている型を当てる</span></a>
+<a class="toc-link toc-sub" href="#diagnose-trace">記録のどこを見るか</a>
+<a class="toc-link toc-sub" href="#diagnose-same">同じ「忘れる」でも、型が違う</a>
+<a class="toc-link toc-sub" href="#diagnose-mis">型を使いすぎる誤り</a>
 <a class="itm toc-link itm-quiz" href="../01-agents/07-q2.html"><span class="itm-n">1-7</span><span class="itm-t">理解度チェック ─ おかしな動きの診断</span></a>
 <a class="itm toc-link" href="../01-agents/08-sdk.html"><span class="itm-n">1-8</span><span class="itm-t">Agent SDK で作る</span></a>
 <a class="itm toc-link" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">自前のループとハーネス</span></a>
@@ -59,6 +62,77 @@
 <header class="sec-head">
   <h2>1-6　おかしな動きから、欠けている型を当てる</h2>
 </header>
+<p class="goal"><b>ゴール</b>動きの記録を読んで、欠けている型か、使い方を誤った型を言い当て、直す手を選べる。</p>
+<p class="lead">エージェントがおかしな動きをしても、指示を書き足したり、モデルを替えたりするだけでは直らないことがよくあります。原因が、<b>終わり方・子の使い方・記憶・窓の管理といった組み方の型</b>のほうにあるからです。</p>
+<p class="task" data-s="agent-diagnosis"><span class="tn">DOMAIN 1</span><b>Agent Pattern Diagnosis</b></p>
+
+<table class="tbl">
+  <thead><tr><th>型</th><th>欠けているときの動き</th><th>直す手</th></tr></thead>
+  <tbody>
+    <tr><td data-l="型">終わり方</td><td data-l="欠けているときの動き">同じ道具を同じ引数で呼び続ける。まだ道具を頼んでいるのに終わる</td><td data-l="直す手"><code>stop_reason</code> で続けるかを決め、反復の上限を保険に置く（〈<a href="04-loop.html">ループの1周</a>〉）</td></tr>
+    <tr><td data-l="型">子の隔離</td><td data-l="欠けているときの動き">調べ物の中身で、監督役の窓が埋まる。子が前提を知らずに、見当違いの仕事をする</td><td data-l="直す手">調べ物は子の窓で済ませ、要点だけを返させる。渡す文に、前提を書く</td></tr>
+    <tr><td data-l="型">記憶</td><td data-l="欠けているときの動き">会話が替わるたびに、同じ調べ物や同じ失敗を繰り返す</td><td data-l="直す手">分かったことを窓の外に書き、始めに読ませる（〈<a href="05-memory.html">長く動かす</a>〉）</td></tr>
+    <tr><td data-l="型">窓の管理</td><td data-l="欠けているときの動き">1つの会話の後半になるほど、最初に決めた条件を破る</td><td data-l="直す手">古い道具の結果を刈り込み、要る所で圧縮する（〈<a href="../06-prompt/05-prune.html">窓を守る</a>〉）</td></tr>
+  </tbody>
+</table>
+<p class="point"><b>ポイント</b>症状の名前ではなく、<b>いつ・どこで起きたか</b>で型を当てる。会話の後半なら窓、会話をまたいだ所なら記憶、子に渡した所なら隔離。</p>
+
+<h3 class="sub" id="diagnose-trace">記録のどこを見るか</h3>
+<p class="goal"><b>ゴール</b>動きの記録（トレース）の、どこを見れば型が分かるかを言える。</p>
+<table class="tbl">
+  <thead><tr><th>見る所</th><th>分かること</th></tr></thead>
+  <tbody>
+    <tr><td data-l="見る所">止まり方</td><td data-l="分かること"><code>end_turn</code> で終わったか、上限で止められたか。いつも上限で止まるなら、終わり方の型が欠けている</td></tr>
+    <tr><td data-l="見る所">引数</td><td data-l="分かること">同じ引数の呼び出しが並ぶなら、結果が次の判断に役立っていない。失敗を空の結果で返していないかを疑う</td></tr>
+    <tr><td data-l="見る所">入力の量</td><td data-l="分かること">1周ごとに急に増える所が、窓を埋めている犯人。何の結果が入ったかを見る</td></tr>
+    <tr><td data-l="見る所">子への文</td><td data-l="分かること">子に要る前提（対象・決まったこと・返す形）が、渡した文の中にあるか</td></tr>
+    <tr><td data-l="見る所">会話の頭</td><td data-l="分かること">前の会話で決めたことが入っているか。無ければ、Claude は知らない</td></tr>
+  </tbody>
+</table>
+<div class="figbox" style="padding:16px 18px">
+  <p class="codelabel">読んでみる ─ 上限の 40 周で止まった記録</p>
+  <pre class="code">周  道具（引数）            結果    入力トークン
+ 7  search(<span class="s">"返金 規程"</span>)     []       9,100<span class="n">1</span>
+ 8  search(<span class="s">"返金 規程"</span>)     []       9,200
+ 9  search(<span class="s">"返金の規程"</span>)   []       9,300<span class="n">2</span>
+…
+40  max_turns で停止<span class="n">3</span></pre>
+  <ol class="ann">
+    <li><span class="n">1</span><span>結果が空。「0件だった」のか「検索に失敗した」のかが、Claude には分からない。</span></li>
+    <li><span class="n">2</span><span>言い換えて試し続けている。入力の量はほとんど増えていないので、窓の問題ではない。</span></li>
+    <li><span class="n">3</span><span>上限は働いたが、原因は残っている。直すのは道具の返し方で、失敗なら <code>is_error</code> と理由、0件なら「0件」と返す。</span></li>
+  </ol>
+</div>
+
+<h3 class="sub" id="diagnose-same">同じ「忘れる」でも、型が違う</h3>
+<p class="goal"><b>ゴール</b>よく似た症状を、起きた所で見分けて、別々の手を選べる。</p>
+<p>「金額は税込みで書く、という決まりを忘れる」という同じ症状でも、起きた所で直し方が変わります。</p>
+<table class="tbl">
+  <thead><tr><th>起きた所</th><th>原因</th><th>直す手</th></tr></thead>
+  <tbody>
+    <tr><td data-l="起きた所">長い会話の後半</td><td data-l="原因">古い結果に埋もれ、決まりへの注意が薄れた</td><td data-l="直す手">要らない結果を刈り込む。決まりは system に置く</td></tr>
+    <tr><td data-l="起きた所">圧縮の直後</td><td data-l="原因">要約から、決まりが落ちた</td><td data-l="直す手">圧縮で残すものを指示する。消えて困る決まりは、system か記憶に置く</td></tr>
+    <tr><td data-l="起きた所">翌日の会話</td><td data-l="原因">前の会話の中身は、残っていない</td><td data-l="直す手">記憶に書き、始めに読ませる</td></tr>
+    <tr><td data-l="起きた所">子の仕事</td><td data-l="原因">子は、親の会話を知らない</td><td data-l="直す手">子に渡す文か、子の定義に書く</td></tr>
+  </tbody>
+</table>
+
+<h3 class="sub" id="diagnose-mis">型を使いすぎる誤り</h3>
+<p class="goal"><b>ゴール</b>要らない型を足したせいの不具合を見分け、外す判断ができる。</p>
+<table class="tbl">
+  <thead><tr><th>誤った使い方</th><th>起きること</th><th>直す手</th></tr></thead>
+  <tbody>
+    <tr><td data-l="誤った使い方">小さな仕事を子に分ける</td><td data-l="起きること">1行の調べ物に子が何体も起き、費用と待ち時間が跳ねる</td><td data-l="直す手">親が自分で済ませる。子を使う条件と、数の上限を決める</td></tr>
+    <tr><td data-l="誤った使い方">互いに依存する仕事を分ける</td><td data-l="起きること">子ごとに決め方が食い違い、つなぐと合わない</td><td data-l="直す手">1体に戻して、同じ文脈で進める</td></tr>
+    <tr><td data-l="誤った使い方">何でも記憶に書く</td><td data-l="起きること">古くなったメモに従って、いまは無い手順を試す</td><td data-l="直す手">変わることは書かない。古いメモは消し、今の状態を確かめてから動かす</td></tr>
+  </tbody>
+</table>
+<div class="detail">
+  <div class="myth">
+    <span class="t">誤解</span><span>「同じ所を回り続けるなら、反復の上限を小さくすればよい」</span>
+    <span class="t o">実際は</span><span>上限は、回り続けないための保険。早く止まるだけで、仕事は終わらない。<b>回り続ける原因（役に立たない結果や、はっきりしない完了の条件）を直す</b>。</span>
+  </div>
+</div>
 </section>
 <!-- ▲ 本文 -->
 <nav class="secpager btm"><a class="pgv prev" href="../01-agents/05-memory.html" title="前へ（← キー）"><span class="vh">前へ</span></a><a class="pgv next" href="../01-agents/07-q2.html" title="次へ（→ キー）"><span class="vh">次へ</span></a></nav>
@@ -71,7 +145,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=43b791fc"></script>
-<script src="../assets/search-index.js?v=2e610b7e"></script>
+<script src="../assets/quiz-data.js?v=e51c6641"></script>
+<script src="../assets/search-index.js?v=f488ef85"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>

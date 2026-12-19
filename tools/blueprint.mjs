@@ -229,15 +229,31 @@ export const GLUE = ["including", "and", "or", "to"];
 export const COVER = {
   "runtime-selection": {
     sections: ["workflow", "supervisor", "deploy"],
-    topics: {},
+    topics: {
+      "whether a workflow or an agentic architecture": "ワークフローか、エージェントか",
+      "business requirements, error tolerance, and audit constraints": "業務の要件・許せる誤り・監査",
+      "choosing the orchestrator and subagent decomposition": "監督役",
+      "a self-hosted harness or a managed, sandboxed agent runtime": "Managed Agents",
+    },
   },
   "agent-sdk-hooks": {
     sections: ["agentsdk", "harness", "hooks"],
-    topics: {},
+    topics: {
+      "Claude Agent SDK agent definitions": "エージェントの定義を直す",
+      "custom agent loops and harnesses": "自前のループとハーネス",
+      "hook configurations so that required actions execute deterministically rather than at the model’s discretion": ["決まった処理はフックで", "フックが効かないとき"],
+    },
   },
   "agent-diagnosis": {
     sections: ["loop", "memory", "diagnose"],
-    topics: {},
+    topics: {
+      "identify which design pattern is missing or misapplied": "欠けている型",
+      "tool-use loop termination": "止まる条件",
+      "subagent isolation": "子の隔離",
+      "memory": "記憶のツール",
+      "context-window management": "窓の管理",
+      "selecting the pattern that corrects the behavior": "直す手",
+    },
   },
   "messages-api": {
     sections: ["sdk", "cache", "blocks", "data", "stream", "batch"],

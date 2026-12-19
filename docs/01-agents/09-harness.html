@@ -48,6 +48,7 @@
 <a class="itm toc-link" href="../01-agents/08-sdk.html"><span class="itm-n">1-8</span><span class="itm-t">Agent SDK で作る</span></a>
 <a class="itm toc-link on" href="../01-agents/09-harness.html"><span class="itm-n">1-9</span><span class="itm-t">自前のループとハーネス</span></a>
 <a class="toc-link toc-sub" href="#harness-three">3つの作り方</a>
+<a class="toc-link toc-sub" href="#harness-fix">自前のループの不具合を直す</a>
 <a class="toc-link toc-sub" href="#harness-why">自前で書く理由</a>
 <a class="itm toc-link" href="../01-agents/10-deploy.html"><span class="itm-n">1-10</span><span class="itm-t">どこで動かすか ─ 自前か、Anthropic が動かすか</span></a>
 <a class="itm toc-link" href="../01-agents/11-hooks.html"><span class="itm-n">1-11</span><span class="itm-t">決まった処理はフックで</span></a>
@@ -90,6 +91,17 @@
   </tbody>
 </table>
 
+<h3 class="sub" id="harness-fix">自前のループの不具合を直す</h3>
+<p class="goal"><b>ゴール</b>自前のループでよくある不具合を、動きから見つけて直せる。</p>
+<table class="tbl">
+  <thead><tr><th>動き</th><th>コードの誤り</th><th>直し方</th></tr></thead>
+  <tbody>
+    <tr><td data-l="動き">早く終わる</td><td data-l="コードの誤り">応答に文章があれば、完了とみなしている</td><td data-l="直し方">文章と <code>tool_use</code> は一緒に返ることがある。<code>stop_reason</code> で決める</td></tr>
+    <tr><td data-l="動き">拒まれる</td><td data-l="コードの誤り">応答から <code>tool_use</code> を落として履歴に足した。または、頼まれた道具の一部の結果しか返していない</td><td data-l="直し方">応答は丸ごと足す。すべての <code>tool_use</code> に、対応する <code>tool_result</code> を1つのメッセージで返す</td></tr>
+    <tr><td data-l="動き">抜ける</td><td data-l="コードの誤り">必ず要る処理（記録・知らせ・確かめ）を、system で Claude に頼んでいる</td><td data-l="直し方">道具を実行する関数か、その前後のコードに置く。Claude の判断に任せない</td></tr>
+  </tbody>
+</table>
+
 <h3 class="sub" id="harness-why">自前で書く理由</h3>
 <p class="goal"><b>ゴール</b>SDK を使わずに自前で書く理由を挙げられる。</p>
 <div class="detail">
@@ -112,7 +124,7 @@
     <div class="modal-foot"><kbd>Esc</kbd> で閉じる</div>
   </div>
 </div>
-<script src="../assets/quiz-data.js?v=43b791fc"></script>
-<script src="../assets/search-index.js?v=2e610b7e"></script>
+<script src="../assets/quiz-data.js?v=e51c6641"></script>
+<script src="../assets/search-index.js?v=f488ef85"></script>
 <script src="../assets/app.js?v=2b56021b"></script>
 </body></html>
